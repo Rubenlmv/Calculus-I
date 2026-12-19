@@ -1,15 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- The docinfo block is the analogue to the latex preamble -->
-<!-- This is where you can define macros and other book-wide -->
-<!-- settings. -->
 <docinfo xmlns:xi="http://www.w3.org/2001/XInclude">
-
-  <directories external="../assets"/>
-
-  <!-- macros for defining latex math shortcuts. It is good practice -->
-  <!-- to define these semantically, so that the macro relates to what-->
-  <!-- it defines. -->
+<directories external="../assets" generated="../generated-assets" />
   <macros>
     \newcommand{\N}{\mathbb N}
     \newcommand{\Z}{\mathbb Z}
@@ -17,19 +9,107 @@
     \newcommand{\R}{\mathbb R}
   </macros>
 
-  <!-- If you put any latex-image elements you can include preambles -->
-  <!-- for those in the next element. -->
-  <latex-image-preamble>
-    \usepackage{tikz, pgfplots}
-    \usetikzlibrary{positioning,matrix,arrows}
-    \usetikzlibrary{shapes,decorations,shadows,fadings,patterns}
+   <latex-image-preamble>
+    \usepackage{tikz}
+    \usepackage{pgfplots}
+    \pgfplotsset{compat=1.18}
+    \usetikzlibrary{arrows.meta}
+    \usetikzlibrary{decorations.pathreplacing}
     \usetikzlibrary{decorations.markings}
-  </latex-image-preamble>
+    \usetikzlibrary{positioning}
+    \usetikzlibrary{shapes.geometric}
+    \usetikzlibrary{patterns}
+    \usetikzlibrary{matrix}
+    \usetikzlibrary{calc}
+    \usepackage{amsmath, amssymb}
+    \usepackage{adjustbox}
+    \usepackage[table]{xcolor}
+    \usepgfplotslibrary{fillbetween}
 
-  <!-- It is possible to rename elements: -->
-  <!-- <rename element="assemblage" xml:lang="en-US">Summary</rename> -->
+    % Course colors (navy, teal, gold, rose), same as College Algebra
+    \definecolor{navy}{HTML}{1C3E5B}
+    \definecolor{teal}{HTML}{187E87}
+    \definecolor{gold}{HTML}{B76D16}
+    \definecolor{rose}{HTML}{B63F4C}
+    \definecolor{graytext}{HTML}{4A5561}
+    \definecolor{softgray}{HTML}{D9DEE4}
 
-  <!-- Specify the default type of cross reference: -->
-  <!-- <cross-references text="type-global" /> -->
+    % Previous colors
+    \definecolor{myblue}{RGB}{45,70,210}
+    \definecolor{myred}{RGB}{220,0,0}
+    \definecolor{graphblue}{RGB}{40,50,220}
+    \definecolor{lightblue}{RGB}{200,220,240}
+    \definecolor{cream}{RGB}{248,247,232}
+    \definecolor{lightorange}{RGB}{251,229,210}
+    \definecolor{lightcyan}{RGB}{215,237,244}
+    \definecolor{lightgreen}{RGB}{177,223,105}
+    \definecolor{brightblue}{RGB}{0,0,235}
+    \definecolor{headblue}{RGB}{58,96,142}
+    \definecolor{boxblue}{RGB}{0,155,205}
+
+    % Section 7.2: hyperbola graph.
+    % Usage: \hypergraph{h}{k}{a}{b}{H or V}{xmin}{xmax}{ymin}{ymax}
+    \newcommand{\hypergraph}[9]{%
+    \begin{tikzpicture}[x=.33cm,y=.33cm,font=\scriptsize,>=Latex,line cap=round]
+    \pgfmathsetmacro{\HH}{#1}\pgfmathsetmacro{\KK}{#2}\pgfmathsetmacro{\AA}{#3}\pgfmathsetmacro{\BB}{#4}
+    \pgfmathsetmacro{\CC}{sqrt(\AA*\AA+\BB*\BB)}
+    \draw[step=1,black!12,very thin] (#6,#8) grid (#7,#9);
+    \draw[black!42,thin] (#6,#8) rectangle (#7,#9);
+    \begin{scope}
+    \clip (#6,#8) rectangle (#7,#9);
+    \draw[black!75,->,line width=.8pt] (#6,0)--(#7,0);
+    \draw[black!75,->,line width=.8pt] (0,#8)--(0,#9);
+    \ifx#5H
+     \draw[gold!85!black,densely dashed,line width=1.0pt] (#6,{\KK+\BB/\AA*(#6-\HH)})--(#7,{\KK+\BB/\AA*(#7-\HH)});
+     \draw[gold!85!black,densely dashed,line width=1.0pt] (#6,{\KK-\BB/\AA*(#6-\HH)})--(#7,{\KK-\BB/\AA*(#7-\HH)});
+     \draw[navy!65,densely dotted,line width=1.05pt] ({\HH-\AA},{\KK-\BB}) rectangle ({\HH+\AA},{\KK+\BB});
+     \draw[teal!85!black,line width=1.6pt] plot[domain=-3.2:3.2,samples=220,variable=\t] ({\HH+\AA*cosh(\t)},{\KK+\BB*sinh(\t)});
+     \draw[teal!85!black,line width=1.6pt] plot[domain=-3.2:3.2,samples=220,variable=\t] ({\HH-\AA*cosh(\t)},{\KK+\BB*sinh(\t)});
+     \fill[rose] ({\HH-\AA},\KK) circle(2.9pt) ({\HH+\AA},\KK) circle(2.9pt);
+     \fill[gold!90!black] ({\HH-\CC},\KK) circle(2.7pt) ({\HH+\CC},\KK) circle(2.7pt);
+    \else
+     \draw[gold!85!black,densely dashed,line width=1.0pt] (#6,{\KK+\AA/\BB*(#6-\HH)})--(#7,{\KK+\AA/\BB*(#7-\HH)});
+     \draw[gold!85!black,densely dashed,line width=1.0pt] (#6,{\KK-\AA/\BB*(#6-\HH)})--(#7,{\KK-\AA/\BB*(#7-\HH)});
+     \draw[navy!65,densely dotted,line width=1.05pt] ({\HH-\BB},{\KK-\AA}) rectangle ({\HH+\BB},{\KK+\AA});
+     \draw[teal!85!black,line width=1.6pt] plot[domain=-3.2:3.2,samples=220,variable=\t] ({\HH+\BB*sinh(\t)},{\KK+\AA*cosh(\t)});
+     \draw[teal!85!black,line width=1.6pt] plot[domain=-3.2:3.2,samples=220,variable=\t] ({\HH+\BB*sinh(\t)},{\KK-\AA*cosh(\t)});
+     \fill[rose] (\HH,{\KK-\AA}) circle(2.9pt) (\HH,{\KK+\AA}) circle(2.9pt);
+     \fill[gold!90!black] (\HH,{\KK-\CC}) circle(2.7pt) (\HH,{\KK+\CC}) circle(2.7pt);
+    \fi
+    \fill[navy] (\HH,\KK) circle(2.8pt);
+    \end{scope}
+    \node[above left,font=\tiny,inner sep=1pt] at (0,#9) {$y$};
+    \node[below right,font=\tiny,inner sep=1pt] at (#7,0) {$x$};
+    \foreach \xx in {#6,...,#7}{%
+     \pgfmathtruncatemacro{\good}{mod(abs(\xx),2)==0 ? 1:0}
+     \ifnum\good=1\relax\ifnum\xx=0\relax\else\node[below,font=\tiny,text=black!70,inner sep=.7pt] at (\xx,0) {\xx};\fi\fi}
+    \foreach \yy in {#8,...,#9}{%
+     \pgfmathtruncatemacro{\good}{mod(abs(\yy),2)==0 ? 1:0}
+     \ifnum\good=1\relax\ifnum\yy=0\relax\else\node[left,font=\tiny,text=black!70,inner sep=.7pt] at (0,\yy) {\yy};\fi\fi}
+    \end{tikzpicture}}
+
+    % Section 7.3: coordinate grid with labeled axes, used INSIDE a tikzpicture.
+    % Usage: \coordgrid{xmin}{xmax}{ymin}{ymax}  (integers)
+    % (written with ">" only, because "less than" is not allowed here in XML)
+    \newcommand{\coordgrid}[4]{%
+    \draw[gray!18,step=1,very thin] (#1,#3) grid (#2,#4);
+    \draw[gray!45,thin] (#1,#3) rectangle (#2,#4);
+    \begin{scope}\clip (#1,#3) rectangle (#2,#4);
+    \draw[black!70,line width=.9pt,->] (#1,0)--(#2,0);
+    \draw[black!70,line width=.9pt,->] (0,#3)--(0,#4);
+    \end{scope}
+    \foreach \xx in {-12,-10,-8,-6,-4,-2,2,4,6,8,10,12}{%
+     \ifnum\xx>#1\relax\ifnum#2>\xx\relax
+     \node[below,font=\tiny,inner sep=.7pt,text=graytext,fill=white] at (\xx,0) {\xx};\fi\fi}
+    \foreach \yy in {-12,-10,-8,-6,-4,-2,2,4,6,8,10,12}{%
+     \ifnum\yy>#3\relax\ifnum#4>\yy\relax
+     \node[left,font=\tiny,inner sep=.7pt,text=graytext,fill=white] at (0,\yy) {\yy};\fi\fi}
+    \node[font=\tiny,above left,inner sep=.5pt] at (0,#4) {$y$};
+    \node[font=\tiny,below right,inner sep=.5pt] at (#2,0) {$x$};
+    }
+    </latex-image-preamble>
+
+<rename element="algorithm">Problem-Solving Strategy</rename>
+<rename element="activity">Example</rename>
 
 </docinfo>

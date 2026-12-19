@@ -1,18 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- This frontmatter division will contain all content before the -->
-<!-- first chapter. Fill in and comment/uncomment to see how this -->
-<!-- works. -->
+<!-- This frontmatter division contains all content before the first chapter. -->
 
-<frontmatter xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="frontmatter">
+<frontmatter xmlns:xi="http://www.w3.org/2001/XInclude"
+             xml:id="frontmatter"
+             >
   <bibinfo>
     <author>
-      <personname>Instructor Lastname</personname>
-      <department>Mathematical Sciences</department>
-      <institution>University of Templates</institution>
+      <personname>Instructor: Ruben Mamani</personname>
+      <department>Department of Mathematics and Statistics</department>
+      <institution>University of Toledo</institution>
     </author>
-    <date>
-      Last Updated: <today />
-    </date>
   </bibinfo>
 
   <!-- This displays the title page information -->
@@ -20,5 +17,38 @@
     <titlepage-items/>
   </titlepage>
 
-</frontmatter>
+  <!-- Welcome page. Besides greeting students, it gives the front    -->
+  <!-- matter a page of its own, which PreTeXt needs so the "Next"    -->
+  <!-- button on the title page works. Do not remove it.              -->
+  <preface xml:id="welcome">
+    <title>Welcome</title>
 
+    <p>
+      Welcome to <term>MATH 1850 Calculus I</term>! This site collects everything you need for the course in one place. You can use it on a computer, tablet, or phone.
+    </p>
+
+    <p>
+      <term>What you will find here:</term>
+    </p>
+    <ul>
+      <li><xref ref="course-documents" text="title"/>: the syllabus, with the grading policy, exam dates, and the list of topics.</li>
+      <li><xref ref="course-notes" text="title"/>: notes for each section of the textbook, with worked examples, graphs, interactive figures, and video lessons.</li>
+    </ul>
+
+    <p>
+      <term>How to move around:</term>
+    </p>
+    <ul>
+      <li>Use <term>Contents</term> at the top left to jump to any section.</li>
+      <li>Use the <term>Prev</term> and <term>Next</term> buttons to go through the pages in order.</li>
+      <li>Use the <term>search</term> button (the magnifying glass) to find a topic quickly.</li>
+      <li>In the examples, click <term>Solution</term> to show the worked answer. Try each problem on your own first!</li>
+      <li>In the interactive figures, drag the points and move the sliders. Watching how a picture changes is one of the best ways to understand an idea in calculus.</li>
+    </ul>
+
+    <p>
+      The notes are meant to help you review what we covered in class. They are not a substitute for attending class or reading the textbook.
+    </p>
+  </preface>
+
+</frontmatter>

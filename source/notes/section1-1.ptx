@@ -1,0 +1,1255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="section-1-1">
+    <title>Section 1.1 Review of Functions</title>
+
+    <!-- ========================================================
+         INTRODUCTION
+         ======================================================== -->
+
+    <introduction>
+        <p>
+            <term>Learning goals:</term> Write sets of numbers in interval notation and set-builder notation; understand what makes a relation a function; use function notation; find the domain of a function from its formula; evaluate functions, including piecewise defined functions; and find compositions of functions.
+        </p>
+
+        <!-- Video -->
+        <p><url href="https://echo360.org/media/df333b39-94ca-4903-86e9-14142b805ca1/public">Review of Functions Video Lesson</url></p>
+
+        <p>
+            Calculus is the mathematics of <em>change</em>: how fast something grows, where a graph turns around, how much area builds up under a curve. Every one of those questions is asked about a <term>function</term>. So before we start calculus, we review the language of functions that we will use all semester.
+        </p>
+    </introduction>
+
+    <!-- ========================================================
+         INTERVALS
+         ======================================================== -->
+
+    <subsection xml:id="intervals">
+        <title>Intervals</title>
+
+        <p>
+            Let's begin with, <q>How do I answer the question?</q> In math, very often the answer is simply a number. It might be an integer, like <m>-3</m>, or something more complicated, like an ordered pair. Very often in calculus, though, the <q>answer</q> is a <em>range</em> of numbers. For example, the answer might be <q>all the values between <m>-2</m> and <m>3</m>.</q> We know what that means in words, but how do we write it in math?
+        </p>
+
+        <definition>
+            <title>Interval</title>
+            <p>
+                An <term>interval</term> is the set of all real numbers between two values on the number line. To write an interval, we <em>only write the endpoints</em>; all the values in between are understood to be part of the interval.
+            </p>
+        </definition>
+
+        <p>
+            The picture below shows all the numbers between <m>-2</m> and <m>3</m>, including <m>3</m> but not <m>-2</m>. In interval notation, this is <m>(-2, 3]</m>.
+        </p>
+
+        <figure xml:id="fig-1-1-interval">
+            <caption>The interval <m>(-2,3]</m>, drawn two ways</caption>
+            <image width="85%">
+                <shortdescription>Two number lines from -6 to 6. On both, the segment from -2 to 3 is shaded. The top line uses an open circle at -2 and a filled circle at 3. The bottom line uses a parenthesis at -2 and a square bracket at 3, as in our textbook.</shortdescription>
+                <latex-image>
+                    <![CDATA[
+                    \begin{adjustbox}{max width=\linewidth}
+                    \begin{tikzpicture}[x=0.75cm,y=0.75cm,font=\small,>=Latex]
+                      % --- top: circles ---
+                      \begin{scope}[shift={(0,0)}]
+                        \draw[<->,black!70,line width=.7pt] (-6.6,0)--(6.6,0);
+                        \foreach \t in {-6,...,6} {\draw[black!60] (\t,.12)--(\t,-.12) node[below=6pt,font=\small,text=graytext] {$\t$};}
+                        \draw[teal,line width=3pt] (-2,0)--(3,0);
+                        \draw[teal,line width=1.2pt,fill=white] (-2,0) circle(5pt);
+                        \fill[teal] (3,0) circle(5pt);
+                        \node[anchor=west,text=navy,font=\small] at (7,0) {\large circles};
+                        \node[anchor=south east,text=rose,font=\small] at (-1.75,0.3) {open: $-2$ not included};
+                        \node[anchor=south west,text=navy,font=\small] at (2.75,0.3) {closed: $3$ included};
+                      \end{scope}
+                      % --- bottom: brackets (textbook style) ---
+                      \begin{scope}[shift={(0,-2.2)}]
+                        \draw[<->,black!70,line width=.7pt] (-6.6,0)--(6.6,0);
+                        \foreach \t in {-6,...,6} {\draw[black!60] (\t,.12)--(\t,-.12) node[below=6pt,font=\small,text=graytext] {$\t$};}
+                        \draw[teal,line width=3pt] (-2,0)--(3,0);
+                        \node[teal,font=\bfseries\LARGE,inner sep=0pt] at (-1.95,0.03) {(};
+                        \node[teal,font=\bfseries\LARGE,inner sep=0pt] at (2.95,0.03) {]};
+                        \node[anchor=west,text=navy,font=\small] at (7,0) {\large brackets (our textbook)};
+                      \end{scope}
+                    \end{tikzpicture}
+                    \end{adjustbox}
+                    ]]>
+                </latex-image>
+            </image>
+        </figure>
+
+        <p>
+            What is going on with the parenthesis, the square bracket, and the open and closed circles?
+        </p>
+        <ul>
+            <li>
+                <p>
+                    The <term>open circle</term> (or <term>parenthesis</term>) at <m>-2</m> means that <m>-2</m> is <em>not</em> included, but numbers as close as we like to <m>-2</m> are: <m>-1.9</m>, <m>-1.99</m>, <m>-1.999</m>, <m>-1.99999999</m>, and so on.
+                </p>
+            </li>
+            <li>
+                <p>
+                    The <term>closed circle</term> (or <term>square bracket</term>) at <m>3</m> means that <m>3</m> <em>is</em> included.
+                </p>
+            </li>
+        </ul>
+
+        <p>
+            Another way to write this interval is with <term>set-builder notation</term>:
+        </p>
+        <md>\{\, x \mid -2 \lt x \leq 3 \,\}</md>
+        <p>
+            We read this as <q>the set of all <m>x</m> such that <m>-2</m> is less than <m>x</m> and <m>x</m> is less than or equal to <m>3</m>.</q>
+        </p>
+
+        <p>
+            Our interval contains <em>all</em> the real numbers between <m>-2</m> and <m>3</m>, not just the integers. The numbers <m>-1</m>, <m>0</m>, <m>1</m>, <m>2</m>, and <m>3</m> are in the interval, and so are numbers like <m>\frac{\pi}{2}</m>, <m>-\frac{3}{2}</m>, <m>\sqrt{2}</m>, and <m>2.5</m>. However, <m>-2</m> is <em>not</em> in the interval. We say this interval is <term>open on the left</term> and <term>closed on the right</term>.
+        </p>
+
+        <p>
+            Saying an endpoint is <q>open</q> or <q>closed</q> is just a way to say whether we exclude it or include it. This may seem like a small difference, but it becomes very important later when we look for <em>limits</em>, <em>maximums</em>, and <em>minimums</em>.
+        </p>
+
+        <ul>
+            <li>If <em>both</em> endpoints are included, the interval is a <term>closed interval</term>, like <m>[a,b]</m>.</li>
+            <li>If <em>both</em> endpoints are excluded, the interval is an <term>open interval</term>, like <m>(a,b)</m>.</li>
+            <li>If the interval goes on forever, we write <m>-\infty</m> or <m>\infty</m> as the endpoint and <em>always</em> use a parenthesis there, since <m>\infty</m> is not a number we can include.</li>
+        </ul>
+
+        <p>
+            <term>Remember:</term> in interval notation the <em>smaller</em> number is written on the left and the <em>larger</em> number on the right, just as on the number line. So <m>[3, -2)</m> is <em>not</em> a proper interval, because <m>3</m> is larger than <m>-2</m>. (And don't forget: <m>3</m> is larger than <m>-10</m>, too!)
+        </p>
+
+        <table xml:id="table-1-1-intervals">
+            <title>Intervals on the Real Number Line (with <m>a \lt b</m>)</title>
+            <tabular halign="center">
+                <row bottom="major">
+                    <cell><strong>Interval Notation</strong></cell>
+                    <cell><strong>Set-Builder Notation</strong></cell>
+                    <cell><strong>In words</strong></cell>
+                </row>
+                <row>
+                    <cell><m>(a,b)</m></cell>
+                    <cell><m>\{x \mid a \lt x \lt b\}</m></cell>
+                    <cell>open interval</cell>
+                </row>
+                <row>
+                    <cell><m>[a,b]</m></cell>
+                    <cell><m>\{x \mid a \leq x \leq b\}</m></cell>
+                    <cell>closed interval</cell>
+                </row>
+                <row>
+                    <cell><m>[a,b)</m></cell>
+                    <cell><m>\{x \mid a \leq x \lt b\}</m></cell>
+                    <cell>closed on the left, open on the right</cell>
+                </row>
+                <row>
+                    <cell><m>(a,b]</m></cell>
+                    <cell><m>\{x \mid a \lt x \leq b\}</m></cell>
+                    <cell>open on the left, closed on the right</cell>
+                </row>
+                <row>
+                    <cell><m>(a,\infty)</m></cell>
+                    <cell><m>\{x \mid x \gt a\}</m></cell>
+                    <cell>all numbers greater than <m>a</m></cell>
+                </row>
+                <row>
+                    <cell><m>[a,\infty)</m></cell>
+                    <cell><m>\{x \mid x \geq a\}</m></cell>
+                    <cell>all numbers greater than or equal to <m>a</m></cell>
+                </row>
+                <row>
+                    <cell><m>(-\infty,b)</m></cell>
+                    <cell><m>\{x \mid x \lt b\}</m></cell>
+                    <cell>all numbers less than <m>b</m></cell>
+                </row>
+                <row>
+                    <cell><m>(-\infty,b]</m></cell>
+                    <cell><m>\{x \mid x \leq b\}</m></cell>
+                    <cell>all numbers less than or equal to <m>b</m></cell>
+                </row>
+                <row>
+                    <cell><m>(-\infty,\infty)</m></cell>
+                    <cell><m>\{x \mid x \text{ is a real number}\}</m></cell>
+                    <cell>all real numbers, <m>\R</m></cell>
+                </row>
+            </tabular>
+        </table>
+
+        <p>
+            <term>Try it yourself:</term> drag the two endpoints along the number line below, and click an endpoint (or use the buttons) to switch it between <em>open</em> and <em>closed</em>. You can also send an end off to <m>\pm\infty</m>. The interval notation, the set-builder notation, and the inequality all update together, so you can see that they are three ways of saying the same thing.
+        </p>
+
+        <!-- Interactive: assets/interactives/interval-builder.html (self-contained HTML/JS) -->
+        <figure xml:id="fig-1-1-interval-builder">
+            <caption>Interactive: building an interval on the number line</caption>
+            <interactive xml:id="interactive-interval-builder" iframe="interactives/interval-builder.html" width="100%" aspect="16:9">
+                <shortdescription>Interactive number line with two draggable endpoints. Each endpoint can be open or closed, or sent to infinity. The interval notation, set-builder notation, and inequality update as the endpoints change.</shortdescription>
+            </interactive>
+        </figure>
+
+        <activity>
+            <statement>
+                <p>
+                    Write each set in interval notation.
+                </p>
+                <ol marker="a.">
+                    <li><m>\{x \mid -4 \leq x \lt 1\}</m></li>
+                    <li>All real numbers greater than or equal to <m>5</m>.</li>
+                    <li><m>\{x \mid x \lt 0\}</m></li>
+                </ol>
+            </statement>
+            <solution>
+                <ol marker="a.">
+                    <li><m>[-4, 1)</m>. The endpoint <m>-4</m> is included (<m>\leq</m>), so it gets a bracket; <m>1</m> is not included (<m>\lt</m>), so it gets a parenthesis.</li>
+                    <li><m>[5, \infty)</m>. The <m>5</m> is included, and the interval goes on forever to the right, so we use a parenthesis at <m>\infty</m>.</li>
+                    <li><m>(-\infty, 0)</m>. Zero itself is not included.</li>
+                </ol>
+            </solution>
+        </activity>
+    </subsection>
+
+    <!-- ========================================================
+         FUNCTIONS
+         ======================================================== -->
+
+    <subsection xml:id="functions">
+        <title>Functions</title>
+
+        <definition>
+            <title>Relation, Domain, Range, and Function</title>
+            <ul>
+                <li>A set of ordered pairs <m>(x, y)</m> is called a <term>relation</term> in <m>x</m> and <m>y</m>.</li>
+                <li>The set of <m>x</m> values in the ordered pairs is called the <term>domain</term> of the relation.</li>
+                <li>The set of <m>y</m> values in the ordered pairs is called the <term>range</term> of the relation.</li>
+                <li>Given a relation in <m>x</m> and <m>y</m>, we say that <m>y</m> is a <term>function</term> of <m>x</m> if for <em>each</em> value of <m>x</m> in the domain, there is <em>exactly one</em> value of <m>y</m> in the range.</li>
+            </ul>
+        </definition>
+
+        <p>
+            <term>In other words:</term> a function is a rule that takes <term>inputs</term> and gives <term>outputs</term>, so that <em>each input gives exactly one output</em>. The set of inputs is the <term>domain</term> and the set of outputs is the <term>range</term>. It can help to picture a function as a machine: you drop in an input <m>x</m>, and the machine gives back exactly one output <m>f(x)</m>.
+        </p>
+
+        <figure xml:id="fig-1-1-machine">
+            <caption>A function as a machine</caption>
+            <image width="70%">
+                <shortdescription>A box labeled f, the function machine. An arrow brings the input x into the left side of the box, and an arrow carries the output f of x out of the right side.</shortdescription>
+                <latex-image>
+                    <![CDATA[
+                    \begin{adjustbox}{max width=\linewidth}
+                    \begin{tikzpicture}[font=\small,>=Latex]
+                      \node[draw=navy,line width=1.2pt,fill=teal!10,rounded corners=6pt,minimum width=4cm,minimum height=2cm,align=center] (M) at (0,0) {\textbf{\large function machine}\\[2pt] \Large $f$};
+                      \node[draw=gold,line width=1pt,fill=gold!10,rounded corners=3pt,minimum width=1.4cm,minimum height=.8cm,align=center] (I) at (-4.3,0) {input\\ $x$};
+                      \node[draw=rose,line width=1pt,fill=rose!10,rounded corners=3pt,minimum width=1.4cm,minimum height=.8cm,align=center] (O) at (4.3,0) {output\\ $f(x)$};
+                      \draw[->,line width=1.3pt,gold!90!black] (I)--(M);
+                      \draw[->,line width=1.3pt,rose] (M)--(O);
+                      \node[text=graytext,font=\footnotesize] at (0,-1.45) {each input gives \textbf{exactly one} output};
+                    \end{tikzpicture}
+                    \end{adjustbox}
+                    ]]>
+                </latex-image>
+            </image>
+        </figure>
+
+        <p>
+            For example, the rule <q>square the input and add <m>1</m></q> applied to the inputs <m>-2, -1, 0, 1</m> gives the outputs <m>5, 2, 1, 2</m>. Each input has exactly one arrow coming out of it, so this is a function. It can be written as the set of ordered pairs
+        </p>
+        <md>\{(-2,5),\ (-1,2),\ (0,1),\ (1,2)\}</md>
+
+        <figure xml:id="fig-1-1-mapping">
+            <caption>The function <m>x \mapsto x^2+1</m> as a mapping diagram</caption>
+            <image width="60%">
+                <shortdescription>Two ovals. The left oval, the domain, contains -2, -1, 0, 1. The right oval, the range, contains 5, 2, 1. Arrows go from -2 to 5, from -1 to 2, from 0 to 1, and from 1 to 2. Two different inputs go to the output 2, which is allowed.</shortdescription>
+                <latex-image>
+                    <![CDATA[
+                    \begin{adjustbox}{max width=\linewidth}
+                    \begin{tikzpicture}[font=\small,>=Latex]
+                      \draw[navy,line width=1pt,fill=navy!5] (0,0) ellipse (1.1 and 2.1);
+                      \draw[rose,line width=1pt,fill=rose!5] (5,0) ellipse (1.1 and 2.1);
+                      \node[font=\bfseries,text=navy] at (0,2.5) {Domain (inputs)};
+                      \node[font=\bfseries,text=rose] at (5,2.5) {Range (outputs)};
+                      \node (a) at (0,1.35) {$-2$}; \node (b) at (0,.45) {$-1$};
+                      \node (c) at (0,-.45) {$0$};  \node (d) at (0,-1.35) {$1$};
+                      \node (p) at (5,1.1) {$5$}; \node (q) at (5,0) {$2$}; \node (r) at (5,-1.1) {$1$};
+                      \draw[->,teal,line width=1pt] (a)--(p);
+                      \draw[->,teal,line width=1pt] (b)--(q);
+                      \draw[->,teal,line width=1pt] (c)--(r);
+                      \draw[->,teal,line width=1pt] (d)--(q);
+                      \node[text=graytext,font=\footnotesize] at (2.5,-2.5) {rule: $x^2+1$};
+                    \end{tikzpicture}
+                    \end{adjustbox}
+                    ]]>
+                </latex-image>
+            </image>
+        </figure>
+
+        <p>
+            <term>Notice:</term> two different inputs, <m>-1</m> and <m>1</m>, both give the output <m>2</m>. That is fine! What a function does <em>not</em> allow is one input with two different outputs.
+        </p>
+
+        <paragraphs xml:id="function-notation">
+            <title>Function Notation</title>
+            <p>
+                A function <em>may</em> be defined by an equation in two variables. For example, <m>y = 3x^2 - 4</m> defines <m>y</m> as a function of <m>x</m>, since for any real number <m>x</m> there is exactly <em>one</em> corresponding value of <m>y</m>. To make it clear that the relation is a function, we use <term>function notation</term> and write
+            </p>
+            <md>f(x) = 3x^2 - 4</md>
+            <p>
+                We read this as <q><m>f</m> of <m>x</m> equals <m>3</m> <m>x</m> squared minus <m>4</m>.</q> With function notation:
+            </p>
+            <ul>
+                <li><m>f</m> is the <term>name</term> of the function (it could be <m>f</m>, <m>g</m>, <m>h</m>, <m>F</m>, <m>G</m>, or another letter);</li>
+                <li><m>x</m> is the <term>input</term> (the <term>independent variable</term>), taken from the domain;</li>
+                <li><m>f(x)</m> is the <term>output</term> (the <m>y</m> value) for that <m>x</m>. It is <em>not</em> <q><m>f</m> times <m>x</m></q>.</li>
+            </ul>
+        </paragraphs>
+
+        <paragraphs xml:id="graph-of-function">
+            <title>The Graph of a Function</title>
+            <p>
+                The <term>graph</term> of a function <m>f</m> is the collection of all ordered pairs <m>(x, f(x))</m> such that <m>x</m> is in the domain of <m>f</m>. Every point <m>(x,y)</m> on the graph <q>satisfies</q> the equation <m>y = f(x)</m>; that is, it makes a true statement.
+            </p>
+        </paragraphs>
+
+        <figure xml:id="fig-1-1-cubic">
+            <caption>The graph of <m>f(x) = 2x^3 - 4x^2 + 2</m></caption>
+            <image width="55%">
+                <shortdescription>Graph of f of x equals 2x cubed minus 4x squared plus 2. The curve rises to a high point near (0, 2), falls to a low point between x equals 1 and x equals 2, and rises again. The points (-1, -4), (0, 2), (1, 0), and (2, 2) are marked.</shortdescription>
+                <latex-image>
+                    <![CDATA[
+                    \begin{adjustbox}{max width=\linewidth}
+                    \begin{tikzpicture}[x=0.8cm,y=0.42cm,font=\scriptsize,>=Latex]
+                      \draw[step=1,black!10,thin] (-3,-6) grid (4,6);
+                      \draw[->,black!80,line width=.7pt] (-3.3,0)--(4.4,0) node[anchor=west] {$x$};
+                      \draw[->,black!80,line width=.7pt] (0,-6.4)--(0,6.6) node[anchor=south] {$y$};
+                      \foreach \t in {-2,-1,1,2,3} {\node[below,text=graytext] at (\t,0) {$\t$};}
+                      \foreach \t in {-4,-2,2,4} {\node[left,text=graytext] at (0,\t) {$\t$};}
+                      \draw[teal!80!black,line width=1.5pt,domain=-1.12:2.35,samples=120,smooth] plot (\x,{2*\x*\x*\x-4*\x*\x+2});
+                      \fill[navy] (-1,-4) circle(2.4pt) (0,2) circle(2.4pt) (1,0) circle(2.4pt) (2,2) circle(2.4pt);
+                      \node[left,fill=white,inner sep=1pt] at (-1.05,-4) {$(-1,-4)$};
+                      \node[above left,fill=white,inner sep=1pt] at (-0.05,2.1) {$(0,2)$};
+                      \node[above right,fill=white,inner sep=1pt] at (1.0,0.15) {$(1,0)$};
+                      \node[right,fill=white,inner sep=1pt] at (2.08,1.9) {$(2,2)$};
+                    \end{tikzpicture}
+                    \end{adjustbox}
+                    ]]>
+                </latex-image>
+            </image>
+        </figure>
+
+        <p>
+            For example, the point <m>(2,2)</m> is on this graph because <m>f(2) = 2(2)^3 - 4(2)^2 + 2 = 16 - 16 + 2 = 2</m>. In the same way, <m>f(-1) = -2 - 4 + 2 = -4</m>, so <m>(-1,-4)</m> is on the graph.
+        </p>
+
+        <paragraphs xml:id="vertical-line-test">
+            <title>The Vertical Line Test</title>
+            <p>
+                How can we tell from a <em>picture</em> whether a graph is the graph of a function? A vertical line <m>x = c</m> hits the graph at every point whose input is <m>c</m>. If some vertical line hits the graph <em>more than once</em>, then that one input has more than one output, so the graph is <em>not</em> a function.
+            </p>
+        </paragraphs>
+
+        <assemblage xml:id="vlt-rule">
+            <title>Vertical Line Test</title>
+            <p>
+                A graph in the <m>xy</m>-plane is the graph of a function if and only if <em>every</em> vertical line crosses the graph <em>at most once</em>.
+            </p>
+        </assemblage>
+
+        <p>
+            <term>Try it yourself:</term> pick a curve and drag the vertical line from left to right. The line turns <em>red</em> as soon as it crosses the curve more than once. Which of the curves are functions of <m>x</m>?
+        </p>
+
+        <!-- Interactive: assets/interactives/vertical-line-test.html (self-contained HTML/JS) -->
+        <figure xml:id="fig-1-1-vlt">
+            <caption>Interactive: the vertical line test</caption>
+            <interactive xml:id="interactive-vertical-line-test" iframe="interactives/vertical-line-test.html" width="100%" aspect="4:3">
+                <shortdescription>A choice of curves (a parabola, a cubic, a circle, a sideways parabola, and the piecewise function from this section) with a draggable vertical line. The number of intersection points is shown, and the line turns red when it crosses the curve more than once.</shortdescription>
+            </interactive>
+        </figure>
+    </subsection>
+
+    <!-- ========================================================
+         DOMAIN
+         ======================================================== -->
+
+    <subsection xml:id="finding-domain">
+        <title>Finding the Domain from a Formula</title>
+
+        <p>
+            How do we find the domain if we don't have the graph? Unless we are told otherwise, the domain of a function given by a formula is <em>every real number for which the formula makes sense</em>. So we start with all real numbers and remove the trouble spots. For now there are only two trouble spots to watch for:
+        </p>
+
+        <algorithm>
+            <title>How to Find the Domain of a Function</title>
+            <ol>
+                <li><term>Denominators cannot equal zero.</term> Set the denominator <m>\neq 0</m> and remove those <m>x</m> values.</li>
+                <li><term>Even roots cannot have a negative radicand.</term> For <m>\sqrt{\ \ }</m>, <m>\sqrt[4]{\ \ }</m>, and so on, set the expression under the root <m>\geq 0</m>.</li>
+                <li>Write the answer in interval notation.</li>
+            </ol>
+        </algorithm>
+
+        <p>
+            <term>Remember:</term> odd roots, like <m>\sqrt[3]{x}</m>, are fine for negative numbers: <m>\sqrt[3]{-8} = -2</m>. Only <em>even</em> roots cause trouble.
+        </p>
+
+        <activity>
+            <statement>
+                <p>
+                    Find the domain of <m>f(x) = \dfrac{x+2}{x^2 - 2x - 8}</m>.
+                </p>
+            </statement>
+            <solution>
+                <p>
+                    The only trouble spot is the denominator, which cannot be zero. Factor it:
+                </p>
+                <md>x^2 - 2x - 8 = (x-4)(x+2)</md>
+                <p>
+                    So the denominator is zero when <m>x = 4</m> or <m>x = -2</m>. We remove these two numbers from the real line:
+                </p>
+                <md>\text{Domain: } (-\infty, -2) \cup (-2, 4) \cup (4, \infty)</md>
+                <p>
+                    <term>Careful:</term> you might notice that <m>\frac{x+2}{(x-4)(x+2)}</m> simplifies to <m>\frac{1}{x-4}</m>. But the domain is found from the <em>original</em> formula, so <m>x = -2</m> is still not allowed. (We will see in Chapter 2 that this kind of point creates a <q>hole</q> in the graph.)
+                </p>
+            </solution>
+        </activity>
+
+        <activity>
+            <statement>
+                <p>
+                    Find the domain of <m>f(x) = \sqrt{6 - x}</m>.
+                </p>
+            </statement>
+            <solution>
+                <p>
+                    This is an even (square) root, so the radicand must not be negative:
+                </p>
+                <md>6 - x \geq 0 \implies 6 \geq x \implies x \leq 6</md>
+                <md>\text{Domain: } (-\infty, 6]</md>
+                <p>
+                    Check with a number: <m>f(2) = \sqrt{4} = 2</m> works, but <m>f(10) = \sqrt{-4}</m> is not a real number.
+                </p>
+            </solution>
+        </activity>
+
+        <activity>
+            <statement>
+                <p>
+                    Find the domain of <m>f(x) = \dfrac{1}{\sqrt{x+2}}</m>.
+                </p>
+            </statement>
+            <solution>
+                <p>
+                    Here we have <em>both</em> trouble spots. The square root needs <m>x + 2 \geq 0</m>, and since the root is in the denominator it also cannot be zero, so <m>x + 2 \neq 0</m>. Together:
+                </p>
+                <md>x + 2 \gt 0 \implies x \gt -2</md>
+                <md>\text{Domain: } (-2, \infty)</md>
+                <p>
+                    Notice the parenthesis at <m>-2</m>: compare this with <m>g(x) = \sqrt{x+2}</m>, whose domain is <m>[-2,\infty)</m>.
+                </p>
+            </solution>
+        </activity>
+    </subsection>
+
+    <!-- ========================================================
+         DOMAIN AND RANGE FROM A GRAPH
+         ======================================================== -->
+
+    <subsection xml:id="domain-range-graph">
+        <title>Domain and Range from a Graph</title>
+
+        <p>
+            When we have the <em>graph</em> of a function, we can read the domain and range directly from the picture. The idea is to look at the <q>shadow</q> the graph makes on each axis.
+        </p>
+
+        <algorithm>
+            <title>How to Find the Domain and Range from a Graph</title>
+            <ol>
+                <li><term>Domain:</term> imagine flattening the graph straight down (or up) onto the <m>x</m>-axis. The set of <m>x</m> values covered by this shadow is the <term>domain</term>. Read it from <em>left to right</em>.</li>
+                <li><term>Range:</term> imagine flattening the graph sideways onto the <m>y</m>-axis. The set of <m>y</m> values covered is the <term>range</term>. Read it from <em>bottom to top</em>.</li>
+                <li>
+                    <p>Look carefully at the ends of the graph:</p>
+                    <ul>
+                        <li>a <term>filled dot</term> means the point is included: use a bracket <m>[\ ]</m>;</li>
+                        <li>an <term>open dot</term> means the point is not included: use a parenthesis <m>(\ )</m>;</li>
+                        <li>an <term>arrow</term> means the graph keeps going: use <m>-\infty</m> or <m>\infty</m> with a parenthesis.</li>
+                    </ul>
+                </li>
+                <li>Write each answer in interval notation.</li>
+            </ol>
+        </algorithm>
+
+        <activity xml:id="ex-domain-range-graph">
+            <statement>
+                <p>
+                    Find the domain and range of the function graphed below.
+                </p>
+                <figure xml:id="fig-1-1-dr-example">
+                    <caption>A function with one filled endpoint and one open endpoint</caption>
+                    <image width="50%">
+                        <shortdescription>A curved graph shaped like an upside-down parabola. It starts at a filled dot at (-3, -5), rises to a highest point at (1, 3), and comes down to an open dot at (3, 1).</shortdescription>
+                        <latex-image>
+                            <![CDATA[
+                            \begin{adjustbox}{max width=\linewidth}
+                            \begin{tikzpicture}[x=0.55cm,y=0.55cm,font=\scriptsize,>=Latex]
+                              \coordgrid{-5}{5}{-6}{5}
+                              \draw[teal!80!black,line width=1.5pt,domain=-3:2.93,samples=80,smooth] plot (\x,{-0.5*(\x-1)*(\x-1)+3});
+                              \fill[teal!80!black] (-3,-5) circle(3.2pt);
+                              \draw[teal!80!black,line width=1.2pt,fill=white] (3,1) circle(3.2pt);
+                              \node[left,fill=white,inner sep=1pt] at (-3.15,-5) {$(-3,-5)$};
+                              \node[above,fill=white,inner sep=1pt] at (1,3.15) {$(1,3)$};
+                              \node[right,fill=white,inner sep=1pt] at (3.2,1) {$(3,1)$};
+                            \end{tikzpicture}
+                            \end{adjustbox}
+                            ]]>
+                        </latex-image>
+                    </image>
+                </figure>
+            </statement>
+            <solution>
+                <p>
+                    <term>Domain.</term> Flatten the graph onto the <m>x</m>-axis. The graph starts at <m>x = -3</m> with a <em>filled</em> dot, so <m>-3</m> is included. It ends at <m>x = 3</m> with an <em>open</em> dot, so <m>3</m> is not included.
+                </p>
+                <md>\text{Domain: } [-3, 3)</md>
+                <p>
+                    <term>Range.</term> Flatten the graph onto the <m>y</m>-axis. The lowest point is the filled dot at height <m>y = -5</m>, and the highest point is <m>(1,3)</m>, at height <m>y = 3</m>. Every height in between is reached.
+                </p>
+                <md>\text{Range: } [-5, 3]</md>
+                <p>
+                    <term>Careful:</term> the open dot at <m>(3,1)</m> does <em>not</em> make the range open at <m>1</m>. The height <m>y = 1</m> is still reached at another point of the graph (on the left side). For the range, only the lowest and highest heights matter.
+                </p>
+                <figure xml:id="fig-1-1-dr-shadows">
+                    <caption>The shadows of the graph: the domain on the <m>x</m>-axis and the range on the <m>y</m>-axis</caption>
+                    <image width="50%">
+                        <shortdescription>The same graph, with its shadow on the x-axis drawn as a thick red bar from -3 (bracket) to 3 (parenthesis), and its shadow on the y-axis drawn as a thick gold bar from -5 to 3 (brackets on both ends).</shortdescription>
+                        <latex-image>
+                            <![CDATA[
+                            \begin{adjustbox}{max width=\linewidth}
+                            \begin{tikzpicture}[x=0.55cm,y=0.55cm,font=\scriptsize,>=Latex]
+                              \coordgrid{-5}{5}{-6}{5}
+                              \draw[black!25,densely dashed] (-3,-5)--(-3,0) (3,1)--(3,0) (-3,-5)--(0,-5) (1,3)--(0,3);
+                              \draw[teal!50,line width=1.3pt,domain=-3:2.93,samples=80,smooth] plot (\x,{-0.5*(\x-1)*(\x-1)+3});
+                              \fill[teal!50] (-3,-5) circle(3pt);
+                              \draw[teal!50,line width=1.1pt,fill=white] (3,1) circle(3pt);
+                              \draw[rose,line width=4pt,opacity=.85] (-3,0)--(3,0);
+                              \draw[gold,line width=4pt,opacity=.85] (0,-5)--(0,3);
+                              \node[rose,font=\bfseries\large,inner sep=0pt] at (-3.02,0.02) {[};
+                              \node[rose,font=\bfseries\large,inner sep=0pt] at (3.02,0.02) {)};
+                              \node[gold,font=\bfseries\large,inner sep=0pt,rotate=90] at (0,-5.05) {]};
+                              \node[gold,font=\bfseries\large,inner sep=0pt,rotate=90] at (0,3.05) {[};
+                              \node[rose,fill=white,inner sep=1pt,font=\small] at (0.9,-0.75) {domain $[-3,3)$};
+                              \node[gold!85!black,fill=white,inner sep=1pt,font=\small,anchor=west] at (0.3,-3) {range $[-5,3]$};
+                            \end{tikzpicture}
+                            \end{adjustbox}
+                            ]]>
+                        </latex-image>
+                    </image>
+                </figure>
+            </solution>
+        </activity>
+
+        <p>
+            <term>Try it yourself:</term> choose a graph below and drag the point along it. The red bar on the <m>x</m>-axis is the domain and the gold bar on the <m>y</m>-axis is the range. Notice how filled dots, open dots, arrows, and gaps in the graph show up in the shadows.
+        </p>
+
+        <!-- Interactive: assets/interactives/domain-range-shadow.html (self-contained HTML/JS) -->
+        <figure xml:id="fig-1-1-dr-interactive">
+            <caption>Interactive: the domain and range are the shadows of the graph</caption>
+            <interactive xml:id="interactive-domain-range" iframe="interactives/domain-range-shadow.html" width="100%" aspect="4:3">
+                <shortdescription>A choice of graphs. For each one, the shadow of the graph on the x-axis (the domain) is drawn in red and the shadow on the y-axis (the range) in gold, with the interval notation for each. A point can be dragged along the graph, with dashed lines to both axes.</shortdescription>
+            </interactive>
+        </figure>
+    </subsection>
+
+    <!-- ========================================================
+         READING A GRAPH: INTERCEPTS, INCREASING/DECREASING, SYMMETRY
+         ======================================================== -->
+
+    <subsection xml:id="reading-graphs">
+        <title>Reading a Graph: Intercepts, Increasing and Decreasing, Symmetry</title>
+
+        <p>
+            Besides the domain and range, a graph tells us much more about a function. These are the features we will look for again and again in calculus (in Chapter 4 we will find them using derivatives!).
+        </p>
+
+        <paragraphs xml:id="intercepts">
+            <title>Intercepts</title>
+            <ul>
+                <li>An <term><m>x</m>-intercept</term> is a point where the graph crosses or touches the <m>x</m>-axis. There <m>y = 0</m>, so we find them by solving <m>f(x) = 0</m>. These <m>x</m> values are also called the <term>zeros</term> of <m>f</m>. A function can have many <m>x</m>-intercepts, or none.</li>
+                <li>The <term><m>y</m>-intercept</term> is the point where the graph crosses the <m>y</m>-axis. There <m>x = 0</m>, so it is <m>(0, f(0))</m>. A function has <em>at most one</em> <m>y</m>-intercept. (Why? The vertical line test on the line <m>x = 0</m>!)</li>
+            </ul>
+        </paragraphs>
+
+        <paragraphs xml:id="increasing-decreasing">
+            <title>Increasing, Decreasing, and Constant</title>
+            <p>
+                Read the graph from <em>left to right</em>, like a person walking along it:
+            </p>
+            <ul>
+                <li><m>f</m> is <term>increasing</term> on an interval if the graph goes <em>up</em> as <m>x</m> moves to the right: if <m>x_1 \lt x_2</m> then <m>f(x_1) \lt f(x_2)</m>.</li>
+                <li><m>f</m> is <term>decreasing</term> on an interval if the graph goes <em>down</em> as <m>x</m> moves to the right: if <m>x_1 \lt x_2</m> then <m>f(x_1) \gt f(x_2)</m>.</li>
+                <li><m>f</m> is <term>constant</term> on an interval if the graph is flat (horizontal) there: <m>f(x_1) = f(x_2)</m>.</li>
+            </ul>
+            <p>
+                We write these intervals using the <m>x</m> values only, with <em>open</em> intervals (parentheses). The turning points themselves are not included.
+            </p>
+        </paragraphs>
+
+        <paragraphs xml:id="symmetry">
+            <title>Symmetry: Even and Odd Functions</title>
+            <ul>
+                <li>A graph is <term>symmetric about the <m>y</m>-axis</term> if the left half is the mirror image of the right half. This happens exactly when <m>f(-x) = f(x)</m> for all <m>x</m>. Such a function is called <term>even</term>. Example: <m>f(x) = x^2</m>.</li>
+                <li>A graph is <term>symmetric about the origin</term> if rotating it <m>180^\circ</m> around the origin gives the same graph. This happens exactly when <m>f(-x) = -f(x)</m> for all <m>x</m>. Such a function is called <term>odd</term>. Example: <m>f(x) = x^3</m>.</li>
+                <li>Most functions are <term>neither</term> even nor odd.</li>
+                <li>The graph of a function (other than <m>y=0</m>) is <em>never</em> symmetric about the <m>x</m>-axis, since that would put two points above and below each other, which fails the vertical line test.</li>
+            </ul>
+        </paragraphs>
+
+        <activity>
+            <statement>
+                <p>
+                    Determine algebraically whether each function is even, odd, or neither.
+                </p>
+                <ol marker="a.">
+                    <li><m>f(x) = x^4 - 3x^2 + 5</m></li>
+                    <li><m>g(x) = x^3 - 4x</m></li>
+                    <li><m>h(x) = x^2 + x</m></li>
+                </ol>
+            </statement>
+            <solution>
+                <p>
+                    In each case we replace <m>x</m> with <m>-x</m> and simplify.
+                </p>
+                <ol marker="a.">
+                    <li>
+                        <p>
+                            <m>f(-x) = (-x)^4 - 3(-x)^2 + 5 = x^4 - 3x^2 + 5 = f(x)</m>. So <m>f</m> is <term>even</term> (symmetric about the <m>y</m>-axis).
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            <m>g(-x) = (-x)^3 - 4(-x) = -x^3 + 4x = -(x^3 - 4x) = -g(x)</m>. So <m>g</m> is <term>odd</term> (symmetric about the origin).
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            <m>h(-x) = (-x)^2 + (-x) = x^2 - x</m>. This is not <m>h(x) = x^2 + x</m>, and it is not <m>-h(x) = -x^2 - x</m>. So <m>h</m> is <term>neither</term>.
+                        </p>
+                    </li>
+                </ol>
+                <p>
+                    <term>Tip:</term> a polynomial with only <em>even</em> powers (a constant counts as <m>x^0</m>) is even, and one with only <em>odd</em> powers is odd.
+                </p>
+            </solution>
+        </activity>
+    </subsection>
+
+    <!-- ========================================================
+         PRACTICE: READING GRAPHS
+         ======================================================== -->
+
+    <subsection xml:id="graph-practice">
+        <title>Practice: Putting It All Together</title>
+
+        <p>
+            For each graph below, use the <term>vertical line test</term> to decide whether it is the graph of a function. Assume that a graph continues at both ends if it reaches the edge of the grid (shown by arrows). If the graph is a function, find:
+        </p>
+        <ol marker="a.">
+            <li>the domain and range;</li>
+            <li>the <m>x</m>-intercepts, if any;</li>
+            <li>the <m>y</m>-intercept, if any;</li>
+            <li>the intervals where the function is increasing;</li>
+            <li>the intervals where the function is decreasing;</li>
+            <li>the intervals where the function is constant;</li>
+            <li>any symmetry about the <m>y</m>-axis or the origin;</li>
+            <li>whether the function is even, odd, or neither.</li>
+        </ol>
+
+        <activity xml:id="ex-graph-1">
+            <statement>
+                <figure xml:id="fig-1-1-practice-1">
+                    <caption>Graph 1</caption>
+                    <image width="45%">
+                        <shortdescription>A circle with center (1, 1) and radius 2.</shortdescription>
+                        <latex-image>
+                            <![CDATA[
+                            \begin{adjustbox}{max width=\linewidth}
+                            \begin{tikzpicture}[x=0.5cm,y=0.5cm,font=\scriptsize,>=Latex]
+                              \coordgrid{-5}{5}{-5}{5}
+                              \draw[teal!80!black,line width=1.5pt] (1,1) circle (2);
+                            \end{tikzpicture}
+                            \end{adjustbox}
+                            ]]>
+                        </latex-image>
+                    </image>
+                </figure>
+            </statement>
+            <solution>
+                <p>
+                    <term>Not a function.</term> The vertical line <m>x = 1</m> crosses the circle twice, at <m>(1,3)</m> and <m>(1,-1)</m>. In fact, every vertical line between <m>x = -1</m> and <m>x = 3</m> crosses it twice. So the input <m>x = 1</m> has two outputs.
+                </p>
+                <figure xml:id="fig-1-1-practice-1-vlt">
+                    <caption>The vertical line <m>x = 1</m> crosses the circle twice</caption>
+                    <image width="45%">
+                        <shortdescription>The circle with a red dashed vertical line x = 1 crossing it at the two points (1, 3) and (1, -1), which are marked.</shortdescription>
+                        <latex-image>
+                            <![CDATA[
+                            \begin{adjustbox}{max width=\linewidth}
+                            \begin{tikzpicture}[x=0.5cm,y=0.5cm,font=\scriptsize,>=Latex]
+                              \coordgrid{-5}{5}{-5}{5}
+                              \draw[teal!80!black,line width=1.5pt] (1,1) circle (2);
+                              \draw[rose,line width=1.2pt,densely dashed] (1,-5)--(1,5);
+                              \fill[rose] (1,3) circle(3pt) (1,-1) circle(3pt);
+                              \node[right,fill=white,inner sep=1pt,text=rose] at (1.2,3.3) {$(1,3)$};
+                              \node[right,fill=white,inner sep=1pt,text=rose] at (1.2,-1.4) {$(1,-1)$};
+                              \node[fill=white,inner sep=1pt,text=rose,font=\small] at (3.3,-4.2) {$x=1$};
+                            \end{tikzpicture}
+                            \end{adjustbox}
+                            ]]>
+                        </latex-image>
+                    </image>
+                </figure>
+            </solution>
+        </activity>
+
+        <activity xml:id="ex-graph-2">
+            <statement>
+                <figure xml:id="fig-1-1-practice-2">
+                    <caption>Graph 2</caption>
+                    <image width="45%">
+                        <shortdescription>A W-shaped graph with arrows at both ends pointing up. It touches down at two low points, (-1, -1) and (1, -1), with a local high point at the origin. It crosses the x-axis at about -1.4, 0, and 1.4.</shortdescription>
+                        <latex-image>
+                            <![CDATA[
+                            \begin{adjustbox}{max width=\linewidth}
+                            \begin{tikzpicture}[x=0.5cm,y=0.5cm,font=\scriptsize,>=Latex]
+                              \coordgrid{-5}{5}{-5}{5}
+                              \draw[teal!80!black,line width=1.5pt,<->,domain=-1.84:1.84,samples=120,smooth] plot (\x,{\x*\x*\x*\x-2*\x*\x});
+                              \fill[navy] (-1,-1) circle(2.6pt) (1,-1) circle(2.6pt) (0,0) circle(2.6pt);
+                            \end{tikzpicture}
+                            \end{adjustbox}
+                            ]]>
+                        </latex-image>
+                    </image>
+                </figure>
+            </statement>
+            <solution>
+                <p>
+                    <term>A function:</term> every vertical line crosses the graph exactly once.
+                </p>
+                <ol marker="a.">
+                    <li>Domain: <m>(-\infty, \infty)</m>. Range: <m>[-1, \infty)</m> (the lowest points are at height <m>-1</m>, and the arrows go up forever).</li>
+                    <li><m>x</m>-intercepts: <m>(0,0)</m>, and approximately <m>(-1.4, 0)</m> and <m>(1.4, 0)</m>. (This is the graph of <m>f(x) = x^4 - 2x^2</m>, so the exact values are <m>\pm\sqrt{2}</m>.)</li>
+                    <li><m>y</m>-intercept: <m>(0,0)</m>.</li>
+                    <li>Increasing on <m>(-1, 0)</m> and <m>(1, \infty)</m>.</li>
+                    <li>Decreasing on <m>(-\infty, -1)</m> and <m>(0, 1)</m>.</li>
+                    <li>Constant: none.</li>
+                    <li>Symmetric about the <m>y</m>-axis.</li>
+                    <li>Even.</li>
+                </ol>
+            </solution>
+        </activity>
+
+        <activity xml:id="ex-graph-3">
+            <statement>
+                <figure xml:id="fig-1-1-practice-3">
+                    <caption>Graph 3</caption>
+                    <image width="45%">
+                        <shortdescription>An upside-down parabola with arrows at both ends pointing down. Its highest point is (1, 4). It crosses the x-axis at -1 and 3 and the y-axis at 3.</shortdescription>
+                        <latex-image>
+                            <![CDATA[
+                            \begin{adjustbox}{max width=\linewidth}
+                            \begin{tikzpicture}[x=0.5cm,y=0.5cm,font=\scriptsize,>=Latex]
+                              \coordgrid{-5}{5}{-5}{5}
+                              \draw[teal!80!black,line width=1.5pt,<->,domain=-1.95:3.95,samples=100,smooth] plot (\x,{-1*\x*\x+2*\x+3});
+                              \fill[navy] (1,4) circle(2.6pt) (-1,0) circle(2.6pt) (3,0) circle(2.6pt) (0,3) circle(2.6pt);
+                            \end{tikzpicture}
+                            \end{adjustbox}
+                            ]]>
+                        </latex-image>
+                    </image>
+                </figure>
+            </statement>
+            <solution>
+                <p>
+                    <term>A function:</term> every vertical line crosses the graph exactly once.
+                </p>
+                <ol marker="a.">
+                    <li>Domain: <m>(-\infty, \infty)</m>. Range: <m>(-\infty, 4]</m> (the highest point is at height <m>4</m>, and the arrows go down forever).</li>
+                    <li><m>x</m>-intercepts: <m>(-1, 0)</m> and <m>(3, 0)</m>.</li>
+                    <li><m>y</m>-intercept: <m>(0, 3)</m>.</li>
+                    <li>Increasing on <m>(-\infty, 1)</m>.</li>
+                    <li>Decreasing on <m>(1, \infty)</m>.</li>
+                    <li>Constant: none.</li>
+                    <li>No symmetry about the <m>y</m>-axis or the origin. (The graph <em>is</em> symmetric about the vertical line <m>x = 1</m>, but that is not one of the axes.)</li>
+                    <li>Neither even nor odd.</li>
+                </ol>
+            </solution>
+        </activity>
+
+        <activity xml:id="ex-graph-4">
+            <statement>
+                <figure xml:id="fig-1-1-practice-4">
+                    <caption>Graph 4</caption>
+                    <image width="45%">
+                        <shortdescription>A parabola opening to the left with its tip at (2, 0), with arrows at both ends. It crosses the y-axis at about 2 and -2.</shortdescription>
+                        <latex-image>
+                            <![CDATA[
+                            \begin{adjustbox}{max width=\linewidth}
+                            \begin{tikzpicture}[x=0.5cm,y=0.5cm,font=\scriptsize,>=Latex]
+                              \coordgrid{-5}{5}{-5}{5}
+                              \draw[teal!80!black,line width=1.5pt,<->,domain=-3.7:3.7,samples=100,smooth,variable=\t] plot ({2-0.5*\t*\t},\t);
+                            \end{tikzpicture}
+                            \end{adjustbox}
+                            ]]>
+                        </latex-image>
+                    </image>
+                </figure>
+            </statement>
+            <solution>
+                <p>
+                    <term>Not a function.</term> Any vertical line to the left of <m>x = 2</m> crosses the graph twice. For example, <m>x = 0</m> crosses it at <m>(0,2)</m> and <m>(0,-2)</m>.
+                </p>
+                <figure xml:id="fig-1-1-practice-4-vlt">
+                    <caption>The vertical line <m>x = 0</m> crosses the graph twice</caption>
+                    <image width="45%">
+                        <shortdescription>The sideways parabola with a red dashed vertical line x = 0 (the y-axis) crossing it at the two points (0, 2) and (0, -2), which are marked.</shortdescription>
+                        <latex-image>
+                            <![CDATA[
+                            \begin{adjustbox}{max width=\linewidth}
+                            \begin{tikzpicture}[x=0.5cm,y=0.5cm,font=\scriptsize,>=Latex]
+                              \coordgrid{-5}{5}{-5}{5}
+                              \draw[teal!80!black,line width=1.5pt,<->,domain=-3.7:3.7,samples=100,smooth,variable=\t] plot ({2-0.5*\t*\t},\t);
+                              \draw[rose,line width=1.2pt,densely dashed] (0,-5)--(0,5);
+                              \fill[rose] (0,2) circle(3pt) (0,-2) circle(3pt);
+                              \node[left,fill=white,inner sep=1pt,text=rose] at (-0.2,2.3) {$(0,2)$};
+                              \node[left,fill=white,inner sep=1pt,text=rose] at (-0.2,-2.3) {$(0,-2)$};
+                              \node[fill=white,inner sep=1pt,text=rose,font=\small] at (1.2,-4.2) {$x=0$};
+                            \end{tikzpicture}
+                            \end{adjustbox}
+                            ]]>
+                        </latex-image>
+                    </image>
+                </figure>
+            </solution>
+        </activity>
+
+        <activity xml:id="ex-graph-5">
+            <statement>
+                <figure xml:id="fig-1-1-practice-5">
+                    <caption>Graph 5</caption>
+                    <image width="45%">
+                        <shortdescription>A graph made of three straight pieces. On the left it is a horizontal line at height -2, with an arrow pointing left, up to x = -2. From (-2, -2) it is a straight line rising to (2, 2), passing through the origin. On the right it is a horizontal line at height 2 from x = 2, with an arrow pointing right.</shortdescription>
+                        <latex-image>
+                            <![CDATA[
+                            \begin{adjustbox}{max width=\linewidth}
+                            \begin{tikzpicture}[x=0.5cm,y=0.5cm,font=\scriptsize,>=Latex]
+                              \coordgrid{-5}{5}{-5}{5}
+                              \draw[teal!80!black,line width=1.5pt,<->,line join=round] (-5,-2)--(-2,-2)--(2,2)--(5,2);
+                            \end{tikzpicture}
+                            \end{adjustbox}
+                            ]]>
+                        </latex-image>
+                    </image>
+                </figure>
+            </statement>
+            <solution>
+                <p>
+                    <term>A function:</term> every vertical line crosses the graph exactly once.
+                </p>
+                <ol marker="a.">
+                    <li>Domain: <m>(-\infty, \infty)</m>. Range: <m>[-2, 2]</m>. (The graph goes on forever to the left and right, but it never goes above <m>2</m> or below <m>-2</m>.)</li>
+                    <li><m>x</m>-intercept: <m>(0,0)</m>.</li>
+                    <li><m>y</m>-intercept: <m>(0,0)</m>.</li>
+                    <li>Increasing on <m>(-2, 2)</m>.</li>
+                    <li>Decreasing: none.</li>
+                    <li>Constant on <m>(-\infty, -2)</m> and <m>(2, \infty)</m>.</li>
+                    <li>Symmetric about the origin: rotating the graph <m>180^\circ</m> around the origin gives the same graph.</li>
+                    <li>Odd.</li>
+                </ol>
+            </solution>
+        </activity>
+    </subsection>
+
+    <!-- ========================================================
+         EVALUATING
+         ======================================================== -->
+
+    <subsection xml:id="evaluating-functions">
+        <title>Evaluating Functions</title>
+
+        <p>
+            To evaluate a function at a specific input, replace every <m>x</m> in the formula with <m>(\ \ \ )</m>, an empty set of parentheses. Then put your number inside the parentheses and simplify. The parentheses protect you from sign mistakes, especially with negative numbers and powers. Don't forget the order of operations!
+        </p>
+
+        <md>f(x) = 2x - 3x^2 \quad\longrightarrow\quad f(\ \ \ ) = 2(\ \ \ ) - 3(\ \ \ )^2</md>
+
+        <activity>
+            <statement>
+                <p>
+                    Let <m>f(x) = 2x - 3x^2</m> and <m>g(x) = \dfrac{2x^2 + 1}{4x}</m>. Find:
+                </p>
+                <ol marker="a.">
+                    <li><m>f(2)</m></li>
+                    <li><m>g(3)</m></li>
+                    <li><m>f(-4)</m></li>
+                    <li><m>g(-2)</m></li>
+                </ol>
+            </statement>
+            <solution>
+                <ol marker="a.">
+                    <li>
+                        <md>f(2) = 2(2) - 3(2)^2 = 4 - 3(4) = 4 - 12 = -8</md>
+                    </li>
+                    <li>
+                        <md>g(3) = \frac{2(3)^2 + 1}{4(3)} = \frac{18 + 1}{12} = \frac{19}{12}</md>
+                    </li>
+                    <li>
+                        <md>f(-4) = 2(-4) - 3(-4)^2 = -8 - 3(16) = -8 - 48 = -56</md>
+                        <p>
+                            <term>Careful:</term> <m>(-4)^2 = 16</m>, so <m>-3(-4)^2 = -48</m>. The exponent is done <em>before</em> multiplying by <m>-3</m>.
+                        </p>
+                    </li>
+                    <li>
+                        <md>g(-2) = \frac{2(-2)^2 + 1}{4(-2)} = \frac{8 + 1}{-8} = -\frac{9}{8}</md>
+                    </li>
+                </ol>
+            </solution>
+        </activity>
+    </subsection>
+
+    <!-- ========================================================
+         PIECEWISE
+         ======================================================== -->
+
+    <subsection xml:id="piecewise-functions">
+        <title>Piecewise Defined Functions</title>
+
+        <definition>
+            <title>Piecewise Defined Function</title>
+            <p>
+                A <term>piecewise defined function</term> is a function that is defined differently on different intervals. That is, different <q>pieces</q> of the domain have different rules.
+            </p>
+        </definition>
+
+        <p>
+            For example,
+        </p>
+        <md>f(x) = \begin{cases} x^2 + 1 &amp; \text{if } x \lt 0 \\ x - 1 &amp; \text{if } x \geq 0 \end{cases}</md>
+        <p>
+            To evaluate a piecewise function, first decide <em>which piece</em> the input belongs to, and then use only that piece's rule.
+        </p>
+
+        <figure xml:id="fig-1-1-piecewise">
+            <caption>Graph of the piecewise function <m>f</m></caption>
+            <image width="50%">
+                <shortdescription>Graph on a grid from -5 to 5. For x less than 0 the graph is the left half of the parabola x squared plus 1, ending at an open circle at (0, 1). For x greater than or equal to 0 the graph is the line x minus 1, starting at a filled circle at (0, -1) and rising to the right.</shortdescription>
+                <latex-image>
+                    <![CDATA[
+                    \begin{adjustbox}{max width=\linewidth}
+                    \begin{tikzpicture}[x=0.55cm,y=0.55cm,font=\scriptsize,>=Latex]
+                      \draw[step=1,black!11,thin] (-5,-5) grid (5,5);
+                      \draw[black!36,thin] (-5,-5) rectangle (5,5);
+                      \draw[->,black!80,line width=.7pt] (-5.4,0)--(5.4,0) node[anchor=west] {$x$};
+                      \draw[->,black!80,line width=.7pt] (0,-5.4)--(0,5.4) node[anchor=south] {$y$};
+                      \foreach \t in {-4,-2,2,4} {\node[below,text=graytext] at (\t,0) {$\t$}; \node[left,text=graytext] at (0,\t) {$\t$};}
+                      \draw[teal!80!black,line width=1.5pt,domain=-2:-0.06,samples=60,smooth] plot (\x,{\x*\x+1});
+                      \draw[rose,line width=1.5pt] (0,-1)--(5,4);
+                      \draw[teal!80!black,line width=1.2pt,fill=white] (0,1) circle(3.2pt);
+                      \fill[rose] (0,-1) circle(3.2pt);
+                      \node[text=teal!80!black,fill=white,inner sep=1pt] at (-3.2,3.6) {$x^2+1$};
+                      \node[text=rose,fill=white,inner sep=1pt] at (3.4,1.4) {$x-1$};
+                    \end{tikzpicture}
+                    \end{adjustbox}
+                    ]]>
+                </latex-image>
+            </image>
+        </figure>
+
+        <p>
+            Look closely at <m>x = 0</m>. The open circle at <m>(0,1)</m> shows that the first piece stops <em>just before</em> <m>0</m>, and the filled circle at <m>(0,-1)</m> shows that the second piece starts <em>at</em> <m>0</m>. So <m>f(0) = -1</m>, not <m>1</m>. This jump in the graph is the kind of behavior we will study with <em>limits</em> in Chapter 2.
+        </p>
+
+        <activity>
+            <statement>
+                <p>
+                    For the piecewise function <m>f</m> above, evaluate <m>f(-1)</m>, <m>f(0)</m>, and <m>f(2)</m>.
+                </p>
+            </statement>
+            <solution>
+                <ul>
+                    <li>
+                        <p>
+                            <m>-1 \lt 0</m>, so use the first piece: <m>f(-1) = (-1)^2 + 1 = 2</m>.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            <m>0 \geq 0</m>, so use the <em>second</em> piece: <m>f(0) = 0 - 1 = -1</m>.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            <m>2 \geq 0</m>, so use the second piece: <m>f(2) = 2 - 1 = 1</m>.
+                        </p>
+                    </li>
+                </ul>
+                <p>
+                    You can check each answer on the graph: the points <m>(-1,2)</m>, <m>(0,-1)</m>, and <m>(2,1)</m> are all on it. You can also choose <q>Piecewise</q> in the vertical line test above and confirm that this graph is a function.
+                </p>
+            </solution>
+        </activity>
+    </subsection>
+
+    <!-- ========================================================
+         OPERATIONS ON FUNCTIONS
+         ======================================================== -->
+
+    <subsection xml:id="operations">
+        <title>Operations on Functions: Addition, Subtraction, Multiplication, and Division</title>
+
+        <p>
+            Just as we add, subtract, multiply, and divide numbers, we can combine two functions to make a new function. We simply combine their <em>outputs</em>.
+        </p>
+
+        <definition>
+            <title>Operations on Functions</title>
+            <p>
+                Let <m>f</m> and <m>g</m> be functions.
+            </p>
+            <ul>
+                <li><p><term>Addition (sum):</term> <m>(f + g)(x) = f(x) + g(x)</m></p></li>
+                <li><p><term>Subtraction (difference):</term> <m>(f - g)(x) = f(x) - g(x)</m></p></li>
+                <li><p><term>Multiplication (product):</term> <m>(f \cdot g)(x) = f(x) \cdot g(x)</m></p></li>
+                <li><p><term>Division (quotient):</term> <m>\left(\dfrac{f}{g}\right)(x) = \dfrac{f(x)}{g(x)}</m>, where <m>g(x) \neq 0</m></p></li>
+            </ul>
+        </definition>
+
+        <activity>
+            <statement>
+                <p>
+                    Let <m>f(x) = x^2 - 1</m> and <m>g(x) = x + 1</m>. Find and simplify:
+                </p>
+                <ol marker="a.">
+                    <li><m>(f + g)(x)</m></li>
+                    <li><m>(f - g)(x)</m></li>
+                    <li><m>(f \cdot g)(x)</m></li>
+                    <li><m>\left(\frac{f}{g}\right)(x)</m></li>
+                </ol>
+            </statement>
+            <solution>
+                <ol marker="a.">
+                    <li>
+                        <p>
+                            <term>Addition:</term> <m>(f + g)(x) = (x^2 - 1) + (x + 1) = x^2 + x</m>.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            <term>Subtraction:</term> <m>(f - g)(x) = (x^2 - 1) - (x + 1) = x^2 - 1 - x - 1 = x^2 - x - 2</m>.
+                        </p>
+                        <p>
+                            <term>Careful:</term> put <m>g(x)</m> in parentheses, so the minus sign goes to <em>every</em> term of <m>g</m>.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            <term>Multiplication:</term> <m>(f \cdot g)(x) = (x^2 - 1)(x + 1) = x^3 + x^2 - x - 1</m>.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            <term>Division:</term> <m>\left(\frac{f}{g}\right)(x) = \dfrac{x^2 - 1}{x + 1} = \dfrac{(x-1)(x+1)}{x+1} = x - 1</m>, for <m>x \neq -1</m>.
+                        </p>
+                    </li>
+                </ol>
+            </solution>
+        </activity>
+
+        <activity>
+            <statement>
+                <p>
+                    Let <m>f(x) = 3x - 2</m> and <m>g(x) = x^2 + 4</m>. Find and simplify <m>(f + g)(x)</m>, <m>(f - g)(x)</m>, <m>(f \cdot g)(x)</m>, and <m>\left(\frac{f}{g}\right)(x)</m>. Then evaluate <m>(f \cdot g)(2)</m>.
+                </p>
+            </statement>
+            <solution>
+                <ul>
+                    <li><p><term>Addition:</term> <m>(f + g)(x) = (3x - 2) + (x^2 + 4) = x^2 + 3x + 2</m>.</p></li>
+                    <li><p><term>Subtraction:</term> <m>(f - g)(x) = (3x - 2) - (x^2 + 4) = -x^2 + 3x - 6</m>.</p></li>
+                    <li><p><term>Multiplication:</term> <m>(f \cdot g)(x) = (3x - 2)(x^2 + 4) = 3x^3 - 2x^2 + 12x - 8</m>.</p></li>
+                    <li><p><term>Division:</term> <m>\left(\frac{f}{g}\right)(x) = \dfrac{3x - 2}{x^2 + 4}</m>. This does not simplify.</p></li>
+                </ul>
+                <p>
+                    To evaluate <m>(f \cdot g)(2)</m>, we can multiply the outputs: <m>f(2) = 4</m> and <m>g(2) = 8</m>, so <m>(f \cdot g)(2) = 4 \cdot 8 = 32</m>. The formula agrees: <m>3(8) - 2(4) + 12(2) - 8 = 24 - 8 + 24 - 8 = 32</m>.
+                </p>
+            </solution>
+        </activity>
+    </subsection>
+
+    <!-- ========================================================
+         COMPOSITION
+         ======================================================== -->
+
+    <subsection xml:id="composition">
+        <title>Composition of Functions</title>
+
+        <definition>
+            <title>Composition</title>
+            <p>
+                The <term>composition</term> of <m>f</m> and <m>g</m>, denoted <m>f \circ g</m>, is defined by
+            </p>
+            <md>(f \circ g)(x) = f\big(g(x)\big)</md>
+            <p>
+                We read <m>f \circ g</m> as <q><m>f</m> composed with <m>g</m></q> or <q><m>f</m> of <m>g</m>.</q>
+            </p>
+        </definition>
+
+        <p>
+            Think of two machines in a row. The input <m>x</m> goes into the <em>inside</em> function <m>g</m> first, and then the output <m>g(x)</m> becomes the input of the <em>outside</em> function <m>f</m>. Even though <m>f</m> is written first, <m>g</m> acts first, so we work from the <em>inside out</em>.
+        </p>
+
+        <p>
+            <term>Try it yourself:</term> move the slider to choose an input <m>x</m> and follow it through the two machines. Then press <term>Swap order</term> to compute <m>(g \circ f)(x)</m> instead. Do you get the same output?
+        </p>
+
+        <!-- Interactive: assets/interactives/composition-machine.html (self-contained HTML/JS) -->
+        <figure xml:id="fig-1-1-composition">
+            <caption>Interactive: composing two function machines</caption>
+            <interactive xml:id="interactive-composition-machine" iframe="interactives/composition-machine.html" width="100%" aspect="16:9">
+                <shortdescription>Two function machines in a row, with f of x equals x squared plus 2x plus 1 and g of x equals x minus 3. A slider chooses the input x; the display shows the value after the first machine and after the second. A button swaps the order between f of g and g of f.</shortdescription>
+            </interactive>
+        </figure>
+
+        <activity>
+            <statement>
+                <p>
+                    Let <m>f(x) = x^2 + 2x + 1</m> and <m>g(x) = x - 3</m>. Find and simplify:
+                </p>
+                <ol marker="a.">
+                    <li><m>(f \circ g)(x)</m></li>
+                    <li><m>(g \circ f)(x)</m></li>
+                </ol>
+            </statement>
+            <solution>
+                <ol marker="a.">
+                    <li>
+                        <p>
+                            Replace every <m>x</m> in <m>f</m> with <m>g(x) = (x - 3)</m>:
+                        </p>
+                        <md>
+                            <mrow>(f \circ g)(x) \amp = f(x-3)</mrow>
+                            <mrow>\amp = (x-3)^2 + 2(x-3) + 1</mrow>
+                            <mrow>\amp = x^2 - 6x + 9 + 2x - 6 + 1</mrow>
+                            <mrow>\amp = x^2 - 4x + 4</mrow>
+                        </md>
+                        <p>
+                            This also factors as <m>(x-2)^2</m>.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Now <m>f</m> is on the inside. Replace the <m>x</m> in <m>g</m> with <m>f(x)</m>:
+                        </p>
+                        <md>
+                            <mrow>(g \circ f)(x) \amp = g\big(x^2 + 2x + 1\big)</mrow>
+                            <mrow>\amp = (x^2 + 2x + 1) - 3</mrow>
+                            <mrow>\amp = x^2 + 2x - 2</mrow>
+                        </md>
+                    </li>
+                </ol>
+                <p>
+                    <term>Check with a number:</term> with <m>x = 5</m>, we have <m>g(5) = 2</m> and <m>f(2) = 9</m>, so <m>(f \circ g)(5) = 9</m>. The formula agrees: <m>(5-2)^2 = 9</m>. On the other hand, <m>f(5) = 36</m> and <m>g(36) = 33</m>, so <m>(g \circ f)(5) = 33</m>, and the formula agrees: <m>25 + 10 - 2 = 33</m>.
+                </p>
+                <p>
+                    <term>Remember:</term> in general <m>f \circ g \neq g \circ f</m>. The order matters! Composition is <em>not</em> the same as multiplication, either: <m>(f\circ g)(x)</m> means <m>f(g(x))</m>, not <m>f(x)\cdot g(x)</m>.
+                </p>
+            </solution>
+        </activity>
+
+        <paragraphs xml:id="composition-tables">
+            <title>Composition with Tables</title>
+            <p>
+                We do not need formulas to compose functions. When the functions are given by tables, we still work from the inside out: look up the inside function first, then use that output as the input of the outside function.
+            </p>
+        </paragraphs>
+
+        <activity xml:id="ex-composition-table">
+            <statement>
+                <p>
+                    The functions <m>f</m> and <m>g</m> are given by the tables below.
+                </p>
+                <table xml:id="table-1-1-f">
+                    <title>The function <m>f</m></title>
+                    <tabular halign="center" top="minor" bottom="minor" left="minor" right="minor">
+                        <row>
+                            <cell><m>x</m></cell>
+                            <cell><m>-3</m></cell><cell><m>-2</m></cell><cell><m>-1</m></cell><cell><m>0</m></cell>
+                            <cell><m>1</m></cell><cell><m>2</m></cell><cell><m>3</m></cell><cell><m>4</m></cell>
+                        </row>
+                        <row>
+                            <cell><m>f(x)</m></cell>
+                            <cell><m>1</m></cell><cell><m>3</m></cell><cell><m>0</m></cell><cell><m>-2</m></cell>
+                            <cell><m>2</m></cell><cell><m>-1</m></cell><cell><m>4</m></cell><cell><m>1</m></cell>
+                        </row>
+                    </tabular>
+                </table>
+                <table xml:id="table-1-1-g">
+                    <title>The function <m>g</m></title>
+                    <tabular halign="center" top="minor" bottom="minor" left="minor" right="minor">
+                        <row>
+                            <cell><m>x</m></cell>
+                            <cell><m>-2</m></cell><cell><m>0</m></cell><cell><m>1</m></cell><cell><m>3</m></cell><cell><m>4</m></cell>
+                        </row>
+                        <row>
+                            <cell><m>g(x)</m></cell>
+                            <cell><m>4</m></cell><cell><m>1</m></cell><cell><m>-3</m></cell><cell><m>0</m></cell><cell><m>2</m></cell>
+                        </row>
+                    </tabular>
+                </table>
+                <ol marker="a.">
+                    <li>Evaluate <m>(g \circ f)(-2)</m> and <m>(g \circ f)(-1)</m>.</li>
+                    <li>Evaluate <m>(f \circ f)(0)</m> and <m>(f \circ f)(3)</m>.</li>
+                    <li>Evaluate <m>(f \circ g)(1)</m> and <m>(f \circ g)(4)</m>.</li>
+                    <li>Explain why <m>(g \circ f)(1)</m> cannot be evaluated.</li>
+                </ol>
+            </statement>
+            <solution>
+                <p>
+                    In each case we work from the <em>inside out</em>: find the inside value in one table, then look up that number in the other table.
+                </p>
+                <ol marker="a.">
+                    <li>
+                        <p>
+                            <m>(g \circ f)(-2) = g\big(f(-2)\big) = g(3) = 0</m>.
+                        </p>
+                        <p>
+                            <m>(g \circ f)(-1) = g\big(f(-1)\big) = g(0) = 1</m>.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            <m>(f \circ f)(0) = f\big(f(0)\big) = f(-2) = 3</m>.
+                        </p>
+                        <p>
+                            <m>(f \circ f)(3) = f\big(f(3)\big) = f(4) = 1</m>.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            <m>(f \circ g)(1) = f\big(g(1)\big) = f(-3) = 1</m>.
+                        </p>
+                        <p>
+                            <m>(f \circ g)(4) = f\big(g(4)\big) = f(2) = -1</m>.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            <m>(g \circ f)(1) = g\big(f(1)\big) = g(2)</m>, but <m>2</m> is not an input in the table of <m>g</m>. So <m>g(2)</m> is not defined, and neither is <m>(g \circ f)(1)</m>.
+                        </p>
+                    </li>
+                </ol>
+            </solution>
+        </activity>
+
+        <p>
+            Composition will be very important in Chapter 3, when we learn the <em>Chain Rule</em> for finding the derivative of a function inside another function.
+        </p>
+    </subsection>
+
+</section>

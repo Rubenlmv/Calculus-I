@@ -4,6 +4,10 @@
 
 name: Build and Deploy
 on:
+  # Runs on pushes to main (same setup as the College Algebra site)
+  push:
+      branches: ["main"]
+
   # Currently, this workflow only runs when manually selected (the `workflow_dispatch` event).
   # If you would like it to run on other events, uncomment some of the lines below.
 

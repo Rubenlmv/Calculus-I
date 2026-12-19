@@ -1,86 +1,555 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <section xml:id="syllabus" xmlns:xi="http://www.w3.org/2001/XInclude">
-  <title>Syllabus</title>
+    <title>Syllabus</title>
 
-  <introduction>
-    <p>
-    </p>
-  </introduction>
-  <!-- Include chapters -->
-  <subsection xml:id="sec-course-info">
-    <title>Course Information</title>
+    <introduction>
+        <p>
+            This syllabus contains the policies, expectations, and schedule for <term>MATH 1850 Single Variable Calculus I</term>.
+            Please read it carefully and refer to it throughout the semester.
+        </p>
+    </introduction>
 
-    <p>
-      This is the syllabus for <term>course name (MATH xxx, section xxx)</term> for [term] 20xx.
-      It is a [n] credit course.
-      <!-- use a description list (dl) for short items -->
-      <dl>
-        <li>
-          <title>Instructor</title>
+    <!-- ========================================================
+         COURSE INFORMATION
+         ======================================================== -->
 
-          <p>
-            Prof. Lastname, Office Location, <url href="mailto:prof.lastname@example.edu">prof.lastname@example.edu</url>.
-          </p>
-        </li>
+    <subsection xml:id="sec-course-info">
+        <title>Course Information</title>
 
-        <li>
-          <title>Student Hours</title>
+        <dl>
+            <li>
+                <title>Course</title>
+                <p>MATH 1850 Single Variable Calculus I, Section 030, CRN 44918</p>
+            </li>
 
-          <p>
-            TBD
-          </p>
-        </li>
+            <li>
+                <title>Semester</title>
+                <p>Spring 2026</p>
+            </li>
 
-        <li>
-          <title>Class meets</title>
+            <li>
+                <title>Credit Hours</title>
+                <p>4 credit hours</p>
+            </li>
 
-          <p>
-            course times and location.
-          </p>
-        </li>
+            <li>
+                <title>Meeting Information</title>
+                <p>
+                    Lecture: <m>10:00</m> AM – <m>10:55</m> AM, Mondays, Wednesdays, and Fridays
+                </p>
+            </li>
 
-        <li>
-          <title>Course Description</title>
+            <li>
+                <title>Course Website</title>
+                <p><url href="https://blackboard.utoledo.edu">Blackboard Learn</url></p>
+            </li>
 
-          <p>
-            course description from catalog
-          </p>
-        </li>
+            <li>
+                <title>Instructor</title>
+                <p>
+                    Ruben Limbert Mamani Velasco, M.A. in Mathematics, The University of Toledo<br/>
+                    <url href="mailto:rmamani@utoledo.edu">rmamani@utoledo.edu</url><br/>
+                    Office: UH 2020D<br/>
+                    Phone: <tel>419-530-2619</tel>
+                </p>
+            </li>
 
-        <li>
-          <title>Prerequisite</title>
+            <li>
+                <title>Office Hours</title>
+                <p>
+                    Monday, Wednesday, and Friday <m>9:00</m> AM – <m>9:45</m> AM (office or virtual);
+                    Tuesday and Thursday <m>12:10</m> PM – <m>12:50</m> PM (UH 4530); and by appointment.
+                    If you want to meet virtually, please email me beforehand so I can set up an online meeting.
+                </p>
+            </li>
 
-          <p>
-            list of prerequisites
-          </p>
-        </li>
+            <li>
+                <title>Course Catalog Description</title>
+                <p>
+                    Limits, differentiation, Fundamental Theorem of Calculus, Mean Value Theorem, curve sketching,
+                    maxima/minima, definite and indefinite integrals, applications.
+                </p>
+            </li>
 
-        <li>
-          <title>Textbook and course materials</title>
+            <li>
+                <title>Prerequisites and Corequisites</title>
+                <p>
+                    Before enrolling in MATH 1850, students must attain sufficient ACT MATH, College Algebra and
+                    Trigonometry placement test results or a minimum grade of C- in MATH 1320 and MATH 1330 or MATH 1340.
+                    Students with marginal trigonometry placement test scores take MATH 1980 concurrently.
+                    For details on the scores required for MATH 1850, see the Department's placement table.
+                </p>
+            </li>
 
-          <p>
-            <pubtitle>textbook name</pubtitle>
-            by textbook author.
-          </p>
-        </li>
-      </dl>
-    </p>
+            <li>
+                <title>Textbook</title>
+                <p>
+                    <pubtitle>Calculus, Volume 1</pubtitle> (OpenStax) by Edwin Jed Herman and Gilbert Strang. ISBN: 9781938168024.
+                    The book is free at <url href="https://openstax.org/details/books/calculus-volume-1">openstax.org/details/books/calculus-volume-1</url>
+                    and can be accessed through our Blackboard course.
+                </p>
+            </li>
 
-  <!-- Use paragraphs to break apart subsections -->
-    <paragraphs>
-      <title>Course Overview</title>
+            <li>
+                <title>Required Ancillary Materials</title>
+                <p>
+                    Knewton Alta online access (purchase required). Knewton Alta is our homework system and includes notes
+                    and videos for each section of the textbook. It is accessed through Blackboard.
+                </p>
+            </li>
 
-      <p>
-      </p>
-    </paragraphs>
-  </subsection>
+            <li>
+                <title>Technology Requirements</title>
+                <p>
+                    A scientific calculator is recommended for homework problems but not necessary.
+                    <em>Calculators and cell phones are not allowed on any assessment (quiz, test, final exam).</em>
+                    For students who do not own a device, laptops can be borrowed from the Carlson Library at the
+                    Circulation/IT desk for 5 hours at a time.
+                </p>
+            </li>
+        </dl>
+    </subsection>
 
-  <!-- Other subsections for larger dividers -->
-  <subsection xml:id="sec-assessments">
-    <title>Assessments and Grades</title>
+    <!-- ========================================================
+         COURSE OVERVIEW & LEARNING OUTCOMES
+         ======================================================== -->
 
-    <p>
-    </p>
-  </subsection>
+    <subsection xml:id="sec-learning-outcomes">
+        <title>Course Overview and Learning Outcomes</title>
+
+        <p>
+            The objective of this course is to develop the students' understanding of limits, derivatives and integrals
+            of functions of one variable, and to use these ideas to solve problems involving rates of change,
+            graph sketching, optimization and area.
+        </p>
+
+        <p>
+            The successful Calculus I student should be able to apply the following competencies to a wide range of functions,
+            including piecewise, polynomial, rational, algebraic, trigonometric, inverse trigonometric, exponential and logarithmic:
+        </p>
+
+        <dl>
+            <li>
+                <title>Limits</title>
+                <p>
+                    Determine the existence of, estimate numerically and graphically, and find algebraically the limits of functions.
+                    Recognize and determine infinite limits and limits at infinity and interpret them with respect to asymptotic behavior.
+                </p>
+            </li>
+            <li>
+                <title>Continuity</title>
+                <p>
+                    Determine the continuity of functions at a point or on intervals and distinguish between the types of discontinuities at a point.
+                </p>
+            </li>
+            <li>
+                <title>Derivatives</title>
+                <p>
+                    Determine the derivative of a function using the limit definition and derivative theorems.
+                    Interpret the derivative as the slope of a tangent line to a graph, the slope of a graph at a point,
+                    and the rate of change of a dependent variable with respect to an independent variable.
+                </p>
+            </li>
+            <li>
+                <title>Indeterminate Forms</title>
+                <p>
+                    Evaluate limits that result in indeterminate forms, including the application of L'Hôpital's Rule.
+                </p>
+            </li>
+            <li>
+                <title>Higher Order Derivatives</title>
+                <p>
+                    Determine the derivative and higher order derivatives of a function explicitly and implicitly, and solve related rates problems.
+                </p>
+            </li>
+            <li>
+                <title>Graph Sketching</title>
+                <p>
+                    Determine absolute extrema on a closed interval for continuous functions and use the first and second derivatives
+                    to analyze and sketch the graph of a function, including intervals on which the graph is increasing, decreasing,
+                    constant, concave up or concave down, and any relative extrema or inflection points.
+                    Use these techniques to solve optimization problems.
+                </p>
+            </li>
+            <li>
+                <title>Antiderivatives</title>
+                <p>
+                    Determine antiderivatives, indefinite and definite integrals, use definite integrals to find areas of planar regions,
+                    use the Fundamental Theorems of Calculus, and integrate by substitution.
+                </p>
+            </li>
+        </dl>
+
+        <p>
+            <term>Core Course:</term> MATH 1850 fulfills the University of Toledo Core Curriculum requirement for Mathematics.
+            This course supports the institutional outcomes of Scientific and Quantitative Reasoning and Literacy
+            (through calculus-based problem-solving) and Critical Thinking and Integrative Learning
+            (through modeling with rates of change and optimization).
+        </p>
+    </subsection>
+
+    <!-- ========================================================
+         COURSE EXPECTATIONS
+         ======================================================== -->
+
+    <subsection xml:id="sec-expectations">
+        <title>Course Expectations</title>
+
+        <p>
+            You are expected to prepare for class, to have read the indicated sections and watched the Knewton Alta notes
+            and videos prior to the class session. Your Knewton Alta homework should be completed by the indicated date.
+            During class time we will work on examples, homework, activities and questions, so I suggest you bring your laptop to class.
+            This is a four credit hour course and you should expect to spend 6 to 8 hours a week outside of class reading,
+            studying and doing homework problems. The syllabus schedule indicates the order in which the sections should be
+            completed so we can discuss them the day of the schedule.
+        </p>
+
+        <p>
+            Please make sure you understand what is due. If you are ever uncertain or need clarification, please reach out to me.
+            The best way to contact me is by email; please include your name, course and section.
+        </p>
+
+        <p>
+            This course is challenging, and I believe everyone can learn this material. Please view me as a partner in your
+            learning and if challenges arise that interfere with your learning, let me know immediately so we can create a plan
+            to help you be successful. Participation, preparation, and communication are keys to success in this course.
+        </p>
+    </subsection>
+
+    <!-- ========================================================
+         ASSESSMENTS AND GRADES
+         ======================================================== -->
+
+    <subsection xml:id="sec-assessments">
+        <title>Assessments and Grades</title>
+
+        <p>
+            <term>Midterm Grading:</term> Midterm grades will be based on all grades earned by approximately the 6th week
+            of class and are weighted as below without the final exam weight.
+        </p>
+
+        <p>
+            <term>Final Grading Scale:</term> The evaluation for this course will be based upon a percentage of the total of
+            participation, homework, quiz, test and final exam scores. I do not curve grades.
+        </p>
+
+        <table>
+            <title>Assessment Measures</title>
+            <tabular>
+                <row>
+                    <cell><strong>Assessment Measure</strong></cell>
+                    <cell><strong>% of Final Grade</strong></cell>
+                </row>
+                <row>
+                    <cell>Participation &amp; Activities</cell>
+                    <cell>5%</cell>
+                </row>
+                <row>
+                    <cell>Knewton Alta Homework</cell>
+                    <cell>20%</cell>
+                </row>
+                <row>
+                    <cell>Quizzes (10)</cell>
+                    <cell>10%</cell>
+                </row>
+                <row>
+                    <cell>Tests (3)</cell>
+                    <cell>40%</cell>
+                </row>
+                <row>
+                    <cell>Final Examination (comprehensive)</cell>
+                    <cell>25%</cell>
+                </row>
+                <row>
+                    <cell><strong>Total</strong></cell>
+                    <cell><strong>100%</strong></cell>
+                </row>
+            </tabular>
+        </table>
+
+        <table>
+            <title>Grade Scale (percentage of total points)</title>
+            <tabular>
+                <row>
+                    <cell><strong>Grade</strong></cell>
+                    <cell><strong>−</strong></cell>
+                    <cell><strong>(plain)</strong></cell>
+                    <cell><strong>+</strong></cell>
+                </row>
+                <row>
+                    <cell>A</cell>
+                    <cell>90 – 92</cell>
+                    <cell>93 – 100</cell>
+                    <cell></cell>
+                </row>
+                <row>
+                    <cell>B</cell>
+                    <cell>80 – 82</cell>
+                    <cell>83 – 86</cell>
+                    <cell>87 – 89</cell>
+                </row>
+                <row>
+                    <cell>C</cell>
+                    <cell>70 – 72</cell>
+                    <cell>73 – 76</cell>
+                    <cell>77 – 79</cell>
+                </row>
+                <row>
+                    <cell>D</cell>
+                    <cell>60 – 62</cell>
+                    <cell>63 – 66</cell>
+                    <cell>67 – 69</cell>
+                </row>
+                <row>
+                    <cell>F</cell>
+                    <cell></cell>
+                    <cell>0 – 59</cell>
+                    <cell></cell>
+                </row>
+            </tabular>
+        </table>
+    </subsection>
+
+    <!-- ========================================================
+         ASSIGNMENT DESCRIPTIONS
+         ======================================================== -->
+
+    <subsection xml:id="sec-participation">
+        <title>Participation and Activities</title>
+
+        <p>
+            Attendance is taken each class and each recitation through Blackboard. We will work on activities and examples
+            in class and recitation with a partner, a group, or the entire class. Activities are graded on completion.
+            If you are absent on the day of an activity, it is your responsibility to contact me to make it up within one week.
+        </p>
+    </subsection>
+
+    <subsection xml:id="sec-homework">
+        <title>Knewton Alta Homework</title>
+
+        <p>
+            There will be homework in Knewton Alta each week. It is an important part of this course, since you learn the material
+            by doing the problems. Working together is allowed, even encouraged, however be sure to do your own work.
+            Start early and ask questions at least a few days before the due date. I will accept late homework, but you will need
+            to set up an appointment with me to discuss it. <term>The two lowest homework grades will be dropped</term> at the end of the semester.
+        </p>
+
+        <p>
+            Many students face obstacles to their education because of work or family obligations or unforeseen personal difficulties.
+            If you are experiencing challenges throughout the term that are impacting your ability to succeed in this course,
+            please reach out to me immediately so that we can work together to form a plan for your academic success.
+        </p>
+    </subsection>
+
+    <subsection xml:id="sec-quizzes">
+        <title>Quizzes</title>
+
+        <p>
+            Quizzes are one way that we will check your learning progress in this course. They show me how well students are
+            understanding the material and help me identify common areas where students may be struggling. They also give you
+            opportunities to assess how well you are understanding the concepts and where you need to focus more of your efforts.
+            If you are struggling on the quizzes, seek help from me, the tutoring center, your peers, or other academic resources
+            available through the university.
+        </p>
+
+        <p>
+            Ten quizzes will be given in recitation, with a mix of multiple choice and free response questions.
+            All questions must have work shown to receive credit. Multiple-choice questions receive no partial credit;
+            free response questions receive partial credit when earned. <term>The two lowest quizzes will be dropped</term>
+            at the end of the semester. There are no make-up quizzes; a missed quiz counts as one of your dropped quizzes.
+            Calculators are not allowed on quizzes.
+        </p>
+    </subsection>
+
+    <subsection xml:id="sec-tests">
+        <title>Tests and Final Exam</title>
+
+        <p>
+            There are three tests and a comprehensive final exam, with multiple choice and free response questions.
+            Test make-ups are allowed with instructor consent and must be completed within one week of the test date.
+            Make-up final exams will not be granted without prior consent or an excuse that meets university guidelines.
+            Calculators are not allowed on tests or the final exam.
+        </p>
+
+        <p>
+            <term>Extra credit:</term> 5 points will be added to a test for attendance of at least five hours at the tutoring center before that test.
+        </p>
+    </subsection>
+
+    <subsection xml:id="sec-ai-policy">
+        <title>AI Tool Usage</title>
+
+        <p>
+            <term>Permitted uses:</term> Generative AI tools (ChatGPT, etc.) can be helpful learning and study tools as you work
+            to master mathematical concepts and techniques and I encourage you to use them as such, recognizing that you need to
+            exercise critical thinking to ensure you are receiving accurate information.
+        </p>
+
+        <p>
+            <term>Prohibited use:</term> The use of generative AI tools (ChatGPT, etc.) to find solutions to any credit-bearing work
+            (homework, test, quiz and exam problems) is prohibited in this class, since it violates The University of Toledo's
+            Academic Dishonesty Policy, as it involves using work that is not solely your own.
+        </p>
+    </subsection>
+
+    <!-- ========================================================
+         UNIVERSITY POLICIES
+         ======================================================== -->
+
+    <subsection xml:id="sec-university-policies">
+        <title>University Policies</title>
+
+        <p>
+            Your safety and well-being as a University of Toledo student is important to the faculty, staff, and administration.
+            Please take a minute to review the
+            <url href="https://www.utoledo.edu/policies/audience.html/#students">University of Toledo List of Policies</url>
+            that apply to you as a student of the university.
+        </p>
+
+        <ul>
+            <li>
+                <p>
+                    <strong>Academic Policies:</strong>
+                    All students are expected to read, understand, and follow the academic policies that govern their attendance at the University,
+                    including academic dishonesty, academic forgiveness, adding and dropping a course, grades and grading, and the missed class policy:
+                    <url href="http://www.utoledo.edu/policies/academic/undergraduate/">Undergraduate Academic Policies</url>.
+                    If you have any questions after reading through the policies, please let me know.
+                </p>
+            </li>
+            <li>
+                <p>
+                    <strong>Non-Discrimination on the Basis of Disability (ADA):</strong>
+                    The University is an equal opportunity educational institution. Please read the University's Policy Statement on
+                    Nondiscrimination on the Basis of Disability (Americans with Disabilities Act Compliance).
+                </p>
+            </li>
+            <li>
+                <p>
+                    <strong>Academic Accommodations:</strong>
+                    For students who have an Accommodations Memo from the Office of Accessibility and Disability Resources, I invite you
+                    to correspond with me as soon as possible so that we can communicate confidentially about implementing accommodations
+                    in this course. For students who have not established accommodations and are experiencing disability access barriers,
+                    or are interested in a referral to health care resources for a potential disability, please contact the office:
+                    phone <tel>419-530-4981</tel>, email <url href="mailto:StudentDisability@utoledo.edu">StudentDisability@utoledo.edu</url>.
+                </p>
+            </li>
+            <li>
+                <p>
+                    <strong>Religious Accommodations:</strong>
+                    A student is permitted to be absent, without penalty, for up to three days each academic semester to take holidays
+                    for reasons of faith or religious or spiritual belief system or to participate in organized activities conducted under
+                    the auspices of a religious denomination, church, or other religious or spiritual organization
+                    (policy 3364-71-30 and procedure 3364-71-30.01). A student may notify the institution of any grievance regarding the
+                    policy's implementation using the 3364-71-05.1 Academic grievance procedure.
+                </p>
+            </li>
+            <li>
+                <p>
+                    <strong>Academic and Support Services:</strong>
+                    See the <url href="http://www.utoledo.edu/studentaffairs/departments.html">Student Academic and Support Services</url> page.
+                    Mathematics tutoring is provided on a walk-in basis by the Mathematics Learning and Resource Center in the basement of Carlson Library.
+                </p>
+            </li>
+            <li>
+                <p>
+                    <strong>Safety and Health Services:</strong>
+                    Please view the list of Campus Health and Safety Services available to you as a student and the information on the
+                    <url href="https://www.utoledo.edu/publicsafety/">Office of Public Safety</url>.
+                </p>
+            </li>
+        </ul>
+    </subsection>
+
+    <!-- ========================================================
+         SCHEDULE
+         ======================================================== -->
+
+    <subsection xml:id="sec-schedule">
+        <title>Course Schedule</title>
+
+        <p>
+            The instructor reserves the right to change the content of the course material if they perceive a need due to
+            postponement of class caused by inclement weather, instructor illness, etc., or due to the pace of the course.
+        </p>
+
+        <table>
+            <title>Exam Dates</title>
+            <tabular>
+                <row>
+                    <cell><strong>Assessment</strong></cell>
+                    <cell><strong>Date</strong></cell>
+                </row>
+                <row>
+                    <cell>Test 1</cell>
+                    <cell>Friday, January 30</cell>
+                </row>
+                <row>
+                    <cell>Test 2</cell>
+                    <cell>Friday, March 13</cell>
+                </row>
+                <row>
+                    <cell>Test 3</cell>
+                    <cell>Friday, April 10</cell>
+                </row>
+                <row>
+                    <cell>Final Exam (comprehensive)</cell>
+                    <cell>Friday, May 1, 10:15 AM – 12:15 PM</cell>
+                </row>
+                <row>
+                    <cell>Last day to withdraw with a grade of W</cell>
+                    <cell>Friday, March 27</cell>
+                </row>
+            </tabular>
+        </table>
+
+        <table>
+            <title>Topics (OpenStax Calculus, Volume 1; Op. = optional section)</title>
+            <tabular>
+                <col width="22%"/>
+                <col width="63%"/>
+                <col width="15%"/>
+                <row>
+                    <cell><strong>Chapter</strong></cell>
+                    <cell><strong>Sections</strong></cell>
+                    <cell><strong>Hours</strong></cell>
+                </row>
+                <row>
+                    <cell>1. Functions</cell>
+                    <cell>1.1 (Op.) Review of Functions; 1.2 (Op.) Basic Classes of Functions; 1.3 Trigonometric Functions; 1.4 Inverse Functions; 1.5 Exponential and Logarithmic Functions</cell>
+                    <cell>4</cell>
+                </row>
+                <row>
+                    <cell>2. Limits and Continuity</cell>
+                    <cell>2.1 (Op.) A Preview of Calculus; 2.2 The Limit of a Function; 2.3 The Limit Laws; 2.4 Continuity</cell>
+                    <cell>5</cell>
+                </row>
+                <row>
+                    <cell>3. Differentiation</cell>
+                    <cell>3.1 Defining the Derivative; 3.2 The Derivative as a Function; 3.3 Differentiation Rules; 3.4 Derivatives as Rates of Change; 3.5 Derivatives of Trigonometric Functions; 3.6 The Chain Rule; 3.7 Derivatives of Inverse Functions; 3.8 Implicit Differentiation; 3.9 Derivatives of Exponential and Logarithmic Functions</cell>
+                    <cell>11</cell>
+                </row>
+                <row>
+                    <cell>4. Applications of Derivatives</cell>
+                    <cell>4.1 Related Rates; 4.2 Linear Approximations and Differentials; 4.3 Maxima and Minima; 4.4 (Op.) The Mean Value Theorem; 4.5 Derivatives and the Shape of a Graph; 4.6 Limits at Infinity and Asymptotes; 4.7 Applied Optimization; 4.8 L'Hôpital's Rule; 4.9 (Op.) Newton's Method; 4.10 (Op.) Antiderivatives</cell>
+                    <cell>9</cell>
+                </row>
+                <row>
+                    <cell>5. Integration</cell>
+                    <cell>5.1 Approximating Areas; 5.2 The Definite Integral; 5.3 The Fundamental Theorem of Calculus; 5.5 Substitution; 5.6 Integrals Involving Exponential and Logarithmic Functions; 5.7 Integrals Resulting in Inverse Trigonometric Functions</cell>
+                    <cell>7</cell>
+                </row>
+                <row>
+                    <cell>6. Applications of Integration</cell>
+                    <cell>6.1 Areas between Curves</cell>
+                    <cell>1</cell>
+                </row>
+                <row>
+                    <cell><strong>Total</strong></cell>
+                    <cell></cell>
+                    <cell><strong>37</strong></cell>
+                </row>
+            </tabular>
+        </table>
+    </subsection>
 </section>

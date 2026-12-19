@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interval builder</title>
+<!--
+  Interactive for Calculus I, Section 1.1 (Review of Functions: Intervals).
+  Self-contained: no libraries, no network. Embedded with
+  <interactive iframe="interactives/interval-builder.html"> in section1-1.ptx.
+  Colors match the site theme (assets/css/custom.css) and the TikZ figures.
+-->
+<style>
+  :root {
+    --bg: #ffffff; --panel: #f7f9fc; --ink: #071b35; --muted: #42536b;
+    --line: #d7e0eb; --axis: #42536b; --seg: #187E87; --open: #B63F4C;
+    --gold: #ffda00; --btn: #071b35; --btn-ink: #ffffff; --chip: #eef2f7;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b1422; --panel: #13213a; --ink: #e6ebf2; --muted: #a9b6c8;
+    --line: #24375a; --axis: #a9b6c8; --seg: #4fc3cc; --open: #f07c8a;
+    --btn: #ffda00; --btn-ink: #071b35; --chip: #16253d;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+    font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .wrap { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; }
+  .stage { position: relative; min-height: 0; }
+  svg { width: 100%; height: 100%; display: block; touch-action: none; user-select: none; }
+  .panel { background: var(--panel); border-top: 1px solid var(--line); padding: 10px 14px;
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px 14px; align-items: start; }
+  .label { font-family: ui-monospace, "IBM Plex Mono", Menlo, Consolas, monospace;
+    font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .val { font-family: Georgia, "Times New Roman", serif; font-size: 22px; font-weight: 600;
+    background: var(--chip); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px;
+    margin-top: 3px; white-space: nowrap; overflow-x: auto; }
+  .row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .grp { display: flex; gap: 6px; align-items: center; }
+  .grp span { font-size: 13px; color: var(--muted); }
+  button { font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    border: 1px solid var(--line); border-radius: 999px; padding: 6px 11px; background: transparent; color: var(--ink); }
+  button.on { background: var(--btn); color: var(--btn-ink); border-color: var(--btn); }
+  button:focus-visible, .handle:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .msg { grid-column: 1 / -1; font-size: 13px; color: var(--muted); min-height: 1.2em; }
+  .msg b { color: var(--ink); }
+  .hint { position: absolute; left: 10px; top: 8px; font-size: 12px; color: var(--muted);
+    background: color-mix(in srgb, var(--bg) 85%, transparent); padding: 2px 8px; border-radius: 6px; }
+  @media (max-width: 620px) {
+    .panel { grid-template-columns: 1fr; gap: 6px; padding: 8px 10px; }
+    .val { font-size: 17px; }
+    button { padding: 5px 8px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stage">
+    <svg id="svg" viewBox="-7.4 -1.7 14.8 3.2" role="application"
+         aria-label="Number line from -6 to 6 with two endpoints. Drag an endpoint, or focus it and use the arrow keys. Press Enter or Space on an endpoint to switch it between open and closed.">
+      <g id="ticks"></g>
+      <line x1="-7" y1="0" x2="7" y2="0" stroke="var(--axis)" stroke-width="0.035"/>
+      <path d="M -7.15 0 l 0.25 -0.15 v 0.3 z M 7.15 0 l -0.25 -0.15 v 0.3 z" fill="var(--axis)"/>
+      <line id="seg" y1="0" y2="0" stroke="var(--seg)" stroke-width="0.17" stroke-linecap="butt"/>
+      <path id="arrL" fill="var(--seg)"/>
+      <path id="arrR" fill="var(--seg)"/>
+      <g id="hA" class="handle" tabindex="0" role="slider" aria-label="Left endpoint" style="cursor: grab">
+        <circle r="0.45" fill="transparent"/>
+        <circle id="cA" r="0.19" stroke-width="0.07"/>
+      </g>
+      <g id="hB" class="handle" tabindex="0" role="slider" aria-label="Right endpoint" style="cursor: grab">
+        <circle r="0.45" fill="transparent"/>
+        <circle id="cB" r="0.19" stroke-width="0.07"/>
+      </g>
+      <text id="tA" font-size="0.34" text-anchor="middle" font-weight="700"></text>
+      <text id="tB" font-size="0.34" text-anchor="middle" font-weight="700"></text>
+    </svg>
+    <div class="hint" id="hint">Drag the endpoints. Click an endpoint to open or close it.</div>
+  </div>
+
+  <div class="panel">
+    <div><div class="label">Interval notation</div><div class="val" id="iv" aria-live="polite"></div></div>
+    <div><div class="label">Set-builder notation</div><div class="val" id="sb"></div></div>
+    <div><div class="label">Inequality</div><div class="val" id="ineq"></div></div>
+    <div class="row">
+      <div class="grp"><span>Left end:</span>
+        <button id="aOpen" type="button">open (</button>
+        <button id="aClosed" type="button">closed [</button>
+        <button id="aInf" type="button">−∞</button>
+      </div>
+      <div class="grp"><span>Right end:</span>
+        <button id="bOpen" type="button">open )</button>
+        <button id="bClosed" type="button">closed ]</button>
+        <button id="bInf" type="button">+∞</button>
+      </div>
+      <div class="grp"><button id="reset" type="button">Reset</button></div>
+    </div>
+    <div class="msg" id="msg"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  // Dark mode: follow the PreTeXt page that embeds us (same origin), else the OS.
+  function syncTheme() {
+    let dark = false;
+    try { dark = window.parent.document.documentElement.classList.contains('dark-mode'); }
+    catch (e) { dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches; }
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  }
+  syncTheme();
+  try {
+    new MutationObserver(syncTheme).observe(window.parent.document.documentElement,
+      { attributes: true, attributeFilter: ['class'] });
+  } catch (e) {}
+
+  const $ = id => document.getElementById(id);
+  const svg = $('svg');
+  const set = (el, attrs) => { for (const k in attrs) el.setAttribute(k, attrs[k]); };
+  const MIN = -6, MAX = 6;
+
+  // state: a, b are positions (half-steps); kinds are 'open' | 'closed' | 'inf'
+  let A = { x: -2, kind: 'open' }, B = { x: 3, kind: 'closed' }, moved = false;
+
+  // number line ticks and labels
+  let html = '';
+  for (let t = MIN; t <= MAX; t++) {
+    html += `<line x1="${t}" x2="${t}" y1="-0.12" y2="0.12" stroke="var(--axis)" stroke-width="0.03"/>`;
+    html += `<text x="${t}" y="0.55" font-size="0.32" text-anchor="middle" fill="var(--muted)">${t}</text>`;
+  }
+  $('ticks').innerHTML = html;
+
+  const num = x => (Number.isInteger(x) ? String(x) : x.toFixed(1)).replace('-', '−');
+
+  function draw() {
+    const aInf = A.kind === 'inf', bInf = B.kind === 'inf';
+    const xa = aInf ? -6.9 : A.x, xb = bInf ? 6.9 : B.x;
+    set($('seg'), { x1: xa, x2: xb });
+    $('arrL').setAttribute('d', aInf ? 'M -7.15 0 l 0.35 -0.25 v 0.5 z' : '');
+    $('arrR').setAttribute('d', bInf ? 'M 7.15 0 l -0.35 -0.25 v 0.5 z' : '');
+
+    for (const [P, h, c, t] of [[A, 'hA', 'cA', 'tA'], [B, 'hB', 'cB', 'tB']]) {
+      const g = $(h);
+      g.style.display = P.kind === 'inf' ? 'none' : '';
+      g.setAttribute('transform', `translate(${P.x} 0)`);
+      set($(c), { fill: P.kind === 'closed' ? 'var(--seg)' : 'var(--bg)',
+                  stroke: P.kind === 'closed' ? 'var(--seg)' : 'var(--open)' });
+      g.setAttribute('aria-valuenow', P.x);
+      g.setAttribute('aria-valuetext', `${P.x}, ${P.kind}`);
+      const tt = $(t);
+      tt.style.display = P.kind === 'inf' ? 'none' : '';
+      set(tt, { x: P.x, y: -0.45, fill: P.kind === 'closed' ? 'var(--seg)' : 'var(--open)' });
+      tt.textContent = P.kind === 'closed' ? 'included' : 'not included';
+    }
+
+    // readouts
+    const L = aInf ? '(−∞' : (A.kind === 'open' ? '(' : '[') + num(A.x);
+    const R = bInf ? '∞)' : num(B.x) + (B.kind === 'open' ? ')' : ']');
+    $('iv').textContent = `${L}, ${R}`;
+    const la = A.kind === 'open' ? '<' : '≤', lb = B.kind === 'open' ? '<' : '≤';
+    let ineq;
+    if (aInf && bInf) ineq = '<i>x</i> is any real number';
+    else if (aInf) ineq = `<i>x</i> ${lb} ${num(B.x)}`;
+    else if (bInf) ineq = `<i>x</i> ${A.kind === 'open' ? '>' : '≥'} ${num(A.x)}`;
+    else ineq = `${num(A.x)} ${la} <i>x</i> ${lb} ${num(B.x)}`;
+    $('ineq').innerHTML = ineq;
+    $('sb').innerHTML = `{ <i>x</i> | ${ineq} }`;
+
+    // buttons
+    const on = (id, v) => $(id).classList.toggle('on', v);
+    on('aOpen', A.kind === 'open'); on('aClosed', A.kind === 'closed'); on('aInf', aInf);
+    on('bOpen', B.kind === 'open'); on('bClosed', B.kind === 'closed'); on('bInf', bInf);
+
+    // message
+    let m;
+    if (aInf && bInf) m = 'The whole number line: <b>all real numbers</b>, ℝ.';
+    else if (!aInf && !bInf && A.x === B.x)
+      m = A.kind === 'closed' && B.kind === 'closed'
+        ? 'Both ends at the same closed point: just the single number <b>' + num(A.x) + '</b>.'
+        : 'Same point with an open end: this set is <b>empty</b> (no numbers).';
+    else if (aInf || bInf) m = 'An end at infinity <b>always</b> gets a parenthesis: ∞ is not a number we can include.';
+    else if (A.kind === 'closed' && B.kind === 'closed') m = 'Both endpoints included: a <b>closed interval</b>.';
+    else if (A.kind === 'open' && B.kind === 'open') m = 'Both endpoints excluded: an <b>open interval</b>.';
+    else m = `<b>${A.kind === 'open' ? 'Open' : 'Closed'}</b> on the left, <b>${B.kind === 'open' ? 'open' : 'closed'}</b> on the right.`;
+    $('msg').innerHTML = m;
+  }
+
+  // --- dragging (pointer events work for mouse, pen, and touch) ---
+  function toSvg(evt) {
+    const pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+    return pt.matrixTransform(svg.getScreenCTM().inverse());
+  }
+  const snap = x => Math.max(MIN, Math.min(MAX, Math.round(x * 2) / 2));
+  let drag = null, downX = 0, dist = 0;
+  function place(P, x) {
+    if (P === A) A.x = Math.min(snap(x), B.kind === 'inf' ? MAX : B.x);
+    else B.x = Math.max(snap(x), A.kind === 'inf' ? MIN : A.x);
+  }
+  for (const [P, id] of [[A, 'hA'], [B, 'hB']]) {
+    const g = $(id);
+    g.addEventListener('pointerdown', e => {
+      drag = P; downX = e.clientX; dist = 0; svg.setPointerCapture(e.pointerId);
+      g.style.cursor = 'grabbing'; hideHint(); e.preventDefault(); e.stopPropagation();
+    });
+    g.addEventListener('keydown', e => {
+      const step = e.shiftKey ? 1 : 0.5;
+      if (['ArrowRight', 'ArrowUp'].includes(e.key)) place(P, P.x + step);
+      else if (['ArrowLeft', 'ArrowDown'].includes(e.key)) place(P, P.x - step);
+      else if (e.key === 'Enter' || e.key === ' ') P.kind = P.kind === 'open' ? 'closed' : 'open';
+      else return;
+      hideHint(); draw(); e.preventDefault();
+    });
+  }
+  svg.addEventListener('pointermove', e => {
+    if (!drag) return;
+    dist = Math.max(dist, Math.abs(e.clientX - downX));
+    place(drag, toSvg(e).x); draw();
+  });
+  svg.addEventListener('pointerup', () => {
+    if (drag && dist < 4) { drag.kind = drag.kind === 'open' ? 'closed' : 'open'; draw(); } // a click toggles
+    drag = null; $('hA').style.cursor = $('hB').style.cursor = 'grab';
+  });
+  svg.addEventListener('pointercancel', () => { drag = null; });
+
+  function hideHint() { if (!moved) { moved = true; $('hint').style.display = 'none'; } }
+
+  // --- buttons ---
+  function setKind(P, k) {
+    if (P.kind === 'inf' && k !== 'inf') {   // coming back from infinity: put the end on the line
+      if (P === A) A.x = B.kind === 'inf' ? -2 : Math.max(MIN, B.x - 3);
+      else B.x = A.kind === 'inf' ? 3 : Math.min(MAX, A.x + 3);
+    }
+    P.kind = k; hideHint(); draw();
+  }
+  $('aOpen').onclick = () => setKind(A, 'open');
+  $('aClosed').onclick = () => setKind(A, 'closed');
+  $('aInf').onclick = () => setKind(A, 'inf');
+  $('bOpen').onclick = () => setKind(B, 'open');
+  $('bClosed').onclick = () => setKind(B, 'closed');
+  $('bInf').onclick = () => setKind(B, 'inf');
+  // mutate (not replace) A and B: the drag and keyboard handlers hold these objects
+  $('reset').onclick = () => { Object.assign(A, { x: -2, kind: 'open' }); Object.assign(B, { x: 3, kind: 'closed' }); draw(); };
+
+  draw();
+})();
+</script>
+</body>
+</html>

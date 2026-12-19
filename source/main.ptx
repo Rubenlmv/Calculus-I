@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- This is the main course file for ... . It is used to generate all the public facing course materials so those can be hosted online.  -->
+<!-- This is the main course file for MATH 1850 Calculus I. It is used to generate all the public facing course materials so those can be hosted online.  -->
 <pretext xmlns:xi="http://www.w3.org/2001/XInclude">
   <!-- Include common macros etc: -->
   <xi:include href="./docinfo.ptx" />
   <!-- By creating a PreTeXt "book" for the course, we can split components into "chapters" -->
   <book>
-    <title>Course Name (change me)</title>
+    <title>Calculus I</title>
 
-    <subtitle>MATH xxx Semester 20xx</subtitle>
+    <subtitle>MATH 1850</subtitle>
 
-    <!-- Optional: include frontmatter with author info and date -->
+    <!-- Frontmatter: author info, date, and the welcome page -->
     <xi:include href="./frontmatter.ptx" />
 
     <chapter xml:id="course-documents">
@@ -18,7 +18,7 @@
 
       <!-- Course syllabus -->
       <xi:include href="./syllabus/syllabus.ptx" />
-      <!-- Other documents could go here, like a schedule, project description, etc. -->
+      <!-- Other documents could go here, like a calendar, project description, etc. -->
     </chapter>
 
     <chapter xml:id="course-notes">
@@ -31,43 +31,20 @@
         </p>
       </introduction>
 
-      <xi:include href="./notes/week01.ptx"/>
-      <xi:include href="./notes/week02.ptx"/>
-      <!-- etc. -->
+      <xi:include href="./notes/section1-1.ptx"/>
+      <!-- Add the next sections here, for example: -->
+      <!-- <xi:include href="./notes/section1-3.ptx"/> -->
 
     </chapter>
-
 
     <chapter xml:id="activities">
       <title>In-Class Activities</title>
-
-      <introduction>
-        <p>
-          These are copies of the in-class activities distributed during the semester.
-        </p>
-      </introduction>
-
-      <!-- Remove the example and replace with your own activities -->
-      <xi:include href="./activities/01-intro-activity.ptx"/>
-
-      <!-- Add more xi:include files here to include them in the main course -->
+      <xi:include href="./activities/worksheets.ptx"/>
     </chapter>
 
-    <chapter xml:id="handouts">
-      <title>Handouts</title>
-      <!-- Include handouts -->
-      <!--<xi:include href="./handouts/handout-filename.ptx"/>-->
-    </chapter>
+    <!-- Add this chapter when there is content for it (see College Algebra):
+    <chapter xml:id="homework"> ... Homework ... </chapter>
+    -->
 
-    <chapter xml:id="homework">
-      <title>Homework</title>
-
-      <!-- Include homework files -->
-      <!--<xi:include href="./homework/homework01.ptx"/>-->
-
-    </chapter>
-
-    <!-- Include additional chapters for other categories -->
-
-    </book>
-  </pretext>
+  </book>
+</pretext>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<worksheet xml:id="worksheets">
+    <title>Worksheets</title>
+
+    <introduction>
+        <p>
+            The worksheets below are used in class to practice the ideas from each section.
+            You can <strong>download and print</strong> them before class or use them for extra practice at home.
+            Each worksheet ends with an answer key so you can check your work.
+        </p>
+    </introduction>
+
+    <ul>
+        <li><p><url href="external/Worksheets/Worksheet1-1.pdf">Worksheet 1.1: Review of Functions</url></p></li>
+    </ul>
+
+    <p>
+        <term>Note:</term> Worksheets are for in-class practice and preparation.
+        They are not graded, but completing them will help you succeed on quizzes and exams.
+    </p>
+</worksheet>

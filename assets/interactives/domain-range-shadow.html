@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain and range: shadows of a graph</title>
+<!--
+  Interactive for Calculus I, Section 1.1 (Review of Functions: domain and range from a graph).
+  Self-contained: no libraries, no network. Embedded with
+  <interactive iframe="interactives/domain-range-shadow.html"> in section1-1.ptx.
+  Colors match the site theme (assets/css/custom.css) and the TikZ figures:
+  domain = rose (x-axis shadow), range = gold (y-axis shadow).
+-->
+<style>
+  :root {
+    --bg: #ffffff; --panel: #f7f9fc; --ink: #071b35; --muted: #42536b;
+    --line: #d7e0eb; --grid: #eef2f7; --axis: #9aa8ba;
+    --curve: #187E87; --dom: #B63F4C; --ran: #B76D16; --gold: #ffda00;
+    --btn: #071b35; --btn-ink: #ffffff; --chip: #eef2f7;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b1422; --panel: #13213a; --ink: #e6ebf2; --muted: #a9b6c8;
+    --line: #24375a; --grid: #16253d; --axis: #4b5d7a;
+    --curve: #4fc3cc; --dom: #f07c8a; --ran: #f0b45a;
+    --btn: #ffda00; --btn-ink: #071b35; --chip: #16253d;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+    font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .wrap { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); height: 100%; min-height: 0; }
+  .stage { position: relative; min-width: 0; min-height: 0; }
+  svg { width: 100%; height: 100%; display: block; touch-action: none; user-select: none; }
+  .panel { background: var(--panel); border-left: 1px solid var(--line); padding: 12px 14px;
+    display: flex; flex-direction: column; gap: 9px; overflow-y: auto; font-size: 14px; }
+  .label { font-family: ui-monospace, "IBM Plex Mono", Menlo, Consolas, monospace;
+    font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .val { font-family: Georgia, "Times New Roman", serif; font-size: 20px; font-weight: 700;
+    background: var(--chip); border: 1px solid var(--line); border-radius: 8px; padding: 3px 10px; margin-top: 2px; }
+  .val.dom { color: var(--dom); } .val.ran { color: var(--ran); }
+  .pt { font-family: Georgia, serif; font-size: 15px; }
+  select { font: inherit; font-size: 14px; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--ink); width: 100%; }
+  select:focus-visible, .handle:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .note { font-size: 12.5px; color: var(--muted); }
+  .hint { position: absolute; left: 10px; top: 8px; font-size: 12px; color: var(--muted);
+    background: color-mix(in srgb, var(--bg) 85%, transparent); padding: 2px 8px; border-radius: 6px; }
+  @media (max-width: 560px) {
+    .wrap { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1.2fr) auto; }
+    .panel { border-left: 0; border-top: 1px solid var(--line); padding: 8px 10px; gap: 5px; font-size: 12px; }
+    .val { font-size: 15px; } .note { display: none; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stage">
+    <svg id="svg" viewBox="-5.7 -5.7 11.4 11.4" role="application"
+         aria-label="Graph with its domain shown as a red bar on the x-axis and its range as a gold bar on the y-axis. Drag the point along the graph, or focus it and use the arrow keys.">
+      <defs>
+        <pattern id="grid" width="1" height="1" patternUnits="userSpaceOnUse">
+          <path d="M 1 0 L 0 0 0 1" fill="none" stroke="var(--grid)" stroke-width="0.035"/>
+        </pattern>
+        <marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--curve)"/>
+        </marker>
+        <marker id="arrD" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--dom)"/>
+        </marker>
+        <marker id="arrR" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--ran)"/>
+        </marker>
+      </defs>
+      <rect x="-5" y="-5" width="10" height="10" fill="url(#grid)" stroke="var(--line)" stroke-width="0.03"/>
+      <line x1="-5.4" y1="0" x2="5.4" y2="0" stroke="var(--axis)" stroke-width="0.04"/>
+      <line x1="0" y1="-5.4" x2="0" y2="5.4" stroke="var(--axis)" stroke-width="0.04"/>
+      <g id="labels" font-size="0.3" fill="var(--muted)"></g>
+      <g id="shadows"></g>
+      <g id="curve" fill="none" stroke="var(--curve)" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round"></g>
+      <g id="guides" stroke-width="0.04" stroke-dasharray="0.15 0.1">
+        <line id="gx" stroke="var(--dom)"/><line id="gy" stroke="var(--ran)"/>
+      </g>
+      <circle id="px" r="0.13" fill="var(--dom)"/>
+      <circle id="py" r="0.13" fill="var(--ran)"/>
+      <g id="handle" class="handle" tabindex="0" role="slider" aria-label="Point on the graph" style="cursor: grab">
+        <circle r="0.5" fill="transparent"/>
+        <circle r="0.26" fill="none" stroke="var(--gold)" stroke-width="0.07"/>
+        <circle r="0.15" fill="var(--ink)"/>
+      </g>
+    </svg>
+    <div class="hint" id="hint">Drag the point along the graph</div>
+  </div>
+
+  <div class="panel">
+    <div>
+      <div class="label">Choose a graph</div>
+      <select id="pick" aria-label="Choose a graph"></select>
+    </div>
+    <div class="two">
+      <div><div class="label">Domain (x-shadow)</div><div class="val dom" id="dom"></div></div>
+      <div><div class="label">Range (y-shadow)</div><div class="val ran" id="ran"></div></div>
+    </div>
+    <div class="pt" aria-live="polite" id="pt"></div>
+    <div class="note" id="note"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  // Dark mode: follow the PreTeXt page that embeds us (same origin), else the OS.
+  function syncTheme() {
+    let dark = false;
+    try { dark = window.parent.document.documentElement.classList.contains('dark-mode'); }
+    catch (e) { dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches; }
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  }
+  syncTheme();
+  try {
+    new MutationObserver(syncTheme).observe(window.parent.document.documentElement,
+      { attributes: true, attributeFilter: ['class'] });
+  } catch (e) {}
+
+  const $ = id => document.getElementById(id);
+  const svg = $('svg'), NS = 'http://www.w3.org/2000/svg';
+  const set = (el, a) => { for (const k in a) el.setAttribute(k, a[k]); return el; };
+  const mk = (tag, a, parent) => { const e = set(document.createElementNS(NS, tag), a); parent.appendChild(e); return e; };
+  const W = 5;   // window [-5, 5]; SVG y points down, so we negate y
+
+  // pieces: { f, a, b, s, e } where s/e mark each end: 'closed' | 'open' | 'arrow'
+  // dom/ran: shadow segments [lo, hi, loEnd, hiEnd] with ends 'c' | 'o' | 'inf'
+  const G = [
+    { name: 'Example: one filled end, one open end', dt: '[−3, 3)', rt: '[−5, 3]',
+      pieces: [{ f: x => -0.5 * (x - 1) ** 2 + 3, a: -3, b: 3, s: 'closed', e: 'open' }],
+      dom: [[-3, 3, 'c', 'o']], ran: [[-5, 3, 'c', 'c']], x0: 1,
+      note: 'The open dot at (3, 1) is not on the graph, but the height y = 1 is still reached on the left side, so the range is not open at 1.' },
+    { name: 'Parabola y = x² − 3', dt: '(−∞, ∞)', rt: '[−3, ∞)',
+      pieces: [{ f: x => x * x - 3, a: -2.83, b: 2.83, s: 'arrow', e: 'arrow' }],
+      dom: [[-W, W, 'inf', 'inf']], ran: [[-3, W, 'c', 'inf']], x0: 1.5,
+      note: 'The arrows mean the graph keeps going, so the x-shadow covers the whole axis. The lowest point is the vertex (0, −3).' },
+    { name: 'Square root y = √(x + 2)', dt: '[−2, ∞)', rt: '[0, ∞)',
+      pieces: [{ f: x => Math.sqrt(x + 2), a: -2, b: 5, s: 'closed', e: 'arrow' }],
+      dom: [[-2, W, 'c', 'inf']], ran: [[0, W, 'c', 'inf']], x0: 2,
+      note: 'The graph starts at the filled point (−2, 0) and rises slowly forever, so both shadows go on to infinity.' },
+    { name: 'Semicircle y = √(9 − x²)', dt: '[−3, 3]', rt: '[0, 3]',
+      pieces: [{ f: x => Math.sqrt(Math.max(0, 9 - x * x)), a: -3, b: 3, s: 'closed', e: 'closed' }],
+      dom: [[-3, 3, 'c', 'c']], ran: [[0, 3, 'c', 'c']], x0: 1.5,
+      note: 'Only the top half of the circle, so this one passes the vertical line test. Both endpoints are included.' },
+    { name: 'Reciprocal y = 1/x', dt: '(−∞, 0) ∪ (0, ∞)', rt: '(−∞, 0) ∪ (0, ∞)',
+      pieces: [{ f: x => 1 / x, a: -5, b: -0.2, s: 'arrow', e: 'arrow' }, { f: x => 1 / x, a: 0.2, b: 5, s: 'arrow', e: 'arrow' }],
+      dom: [[-W, 0, 'inf', 'o'], [0, W, 'o', 'inf']], ran: [[-W, 0, 'inf', 'o'], [0, W, 'o', 'inf']], x0: 1,
+      note: 'There is no point with x = 0 (we cannot divide by zero) and no point with y = 0, so each shadow has a gap at 0. We use the union symbol ∪.' },
+    { name: 'Piecewise function from the notes', dt: '(−∞, ∞)', rt: '[−1, ∞)',
+      pieces: [{ f: x => x * x + 1, a: -2, b: 0, s: 'arrow', e: 'open' }, { f: x => x - 1, a: 0, b: 5, s: 'closed', e: 'arrow' }],
+      dom: [[-W, W, 'inf', 'inf']], ran: [[-1, W, 'c', 'inf']], x0: -1,
+      note: 'Every x has exactly one point, so the domain is all real numbers. The lowest height reached is the filled dot (0, −1).' }
+  ];
+
+  let g = G[0], x = g.x0, moved = false;
+
+  // axis labels
+  let lab = '';
+  for (const t of [-4, -2, 2, 4]) lab += `<text x="${t}" y="0.42" text-anchor="middle">${t}</text><text x="-0.15" y="${-t + 0.1}" text-anchor="end">${t}</text>`;
+  lab += '<text x="5.3" y="-0.15" font-style="italic">x</text><text x="0.15" y="-5.25" font-style="italic">y</text>';
+  $('labels').innerHTML = lab;
+
+  G.forEach((gr, i) => { const o = document.createElement('option'); o.value = i; o.textContent = gr.name; $('pick').appendChild(o); });
+
+  function endMark(parent, px, py, kind, col, horiz) {
+    if (kind === 'c') mk('circle', { cx: px, cy: py, r: 0.12, fill: col }, parent);
+    else if (kind === 'o') mk('circle', { cx: px, cy: py, r: 0.12, fill: 'var(--bg)', stroke: col, 'stroke-width': 0.06 }, parent);
+  }
+
+  function drawGraph() {
+    const c = $('curve'), sh = $('shadows');
+    c.innerHTML = ''; sh.innerHTML = '';
+    // shadows first (behind the curve)
+    for (const [lo, hi, le, he] of g.dom) {
+      const a = le === 'inf' ? -5.3 : lo, b = he === 'inf' ? 5.3 : hi;
+      const l = mk('line', { x1: a, x2: b, y1: 0, y2: 0, stroke: 'var(--dom)', 'stroke-width': 0.22, opacity: 0.8 }, sh);
+      if (le === 'inf') l.setAttribute('marker-start', 'url(#arrD)');
+      if (he === 'inf') l.setAttribute('marker-end', 'url(#arrD)');
+      endMark(sh, lo, 0, le, 'var(--dom)'); endMark(sh, hi, 0, he, 'var(--dom)');
+    }
+    for (const [lo, hi, le, he] of g.ran) {
+      const a = le === 'inf' ? -5.3 : lo, b = he === 'inf' ? 5.3 : hi;
+      const l = mk('line', { x1: 0, x2: 0, y1: -a, y2: -b, stroke: 'var(--ran)', 'stroke-width': 0.22, opacity: 0.8 }, sh);
+      if (le === 'inf') l.setAttribute('marker-start', 'url(#arrR)');
+      if (he === 'inf') l.setAttribute('marker-end', 'url(#arrR)');
+      endMark(sh, 0, -lo, le, 'var(--ran)'); endMark(sh, 0, -hi, he, 'var(--ran)');
+    }
+    // curve pieces, clipped to the window
+    for (const p of g.pieces) {
+      const n = 200, pts = [];
+      for (let i = 0; i <= n; i++) {
+        const xx = p.a + (p.b - p.a) * i / n, yy = p.f(xx);
+        if (Math.abs(yy) <= 5.2) pts.push([xx, yy]);
+      }
+      const path = mk('path', { d: 'M ' + pts.map(([a, b]) => a.toFixed(3) + ' ' + (-b).toFixed(3)).join(' L ') }, c);
+      if (p.s === 'arrow') path.setAttribute('marker-start', 'url(#arr)');
+      if (p.e === 'arrow') path.setAttribute('marker-end', 'url(#arr)');
+      for (const [end, xx] of [[p.s, p.a], [p.e, p.b]]) {
+        if (end === 'closed') mk('circle', { cx: xx, cy: -p.f(xx), r: 0.15, fill: 'var(--curve)', stroke: 'none' }, c);
+        if (end === 'open') mk('circle', { cx: xx, cy: -p.f(xx), r: 0.15, fill: 'var(--bg)', stroke: 'var(--curve)', 'stroke-width': 0.07 }, c);
+      }
+    }
+    $('dom').textContent = g.dt; $('ran').textContent = g.rt; $('note').textContent = g.note;
+  }
+
+  // the draggable point can sit anywhere the graph exists (inside the window)
+  function pieceAt(xx) {
+    for (const p of g.pieces) {
+      const inA = p.s === 'open' ? xx > p.a : xx >= p.a, inB = p.e === 'open' ? xx < p.b : xx <= p.b;
+      if (inA && inB && Math.abs(p.f(xx)) <= 5.05) return p;
+    }
+    return null;
+  }
+  function nearestValid(xx) {
+    xx = Math.round(Math.max(-5, Math.min(5, xx)) * 10) / 10;
+    if (pieceAt(xx)) return xx;
+    for (let d = 0.1; d < 10; d += 0.1) {
+      for (const c of [xx - d, xx + d]) { const r = Math.round(c * 10) / 10; if (Math.abs(r) <= 5 && pieceAt(r)) return r; }
+    }
+    return g.x0;
+  }
+
+  const f1 = v => (Math.round(v * 100) / 100).toString().replace('-', '−');
+  function drawPoint() {
+    const p = pieceAt(x), y = p.f(x);
+    $('handle').setAttribute('transform', `translate(${x} ${-y})`);
+    set($('gx'), { x1: x, y1: -y, x2: x, y2: 0 }); set($('gy'), { x1: x, y1: -y, x2: 0, y2: -y });
+    set($('px'), { cx: x, cy: 0 }); set($('py'), { cx: 0, cy: -y });
+    $('pt').innerHTML = `Point (${f1(x)}, ${f1(y)}): input <i>x</i> = <span style="color:var(--dom)">${f1(x)}</span> is in the domain, output <i>y</i> = <span style="color:var(--ran)">${f1(y)}</span> is in the range.`;
+    $('handle').setAttribute('aria-valuetext', `x ${f1(x)}, y ${f1(y)}`);
+  }
+
+  function toSvg(evt) {
+    const pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+    return pt.matrixTransform(svg.getScreenCTM().inverse());
+  }
+  let dragging = false;
+  svg.addEventListener('pointerdown', e => { dragging = true; svg.setPointerCapture(e.pointerId); x = nearestValid(toSvg(e).x); hideHint(); drawPoint(); e.preventDefault(); });
+  svg.addEventListener('pointermove', e => { if (dragging) { x = nearestValid(toSvg(e).x); drawPoint(); } });
+  svg.addEventListener('pointerup', () => { dragging = false; });
+  svg.addEventListener('pointercancel', () => { dragging = false; });
+  $('handle').addEventListener('keydown', e => {
+    const step = e.shiftKey ? 1 : 0.1;
+    let t;
+    if (['ArrowRight', 'ArrowUp'].includes(e.key)) t = x + step;
+    else if (['ArrowLeft', 'ArrowDown'].includes(e.key)) t = x - step;
+    else return;
+    t = Math.round(t * 10) / 10;
+    if (pieceAt(t)) x = t;
+    hideHint(); drawPoint(); e.preventDefault();
+  });
+  $('pick').addEventListener('change', () => { g = G[+$('pick').value]; x = g.x0; drawGraph(); drawPoint(); });
+  function hideHint() { if (!moved) { moved = true; $('hint').style.display = 'none'; } }
+
+  drawGraph(); drawPoint();
+})();
+</script>
+</body>
+</html>

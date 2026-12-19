@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vertical line test</title>
+<!--
+  Interactive for Calculus I, Section 1.1 (Review of Functions: the vertical line test).
+  Self-contained: no libraries, no network. Embedded with
+  <interactive iframe="interactives/vertical-line-test.html"> in section1-1.ptx.
+  Colors match the site theme (assets/css/custom.css) and the TikZ figures.
+-->
+<style>
+  :root {
+    --bg: #ffffff; --panel: #f7f9fc; --ink: #071b35; --muted: #42536b;
+    --line: #d7e0eb; --grid: #eef2f7; --axis: #9aa8ba;
+    --curve: #187E87; --ok: #187E87; --bad: #B63F4C; --gold: #ffda00;
+    --btn: #071b35; --btn-ink: #ffffff;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b1422; --panel: #13213a; --ink: #e6ebf2; --muted: #a9b6c8;
+    --line: #24375a; --grid: #16253d; --axis: #4b5d7a;
+    --curve: #4fc3cc; --ok: #4fc3cc; --bad: #f07c8a;
+    --btn: #ffda00; --btn-ink: #071b35;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+    font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .wrap { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); height: 100%; min-height: 0; }
+  .stage { position: relative; min-width: 0; min-height: 0; }
+  svg { width: 100%; height: 100%; display: block; touch-action: none; user-select: none; }
+  .panel { background: var(--panel); border-left: 1px solid var(--line); padding: 12px 14px;
+    display: flex; flex-direction: column; gap: 10px; overflow-y: auto; font-size: 14px; }
+  .label { font-family: ui-monospace, "IBM Plex Mono", Menlo, Consolas, monospace;
+    font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .choices { display: flex; flex-direction: column; gap: 5px; }
+  button { font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; text-align: left;
+    border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; background: transparent; color: var(--ink); }
+  button.on { background: var(--btn); color: var(--btn-ink); border-color: var(--btn); }
+  button:focus-visible, .handle:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .eqn { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
+  .count { font-size: 15px; } .count b { font-size: 20px; }
+  .verdict { font-weight: 700; padding: 6px 10px; border-radius: 8px; border: 2px solid var(--ok); color: var(--ok); }
+  .verdict.bad { border-color: var(--bad); color: var(--bad); }
+  .note { font-size: 12.5px; color: var(--muted); }
+  .hint { position: absolute; left: 10px; top: 8px; font-size: 12px; color: var(--muted);
+    background: color-mix(in srgb, var(--bg) 85%, transparent); padding: 2px 8px; border-radius: 6px; }
+  @media (max-width: 560px) {
+    .wrap { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1.2fr) auto; }
+    .panel { border-left: 0; border-top: 1px solid var(--line); padding: 8px 10px; gap: 6px; font-size: 12px; }
+    .choices { flex-direction: row; flex-wrap: wrap; }
+    button { padding: 4px 8px; font-size: 12px; }
+    .note, .label.opt { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stage">
+    <svg id="svg" viewBox="-5.6 -5.6 11.2 11.2" role="application"
+         aria-label="Graph with a vertical line. Drag the line, or focus its handle and use the left and right arrow keys.">
+      <defs>
+        <pattern id="grid" width="1" height="1" patternUnits="userSpaceOnUse" x="0" y="0">
+          <path d="M 1 0 L 0 0 0 1" fill="none" stroke="var(--grid)" stroke-width="0.035"/>
+        </pattern>
+      </defs>
+      <rect x="-5" y="-5" width="10" height="10" fill="url(#grid)" stroke="var(--line)" stroke-width="0.03"/>
+      <line x1="-5.3" y1="0" x2="5.3" y2="0" stroke="var(--axis)" stroke-width="0.04"/>
+      <line x1="0" y1="-5.3" x2="0" y2="5.3" stroke="var(--axis)" stroke-width="0.04"/>
+      <g id="labels" font-size="0.32" fill="var(--muted)"></g>
+      <g id="curve" fill="none" stroke="var(--curve)" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round"></g>
+      <g id="vline">
+        <line id="vl" y1="-5.4" y2="5.4" stroke-width="0.07" stroke-dasharray="0.25 0.12"/>
+        <g id="handle" class="handle" tabindex="0" role="slider" aria-label="Vertical line position"
+           aria-valuemin="-5" aria-valuemax="5" style="cursor: ew-resize">
+          <rect x="-0.5" y="-5.6" width="1" height="11.2" fill="transparent"/>
+          <rect id="knob" x="-0.32" y="4.75" width="0.64" height="0.5" rx="0.15"/>
+          <text id="knobT" y="5.1" font-size="0.3" text-anchor="middle" fill="#fff" font-weight="700">⇆</text>
+        </g>
+      </g>
+      <g id="hits"></g>
+    </svg>
+    <div class="hint" id="hint">Drag the dashed line left and right</div>
+  </div>
+
+  <div class="panel">
+    <div class="count" aria-live="polite" id="live">Line <span class="eqn"><i>x</i> = <span id="xv"></span></span> crosses the curve <b id="n"></b> <span id="times"></span></div>
+    <div class="verdict" id="verdict"></div>
+    <div>
+      <div class="label">Choose a curve</div>
+      <div class="choices" id="choices"></div>
+    </div>
+    <div class="note" id="note"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  // Dark mode: follow the PreTeXt page that embeds us (same origin), else the OS.
+  function syncTheme() {
+    let dark = false;
+    try { dark = window.parent.document.documentElement.classList.contains('dark-mode'); }
+    catch (e) { dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches; }
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  }
+  syncTheme();
+  try {
+    new MutationObserver(syncTheme).observe(window.parent.document.documentElement,
+      { attributes: true, attributeFilter: ['class'] });
+  } catch (e) {}
+
+  const $ = id => document.getElementById(id);
+  const svg = $('svg');
+  const set = (el, attrs) => { for (const k in attrs) el.setAttribute(k, attrs[k]); };
+  const NS = 'http://www.w3.org/2000/svg';
+  const R = 5;   // visible window [-5, 5] x [-5, 5]; SVG y points down, so we negate y
+
+  // Each curve: label, whether it is a function, pieces to draw, and the y-values on the line x = c.
+  // pieces: arrays of [x, y] points; open: hollow endpoints; closed: filled endpoints.
+  const sample = (f, a, b, n = 160) => Array.from({ length: n + 1 }, (_, i) => { const x = a + (b - a) * i / n; return [x, f(x)]; });
+  const CURVES = {
+    parabola: {
+      name: 'Parabola', eq: 'y = ½x² − 3', fn: true,
+      pieces: [sample(x => x * x / 2 - 3, -Math.sqrt(16), Math.sqrt(16))],
+      ys: c => [c * c / 2 - 3],
+      note: 'Every vertical line meets a parabola that opens up exactly once.'
+    },
+    cubic: {
+      name: 'Cubic', eq: 'y = ¼x³ − 2x', fn: true,
+      pieces: [sample(x => x ** 3 / 4 - 2 * x, -4.1, 4.1)],
+      ys: c => [c ** 3 / 4 - 2 * c],
+      note: 'The graph goes up and down, but each input x still has only one output y.'
+    },
+    circle: {
+      name: 'Circle', eq: 'x² + y² = 9', fn: false,
+      pieces: [Array.from({ length: 241 }, (_, i) => { const t = 2 * Math.PI * i / 240; return [3 * Math.cos(t), 3 * Math.sin(t)]; })],
+      ys: c => Math.abs(c) < 3 - 1e-9 ? [Math.sqrt(9 - c * c), -Math.sqrt(9 - c * c)] : Math.abs(Math.abs(c) - 3) < 1e-9 ? [0] : [],
+      note: 'For −3 &lt; x &lt; 3 there are two points, one on top and one on the bottom, so the input x has two outputs.'
+    },
+    sideways: {
+      name: 'Sideways parabola', eq: 'x = ½y² − 3', fn: false,
+      pieces: [sample(y => y, -4.4, 4.4).map(([y]) => [y * y / 2 - 3, y])],
+      ys: c => c > -3 + 1e-9 ? [Math.sqrt(2 * (c + 3)), -Math.sqrt(2 * (c + 3))] : Math.abs(c + 3) < 1e-9 ? [0] : [],
+      note: 'This curve opens to the right. Any vertical line to the right of x = −3 hits it twice.'
+    },
+    piecewise: {
+      name: 'Piecewise (from the notes)', eq: 'x² + 1 if x &lt; 0;  x − 1 if x ≥ 0', fn: true,
+      pieces: [sample(x => x * x + 1, -2, -0.001, 80), sample(x => x - 1, 0, 5, 20)],
+      open: [[0, 1]], closed: [[0, -1]],
+      ys: c => [c < 0 ? c * c + 1 : c - 1],
+      note: 'At x = 0 the open circle (0, 1) is not on the graph, so the line x = 0 only meets the filled point (0, −1).'
+    }
+  };
+
+  let key = 'piecewise', x = -1.5, moved = false;
+
+  // axis labels
+  let lab = '';
+  for (const t of [-4, -2, 2, 4]) {
+    lab += `<text x="${t}" y="0.45" text-anchor="middle">${t}</text><text x="-0.15" y="${-t + 0.1}" text-anchor="end">${t}</text>`;
+  }
+  lab += '<text x="5.3" y="-0.15" font-style="italic">x</text><text x="0.15" y="-5.25" font-style="italic">y</text>';
+  $('labels').innerHTML = lab;
+
+  // curve buttons
+  for (const k in CURVES) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.id = 'b-' + k;
+    b.innerHTML = `${CURVES[k].name}<br><span class="eqn">${CURVES[k].eq}</span>`;
+    b.onclick = () => { key = k; drawCurve(); draw(); };
+    $('choices').appendChild(b);
+  }
+
+  function drawCurve() {
+    const C = CURVES[key], g = $('curve');
+    g.innerHTML = '';
+    // clip each piece to the window by breaking the path where it leaves
+    for (const pts of C.pieces) {
+      let d = '', pen = false;
+      for (const [px, py] of pts) {
+        const inside = Math.abs(px) <= R + 0.3 && Math.abs(py) <= R + 0.3;
+        if (inside) { d += (pen ? ' L ' : ' M ') + px.toFixed(3) + ' ' + (-py).toFixed(3); pen = true; }
+        else pen = false;
+      }
+      const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); g.appendChild(p);
+    }
+    for (const [px, py] of C.open || []) {
+      const c = document.createElementNS(NS, 'circle');
+      set(c, { cx: px, cy: -py, r: 0.16, fill: 'var(--bg)', stroke: 'var(--curve)', 'stroke-width': 0.07 }); g.appendChild(c);
+    }
+    for (const [px, py] of C.closed || []) {
+      const c = document.createElementNS(NS, 'circle');
+      set(c, { cx: px, cy: -py, r: 0.16, fill: 'var(--curve)', stroke: 'none' }); g.appendChild(c);
+    }
+    for (const k in CURVES) $('b-' + k).classList.toggle('on', k === key);
+  }
+
+  function draw() {
+    const C = CURVES[key];
+    const ys = C.ys(x);
+    const n = ys.length, bad = n > 1;
+    const col = bad ? 'var(--bad)' : 'var(--ok)';
+    $('vline').setAttribute('transform', `translate(${x} 0)`);
+    set($('vl'), { stroke: col }); set($('knob'), { fill: col });
+    $('hits').innerHTML = ys.filter(y => Math.abs(y) <= R).map(y =>
+      `<circle cx="${x}" cy="${-y}" r="0.2" fill="${col}" stroke="var(--bg)" stroke-width="0.06"/>`).join('');
+
+    $('xv').textContent = x.toFixed(1).replace('-', '−');
+    $('n').textContent = n;
+    $('times').textContent = n === 1 ? 'time' : 'times';
+    const v = $('verdict');
+    v.classList.toggle('bad', !C.fn);
+    v.textContent = C.fn ? '✓ Function: every vertical line crosses at most once'
+                         : '✗ Not a function: some vertical line crosses more than once';
+    $('note').innerHTML = C.note;
+    $('handle').setAttribute('aria-valuenow', x.toFixed(1));
+    $('handle').setAttribute('aria-valuetext', `x = ${x.toFixed(1)}, ${n} intersection${n === 1 ? '' : 's'}`);
+  }
+
+  // --- dragging (pointer events work for mouse, pen, and touch) ---
+  function toSvg(evt) {
+    const pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+    return pt.matrixTransform(svg.getScreenCTM().inverse());
+  }
+  const clampX = v => Math.max(-R, Math.min(R, Math.round(v * 10) / 10));
+  let dragging = false;
+  svg.addEventListener('pointerdown', e => {
+    dragging = true; svg.setPointerCapture(e.pointerId); x = clampX(toSvg(e).x); hideHint(); draw(); e.preventDefault();
+  });
+  svg.addEventListener('pointermove', e => { if (dragging) { x = clampX(toSvg(e).x); draw(); } });
+  svg.addEventListener('pointerup', () => { dragging = false; });
+  svg.addEventListener('pointercancel', () => { dragging = false; });
+  $('handle').addEventListener('keydown', e => {
+    const step = e.shiftKey ? 1 : 0.1;
+    if (['ArrowRight', 'ArrowUp'].includes(e.key)) x = clampX(x + step);
+    else if (['ArrowLeft', 'ArrowDown'].includes(e.key)) x = clampX(x - step);
+    else return;
+    hideHint(); draw(); e.preventDefault();
+  });
+  function hideHint() { if (!moved) { moved = true; $('hint').style.display = 'none'; } }
+
+  drawCurve(); draw();
+})();
+</script>
+</body>
+</html>
