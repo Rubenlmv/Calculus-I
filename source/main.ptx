@@ -32,8 +32,10 @@
       </introduction>
 
       <xi:include href="./notes/section1-1.ptx"/>
+      <xi:include href="./notes/section1-3.ptx"/>
+      <xi:include href="./notes/section1-4.ptx"/>
       <!-- Add the next sections here, for example: -->
-      <!-- <xi:include href="./notes/section1-3.ptx"/> -->
+      <!-- <xi:include href="./notes/section1-5.ptx"/> -->
 
     </chapter>
 

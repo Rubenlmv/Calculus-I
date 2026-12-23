@@ -1,0 +1,1136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="section-1-3">
+    <title>Section 1.3 Trigonometric Functions</title>
+
+    <!-- ========================================================
+         INTRODUCTION
+         ======================================================== -->
+
+    <introduction>
+        <p>
+            <term>Learning goals:</term> Convert between degrees and radians; find the six trigonometric functions from a right triangle, from a point in the plane, and from the unit circle; use reference angles to find exact values; recognize the graphs of the trigonometric functions; and use trigonometric identities to rewrite expressions and solve equations.
+        </p>
+
+        <p>
+            Many things in the world repeat: the tides, the seasons, a swinging pendulum, a sound wave. The trigonometric functions are the functions that describe <em>repeating</em> behavior, and in Chapter 3 we will find their derivatives. This section reviews the trigonometry we need for that. Most of it should look familiar, and each part has a short video in case you want to see it explained again.
+        </p>
+    </introduction>
+
+    <!-- ========================================================
+         ANGLES
+         ======================================================== -->
+
+    <subsection xml:id="angles-radians">
+        <title>Angles: Degrees and Radians</title>
+
+        <p><url href="https://youtu.be/0GkmnPdD6jY">Video: Understanding Radians and Angles</url></p>
+
+        <definition>
+            <title>Angle in Standard Position</title>
+            <p>
+                An <term>angle</term> is made by rotating a ray about its endpoint, called the <term>vertex</term>. The ray starts at the <term>initial side</term> and stops at the <term>terminal side</term>. An angle is in <term>standard position</term> if its vertex is at the origin <m>(0,0)</m> and its initial side lies along the positive <m>x</m>-axis.
+            </p>
+        </definition>
+
+        <p>
+            The sign of the angle tells us which way to rotate:
+        </p>
+        <ul>
+            <li><term>Positive</term> angles rotate <em>counterclockwise</em>.</li>
+            <li><term>Negative</term> angles rotate <em>clockwise</em>.</li>
+        </ul>
+
+        <figure xml:id="fig-1-3-standard">
+            <caption>A positive angle and a negative angle in standard position</caption>
+            <image width="90%">
+                <shortdescription>Two coordinate planes. On the left, a ray rotates counterclockwise from the positive x-axis to a terminal side in the first quadrant, labeled 45 degrees. On the right, a ray rotates clockwise from the positive x-axis to a terminal side in the fourth quadrant, labeled negative 60 degrees.</shortdescription>
+                <latex-image>
+                    <![CDATA[
+                    \begin{adjustbox}{max width=\linewidth}
+                    \begin{tikzpicture}[scale=1.15,font=\small,>=Latex]
+                      \begin{scope}
+                        \draw[->,black!60,line width=.8pt] (-1.6,0)--(2.9,0) node[right,black] {$x$};
+                        \draw[->,black!60,line width=.8pt] (0,-2.2)--(0,2.4) node[above,black] {$y$};
+                        \draw[->,navy,line width=1.8pt] (0,0)--(2.4,0);
+                        \draw[->,rose,line width=1.8pt] (0,0)--(45:2.4);
+                        \draw[->,gold,line width=1.2pt] (0.8,0) arc[start angle=0,end angle=45,radius=.8];
+                        \node[gold] at (22:1.25) {$45^\circ$};
+                        \fill[navy] (0,0) circle(2.2pt);
+                        \node[below left] at (0,0) {vertex};
+                        \node[navy,below] at (1.6,-.08) {initial side};
+                        \node[rose,above] at (45:2.45) {terminal side};
+                        \node[font=\small\bfseries] at (.6,-2.75) {Positive: counterclockwise};
+                      \end{scope}
+                      \begin{scope}[shift={(6.4,0)}]
+                        \draw[->,black!60,line width=.8pt] (-1.6,0)--(2.9,0) node[right,black] {$x$};
+                        \draw[->,black!60,line width=.8pt] (0,-2.2)--(0,2.4) node[above,black] {$y$};
+                        \draw[->,navy,line width=1.8pt] (0,0)--(2.4,0);
+                        \draw[->,rose,line width=1.8pt] (0,0)--(-60:2.4);
+                        \draw[->,gold,line width=1.2pt] (0.8,0) arc[start angle=0,end angle=-60,radius=.8];
+                        \node[gold] at (-28:1.35) {$-60^\circ$};
+                        \fill[navy] (0,0) circle(2.2pt);
+                        \node[navy,above] at (1.6,.05) {initial side};
+                        \node[rose,right] at (-60:2.2) {terminal side};
+                        \node[font=\small\bfseries] at (.6,-2.75) {Negative: clockwise};
+                      \end{scope}
+                    \end{tikzpicture}
+                    \end{adjustbox}
+                    ]]>
+                </latex-image>
+            </image>
+        </figure>
+
+        <p>
+            We can measure an angle in <term>degrees</term>, where one full turn is <m>360^\circ</m>. But the number <m>360</m> is only a human choice, which comes from the calendars of ancient Babylon. Mathematicians use a more natural unit, based on the circle itself.
+        </p>
+
+        <definition>
+            <title>Radian</title>
+            <p>
+                Draw a circle of radius <m>r</m> centered at the vertex of the angle. If the angle cuts off an arc of length <m>s</m> on the circle, its measure in <term>radians</term> is
+            </p>
+            <md>\theta = \frac{s}{r}.</md>
+            <p>
+                So <m>1</m> radian is the angle whose arc is exactly as long as the radius.
+            </p>
+        </definition>
+
+        <figure xml:id="fig-1-3-radian">
+            <caption>The radian measure of an angle compares the arc <m>s</m> with the radius <m>r</m></caption>
+            <image width="80%">
+                <shortdescription>Two circles, each with an angle whose vertex is at the center. On the left, the angle theta cuts off an arc of length s on a circle of radius r. On the right, the arc has the same length as the radius, so the angle is 1 radian, about 57.3 degrees.</shortdescription>
+                <latex-image>
+                    <![CDATA[
+                    \begin{adjustbox}{max width=\linewidth}
+                    \begin{tikzpicture}[scale=1.1,font=\small,>=Latex]
+                      \foreach \sh/\an in {0/110,5.6/57.2958}{
+                      \begin{scope}[shift={(\sh,0)}]
+                        \draw[black!35,line width=1pt] (0,0) circle (1.8);
+                        \fill[teal!10] (0,0)--(0:1.8) arc[start angle=0,end angle=\an,radius=1.8]--cycle;
+                        \draw[navy,line width=1.6pt] (\an:1.8)--(0,0)--(0:1.8);
+                        \draw[rose,line width=2.4pt] (0:1.8) arc[start angle=0,end angle=\an,radius=1.8];
+                        \draw[->,gold,line width=1.1pt] (.45,0) arc[start angle=0,end angle=\an,radius=.45];
+                        \fill[navy] (0,0) circle(2.2pt);
+                        \node[navy,below] at (.9,0) {$r$};
+                        \node[below left] at (0,0) {vertex};
+                      \end{scope}}
+                      \node[gold] at (50:.72) {$\theta$};
+                      \node[rose] at (55:2.05) {$s$};
+                      \node[font=\small] at (0,-2.3) {$\theta=\dfrac{s}{r}$};
+                      \begin{scope}[shift={(5.6,0)}]
+                        \node[gold] at (27:.98) {$1$ rad};
+                        \node[rose,right] at (29:1.85) {$s=r$};
+                        \node[font=\small] at (0,-2.3) {$1$ radian $\approx 57.3^\circ$};
+                      \end{scope}
+                    \end{tikzpicture}
+                    \end{adjustbox}
+                    ]]>
+                </latex-image>
+            </image>
+        </figure>
+
+        <p>
+            The circumference of a circle is <m>2\pi r</m>, so one full turn measures <m>\dfrac{2\pi \cancel{r}}{\cancel{r}} = 2\pi</m> radians. A full turn is also <m>360^\circ</m>, and half of each gives the relation to remember:
+        </p>
+        <md>\pi \text{ radians} = 180^\circ</md>
+
+        <algorithm>
+            <title>How to Convert Between Degrees and Radians</title>
+            <ul>
+                <li><term>Degrees to radians:</term> multiply by <m>\dfrac{\pi}{180^\circ}</m>.</li>
+                <li><term>Radians to degrees:</term> multiply by <m>\dfrac{180^\circ}{\pi}</m>.</li>
+            </ul>
+        </algorithm>
+
+        <p>
+            Why does this work? Since <m>\pi</m> radians and <m>180^\circ</m> are the same angle, both fractions are equal to <m>1</m>, and multiplying by <m>1</m> does not change the angle. Choose the fraction that <em>cancels</em> the unit you want to get rid of.
+        </p>
+
+        <activity>
+            <statement>
+                <ol marker="a.">
+                    <li>Convert <m>135^\circ</m> to radians.</li>
+                    <li>Convert <m>\dfrac{5\pi}{3}</m> radians to degrees.</li>
+                    <li>Convert <m>-210^\circ</m> to radians.</li>
+                </ol>
+            </statement>
+            <solution>
+                <ol marker="a.">
+                    <li>
+                        <p>
+                            We want the degrees to cancel, so <m>180^\circ</m> goes in the denominator:
+                        </p>
+                        <md>135^\circ = 135\cancel{{}^\circ} \cdot \frac{\pi}{180\cancel{{}^\circ}} = \frac{135\pi}{180} = \frac{\cancel{45} \cdot 3\pi}{\cancel{45} \cdot 4} = \frac{3\pi}{4}</md>
+                    </li>
+                    <li>
+                        <p>
+                            Now we want <m>\pi</m> to cancel, so <m>\pi</m> goes in the denominator:
+                        </p>
+                        <md>\frac{5\pi}{3} = \frac{5\cancel{\pi}}{3} \cdot \frac{180^\circ}{\cancel{\pi}} = \frac{5 \cdot 180^\circ}{3} = \frac{5 \cdot \cancel{3} \cdot 60^\circ}{\cancel{3}} = 300^\circ</md>
+                    </li>
+                    <li>
+                        <p>
+                            A negative angle works the same way. The sign stays:
+                        </p>
+                        <md>-210^\circ = -210\cancel{{}^\circ} \cdot \frac{\pi}{180\cancel{{}^\circ}} = -\frac{\cancel{30} \cdot 7\pi}{\cancel{30} \cdot 6} = -\frac{7\pi}{6}</md>
+                    </li>
+                </ol>
+            </solution>
+        </activity>
+
+        <p>
+            <term>Important for calculus:</term> when no degree symbol is written, the angle is in <em>radians</em>. So <m>\sin(2)</m> means the sine of <m>2</m> radians, not of <m>2^\circ</m>. In calculus we almost always use radians, because the derivative formulas we will learn are only true in radians. Check that your calculator is in radian mode!
+        </p>
+    </subsection>
+
+    <!-- ========================================================
+         RIGHT TRIANGLES
+         ======================================================== -->
+
+    <subsection xml:id="right-triangle-trig">
+        <title>Trigonometric Functions of an Acute Angle</title>
+
+        <p><url href="https://www.youtube.com/watch?v=6hjr4n4MCPA">Video: Right Triangle Trigonometry Quick Review</url></p>
+
+        <p>
+            Take a right triangle and choose one of its acute angles, <m>\theta</m>. The three sides get their names from where they are <em>compared to</em> <m>\theta</m>: the <term>hypotenuse</term> is across from the right angle, the <term>opposite</term> side is across from <m>\theta</m>, and the <term>adjacent</term> side is next to <m>\theta</m>.
+        </p>
+
+        <figure xml:id="fig-1-3-triangle">
+            <caption>The sides of a right triangle, named from the angle <m>\theta</m></caption>
+            <image width="55%">
+                <shortdescription>A right triangle with the angle theta at the lower left and the right angle at the lower right. The bottom side is labeled adjacent, the vertical side on the right is labeled opposite, and the slanted side is labeled hypotenuse.</shortdescription>
+                <latex-image>
+                    <![CDATA[
+                    \begin{adjustbox}{max width=\linewidth}
+                    \begin{tikzpicture}[scale=1.3,font=\small]
+                      \fill[teal!6] (0,0)--(4,0)--(4,2.5)--cycle;
+                      \draw[black!60] (3.7,0)--(3.7,.3)--(4,.3);
+                      \draw[gold,line width=2pt] (0,0)--(4,0);
+                      \draw[rose,line width=2pt] (4,0)--(4,2.5);
+                      \draw[navy,line width=2pt] (0,0)--(4,2.5);
+                      \draw[teal,line width=1.2pt] (.8,0) arc[start angle=0,end angle=32,radius=.8];
+                      \node[teal] at (16:1.08) {$\theta$};
+                      \node[gold,below] at (2,-.05) {adjacent};
+                      \node[rose,right] at (4.05,1.25) {opposite};
+                      \node[navy,rotate=32,above] at (2,1.28) {hypotenuse};
+                    \end{tikzpicture}
+                    \end{adjustbox}
+                    ]]>
+                </latex-image>
+            </image>
+        </figure>
+
+        <definition>
+            <title>The Six Trigonometric Functions of an Acute Angle</title>
+            <md>
+                <mrow>\sin\theta \amp= \frac{\text{opposite}}{\text{hypotenuse}} \amp \csc\theta \amp= \frac{1}{\sin\theta} = \frac{\text{hypotenuse}}{\text{opposite}}</mrow>
+                <mrow>\cos\theta \amp= \frac{\text{adjacent}}{\text{hypotenuse}} \amp \sec\theta \amp= \frac{1}{\cos\theta} = \frac{\text{hypotenuse}}{\text{adjacent}}</mrow>
+                <mrow>\tan\theta \amp= \frac{\text{opposite}}{\text{adjacent}} \amp \cot\theta \amp= \frac{1}{\tan\theta} = \frac{\text{adjacent}}{\text{opposite}}</mrow>
+            </md>
+        </definition>
+
+        <p>
+            Many students remember the left column with the word <term>SOH-CAH-TOA</term>. The right column is just the <em>reciprocals</em>. <term>Careful:</term> the reciprocal of <em>sine</em> is <em>cosecant</em>, and the reciprocal of <em>cosine</em> is <em>secant</em>. The first letters do not match.
+        </p>
+
+        <p>
+            If we know two sides of the triangle, the <term>Pythagorean Theorem</term> gives us the third one. If <m>c</m> is the hypotenuse and <m>a</m>, <m>b</m> are the other two sides, then
+        </p>
+        <md>a^2 + b^2 = c^2.</md>
+
+        <activity>
+            <statement>
+                <p>
+                    In a right triangle, the side opposite <m>\theta</m> has length <m>4</m> and the side adjacent to <m>\theta</m> has length <m>3</m>. Find all six trigonometric functions of <m>\theta</m>.
+                </p>
+            </statement>
+            <solution>
+                <p>
+                    First we need the hypotenuse:
+                </p>
+                <md>c^2 = 3^2 + 4^2 = 9 + 16 = 25 \implies c = \sqrt{25} = 5</md>
+                <p>
+                    Now we read each ratio, and flip it to get its reciprocal:
+                </p>
+                <md>
+                    <mrow>\sin\theta \amp= \frac{4}{5} \amp \cos\theta \amp= \frac{3}{5} \amp \tan\theta \amp= \frac{4}{3}</mrow>
+                    <mrow>\csc\theta \amp= \frac{5}{4} \amp \sec\theta \amp= \frac{5}{3} \amp \cot\theta \amp= \frac{3}{4}</mrow>
+                </md>
+                <p>
+                    You can watch a similar example here: <url href="https://youtu.be/a5WQlcFTXyk">Video: Trigonometric Function Example</url>.
+                </p>
+            </solution>
+        </activity>
+
+        <paragraphs xml:id="special-angles">
+            <title>The Special Angles <m>30^\circ</m>, <m>45^\circ</m>, and <m>60^\circ</m></title>
+            <p>
+                For most angles we need a calculator. But for three acute angles we can find the <em>exact</em> values from two triangles:
+            </p>
+            <ul>
+                <li>Cut a square of side <m>1</m> along its diagonal. The diagonal is <m>\sqrt{1^2+1^2} = \sqrt{2}</m>.</li>
+                <li>Cut an equilateral triangle of side <m>2</m> in half. The height is <m>\sqrt{2^2-1^2} = \sqrt{3}</m>.</li>
+            </ul>
+        </paragraphs>
+
+        <figure xml:id="fig-1-3-special">
+            <caption>The two special triangles</caption>
+            <image width="75%">
+                <shortdescription>Two right triangles. The first has two angles of 45 degrees, legs of length 1 and 1, and hypotenuse square root of 2. The second has angles of 60 and 30 degrees, with side 1 next to the 60 degree angle, side square root of 3 across from it, and hypotenuse 2.</shortdescription>
+                <latex-image>
+                    <![CDATA[
+                    \begin{adjustbox}{max width=\linewidth}
+                    \begin{tikzpicture}[scale=1.5,font=\small]
+                      \begin{scope}
+                        \draw[navy,line width=1.6pt,fill=teal!6] (0,0)--(1.8,0)--(1.8,1.8)--cycle;
+                        \draw[black!60] (1.6,0)--(1.6,.2)--(1.8,.2);
+                        \draw[gold,line width=1pt] (.45,0) arc[start angle=0,end angle=45,radius=.45];
+                        \node[gold] at (22:.75) {$45^\circ$};
+                        \draw[gold,line width=1pt] (1.8,1.35) arc[start angle=270,end angle=225,radius=.45];
+                        \node[gold] at (1.53,1.1) {$45^\circ$};
+                        \node[below] at (.9,0) {$1$};
+                        \node[right] at (1.8,.9) {$1$};
+                        \node[above left] at (.9,.9) {$\sqrt2$};
+                      \end{scope}
+                      \begin{scope}[shift={(4,0)}]
+                        \draw[navy,line width=1.6pt,fill=teal!6] (0,0)--(1.2,0)--(1.2,2.078)--cycle;
+                        \draw[black!60] (1.0,0)--(1.0,.2)--(1.2,.2);
+                        \draw[gold,line width=1pt] (.35,0) arc[start angle=0,end angle=60,radius=.35];
+                        \node[gold] at (30:.62) {$60^\circ$};
+                        \draw[gold,line width=1pt] (1.2,1.528) arc[start angle=270,end angle=240,radius=.55];
+                        \node[gold] at (1.0,1.28) {$30^\circ$};
+                        \node[below] at (.6,0) {$1$};
+                        \node[right] at (1.2,1.04) {$\sqrt3$};
+                        \node[above left] at (.6,1.04) {$2$};
+                      \end{scope}
+                    \end{tikzpicture}
+                    \end{adjustbox}
+                    ]]>
+                </latex-image>
+            </image>
+        </figure>
+
+        <table xml:id="table-1-3-special">
+            <title>Exact Values for the Special Angles</title>
+            <tabular halign="center">
+                <row bottom="major">
+                    <cell><m>\theta</m></cell>
+                    <cell><m>\sin\theta</m></cell>
+                    <cell><m>\cos\theta</m></cell>
+                    <cell><m>\tan\theta</m></cell>
+                </row>
+                <row>
+                    <cell><m>30^\circ = \frac{\pi}{6}</m></cell>
+                    <cell><m>\frac{1}{2}</m></cell>
+                    <cell><m>\frac{\sqrt{3}}{2}</m></cell>
+                    <cell><m>\frac{\sqrt{3}}{3}</m></cell>
+                </row>
+                <row>
+                    <cell><m>45^\circ = \frac{\pi}{4}</m></cell>
+                    <cell><m>\frac{\sqrt{2}}{2}</m></cell>
+                    <cell><m>\frac{\sqrt{2}}{2}</m></cell>
+                    <cell><m>1</m></cell>
+                </row>
+                <row>
+                    <cell><m>60^\circ = \frac{\pi}{3}</m></cell>
+                    <cell><m>\frac{\sqrt{3}}{2}</m></cell>
+                    <cell><m>\frac{1}{2}</m></cell>
+                    <cell><m>\sqrt{3}</m></cell>
+                </row>
+            </tabular>
+        </table>
+
+        <p>
+            These values are used all semester, so it is worth knowing them well. If you forget one, draw the triangle and read it again.
+        </p>
+
+        <activity>
+            <statement>
+                <p>
+                    Find the exact lengths <m>a</m> and <m>b</m> in the triangle below.
+                </p>
+                <figure xml:id="fig-1-3-find-side">
+                    <caption>A right triangle with a <m>60^\circ</m> angle and hypotenuse <m>10</m></caption>
+                    <image width="35%">
+                        <shortdescription>A right triangle with a 60 degree angle at the lower left and the right angle at the lower right. The hypotenuse is 10, the bottom side is b, and the vertical side is a.</shortdescription>
+                        <latex-image>
+                            <![CDATA[
+                            \begin{adjustbox}{max width=\linewidth}
+                            \begin{tikzpicture}[scale=1.5,font=\small]
+                              \draw[navy,line width=1.6pt,fill=teal!6] (0,0)--(1.4,0)--(1.4,2.425)--cycle;
+                              \draw[black!60] (1.2,0)--(1.2,.2)--(1.4,.2);
+                              \draw[gold,line width=1pt] (.4,0) arc[start angle=0,end angle=60,radius=.4];
+                              \node[gold] at (30:.7) {$60^\circ$};
+                              \node[below] at (.7,0) {$b$};
+                              \node[right] at (1.4,1.21) {$a$};
+                              \node[above left] at (.7,1.21) {$10$};
+                            \end{tikzpicture}
+                            \end{adjustbox}
+                            ]]>
+                        </latex-image>
+                    </image>
+                </figure>
+            </statement>
+            <solution>
+                <p>
+                    We know the hypotenuse, so we use sine and cosine. The side <m>b</m> is <em>adjacent</em> to the <m>60^\circ</m> angle:
+                </p>
+                <md>\cos(60^\circ) = \frac{b}{10} \implies b = 10\cos(60^\circ) = 10 \cdot \frac{1}{2} = 5</md>
+                <p>
+                    The side <m>a</m> is <em>opposite</em> to it:
+                </p>
+                <md>\sin(60^\circ) = \frac{a}{10} \implies a = 10\sin(60^\circ) = 10 \cdot \frac{\sqrt{3}}{2} = 5\sqrt{3}</md>
+                <p>
+                    Check with the Pythagorean Theorem: <m>5^2 + (5\sqrt{3})^2 = 25 + 75 = 100 = 10^2</m>.
+                </p>
+            </solution>
+        </activity>
+    </subsection>
+
+    <!-- ========================================================
+         ANY ANGLE
+         ======================================================== -->
+
+    <subsection xml:id="trig-any-angle">
+        <title>Trigonometric Functions of Any Angle</title>
+
+        <p>
+            A right triangle only allows angles between <m>0^\circ</m> and <m>90^\circ</m>. To work with <em>any</em> angle, such as <m>150^\circ</m> or <m>-\frac{\pi}{4}</m>, we put the angle in standard position and use the coordinates of a point.
+        </p>
+
+        <definition>
+            <title>Trigonometric Functions of Any Angle</title>
+            <p>
+                Let <m>\theta</m> be an angle in standard position, let <m>P(x,y)</m> be any point on its terminal side (other than the origin), and let <m>r = \sqrt{x^2+y^2}</m> be the distance from the origin to <m>P</m>. Then
+            </p>
+            <md>
+                <mrow>\sin\theta \amp= \frac{y}{r} \amp \csc\theta \amp= \frac{r}{y} \quad (y \neq 0)</mrow>
+                <mrow>\cos\theta \amp= \frac{x}{r} \amp \sec\theta \amp= \frac{r}{x} \quad (x \neq 0)</mrow>
+                <mrow>\tan\theta \amp= \frac{y}{x} \quad (x \neq 0) \amp \cot\theta \amp= \frac{x}{y} \quad (y \neq 0)</mrow>
+            </md>
+        </definition>
+
+        <figure xml:id="fig-1-3-any-angle">
+            <caption>The point <m>P(x,y)</m> on the terminal side, at distance <m>r</m> from the origin</caption>
+            <image width="50%">
+                <shortdescription>A coordinate plane with a terminal side in the first quadrant. The point P with coordinates x and y is on it at distance r from the origin. A dashed vertical segment of length y drops from P to the x-axis, and the horizontal distance is x.</shortdescription>
+                <latex-image>
+                    <![CDATA[
+                    \begin{adjustbox}{max width=\linewidth}
+                    \begin{tikzpicture}[scale=1.2,font=\small,>=Latex]
+                      \draw[->,black!60,line width=.8pt] (-1.2,0)--(3.6,0) node[right,black] {$x$};
+                      \draw[->,black!60,line width=.8pt] (0,-.8)--(0,3) node[above,black] {$y$};
+                      \draw[->,navy,line width=1.6pt] (0,0)--(3.12,2.6);
+                      \draw[gold,line width=2pt] (0,0)--(2.4,0);
+                      \draw[rose,line width=2pt] (2.4,0)--(2.4,2);
+                      \draw[black!60] (2.2,0)--(2.2,.2)--(2.4,.2);
+                      \draw[->,teal,line width=1.2pt] (.7,0) arc[start angle=0,end angle=39.8,radius=.7];
+                      \node[teal] at (20:.98) {$\theta$};
+                      \fill[navy] (2.4,2) circle(2.6pt);
+                      \node[above left] at (2.4,2.02) {$P(x,y)$};
+                      \node[gold,below] at (1.2,0) {$x$};
+                      \node[rose,right] at (2.4,1) {$y$};
+                      \node[navy,above left] at (1.2,.98) {$r$};
+                    \end{tikzpicture}
+                    \end{adjustbox}
+                    ]]>
+                </latex-image>
+            </image>
+        </figure>
+
+        <p>
+            This is SOH-CAH-TOA again: in the picture, <m>x</m> is the adjacent side, <m>y</m> is the opposite side, and <m>r</m> is the hypotenuse. What is new is that <m>x</m> and <m>y</m> can be <em>negative</em>, so the trigonometric functions can be negative too. The distance <m>r</m> is always positive.
+        </p>
+
+        <activity>
+            <statement>
+                <p>
+                    The point <m>P(-5, 12)</m> is on the terminal side of <m>\theta</m>. Find <m>\sin\theta</m>, <m>\cos\theta</m>, and <m>\tan\theta</m>.
+                </p>
+            </statement>
+            <solution>
+                <p>
+                    Here <m>x = -5</m> and <m>y = 12</m>, so
+                </p>
+                <md>r = \sqrt{(-5)^2 + 12^2} = \sqrt{25 + 144} = \sqrt{169} = 13.</md>
+                <md>\sin\theta = \frac{y}{r} = \frac{12}{13}, \qquad \cos\theta = \frac{x}{r} = -\frac{5}{13}, \qquad \tan\theta = \frac{y}{x} = -\frac{12}{5}</md>
+            </solution>
+        </activity>
+
+        <paragraphs xml:id="unit-circle">
+            <title>The Unit Circle</title>
+            <p>
+                We may choose <em>any</em> point on the terminal side, so let's choose the easiest one: the point with <m>r = 1</m>. It is on the <term>unit circle</term>, the circle of radius <m>1</m> centered at the origin, whose equation is <m>x^2 + y^2 = 1</m>. With <m>r = 1</m> the formulas become very simple:
+            </p>
+            <md>\cos\theta = x, \qquad \sin\theta = y, \qquad \tan\theta = \frac{y}{x}</md>
+            <p>
+                In words: <em>cosine is the <m>x</m>-coordinate and sine is the <m>y</m>-coordinate</em> of the point on the unit circle.
+            </p>
+            <p><url href="https://youtu.be/75dMcyCUo2g">Video: Understanding the Unit Circle</url></p>
+        </paragraphs>
+
+        <figure xml:id="fig-1-3-unit-circle">
+            <caption>The unit circle: each point is <m>(\cos\theta, \sin\theta)</m></caption>
+            <image width="95%">
+                <shortdescription>The unit circle with sixteen marked points at the multiples of 30 and 45 degrees. Each point is labeled with its angle in degrees, its angle in radians, and its coordinates, which are the cosine and sine of the angle.</shortdescription>
+                <latex-image>
+                    <![CDATA[
+                    \begin{adjustbox}{max width=\linewidth}
+                    \begin{tikzpicture}[font=\small,>=Latex]
+                      \draw[->,black!60,line width=.8pt] (-5.9,0)--(6.1,0) node[right,black] {$x$};
+                      \draw[->,black!60,line width=.8pt] (0,-5.1)--(0,5.3) node[above,black] {$y$};
+                      \foreach \an in {30,45,60,120,135,150,210,225,240,300,315,330}
+                        {\draw[softgray,line width=.6pt] (0,0)--(\an:4);}
+                      \draw[teal,line width=1.6pt] (0,0) circle (4);
+                      % quadrantal angles
+                      \fill[navy] (0:4) circle(2.6pt) (90:4) circle(2.6pt) (180:4) circle(2.6pt) (270:4) circle(2.6pt);
+                      \node[navy,above right] at (4,0) {$(1,0)$};
+                      \node[navy,above right] at (0,4) {$(0,1)$};
+                      \node[navy,above left] at (-4,0) {$(-1,0)$};
+                      \node[navy,below right] at (0,-4) {$(0,-1)$};
+                      \node[fill=white,inner sep=1pt] at (0:3.15) {$0,\ 2\pi$};
+                      \node[fill=white,inner sep=1pt] at (90:3.3) {$\frac{\pi}{2}$};
+                      \node[fill=white,inner sep=1pt] at (180:3.35) {$\pi$};
+                      \node[fill=white,inner sep=1pt] at (270:3.3) {$\frac{3\pi}{2}$};
+                      \node[gold,font=\scriptsize,fill=white,inner sep=1pt] at (0:2.1) {$0^\circ$};
+                      \node[gold,font=\scriptsize,fill=white,inner sep=1pt] at (90:2.4) {$90^\circ$};
+                      \node[gold,font=\scriptsize,fill=white,inner sep=1pt] at (180:2.4) {$180^\circ$};
+                      \node[gold,font=\scriptsize,fill=white,inner sep=1pt] at (270:2.4) {$270^\circ$};
+                      % special angles: degrees / radians / cosine / sine
+                      \foreach \an/\ra/\cc/\ss in {
+                        30/{\frac{\pi}{6}}/{\frac{\sqrt3}{2}}/{\frac12},
+                        45/{\frac{\pi}{4}}/{\frac{\sqrt2}{2}}/{\frac{\sqrt2}{2}},
+                        60/{\frac{\pi}{3}}/{\frac12}/{\frac{\sqrt3}{2}},
+                        120/{\frac{2\pi}{3}}/{-\frac12}/{\frac{\sqrt3}{2}},
+                        135/{\frac{3\pi}{4}}/{-\frac{\sqrt2}{2}}/{\frac{\sqrt2}{2}},
+                        150/{\frac{5\pi}{6}}/{-\frac{\sqrt3}{2}}/{\frac12},
+                        210/{\frac{7\pi}{6}}/{-\frac{\sqrt3}{2}}/{-\frac12},
+                        225/{\frac{5\pi}{4}}/{-\frac{\sqrt2}{2}}/{-\frac{\sqrt2}{2}},
+                        240/{\frac{4\pi}{3}}/{-\frac12}/{-\frac{\sqrt3}{2}},
+                        300/{\frac{5\pi}{3}}/{\frac12}/{-\frac{\sqrt3}{2}},
+                        315/{\frac{7\pi}{4}}/{\frac{\sqrt2}{2}}/{-\frac{\sqrt2}{2}},
+                        330/{\frac{11\pi}{6}}/{\frac{\sqrt3}{2}}/{-\frac12}}
+                      {
+                        \pgfmathsetmacro{\back}{\an>180 ? (\an>270 ? "north west" : "north east") : (\an>90 ? "south east" : "south west")}
+                        \fill[navy] (\an:4) circle(2.6pt);
+                        \node[navy,anchor=\back,inner sep=1pt] at (\an:4.1) {$\left(\cc,\ \ss\right)$};
+                        \node[fill=white,inner sep=1pt] at (\an:3.35) {$\ra$};
+                        \node[gold,font=\scriptsize,fill=white,inner sep=1pt] at (\an:2.4) {$\an^\circ$};
+                      }
+                    \end{tikzpicture}
+                    \end{adjustbox}
+                    ]]>
+                </latex-image>
+            </image>
+        </figure>
+
+        <p>
+            You do <em>not</em> need to memorize this whole picture. If you know the first quadrant, you can find all the rest with <em>reference angles</em>, which we will see next.
+        </p>
+
+        <activity>
+            <statement>
+                <p>
+                    The point <m>P\left(-\dfrac{2\sqrt{2}}{3},\ \dfrac{1}{3}\right)</m> is on the unit circle, on the terminal side of <m>\theta</m>. Find all six trigonometric functions of <m>\theta</m>. Give exact values and rationalize the denominators.
+                </p>
+            </statement>
+            <solution>
+                <p>
+                    We have <m>x = -\frac{2\sqrt{2}}{3}</m> and <m>y = \frac{1}{3}</m>. The point is on the unit circle, so <m>r = 1</m>. (Check: <m>x^2 + y^2 = \frac{8}{9} + \frac{1}{9} = 1</m>.)
+                </p>
+                <md>
+                    <mrow>\sin\theta \amp= y = \frac{1}{3}</mrow>
+                    <mrow>\cos\theta \amp= x = -\frac{2\sqrt{2}}{3}</mrow>
+                    <mrow>\tan\theta \amp= \frac{y}{x} = \frac{1/3}{-2\sqrt{2}/3} = -\frac{1}{2\sqrt{2}} = -\frac{\sqrt{2}}{4}</mrow>
+                </md>
+                <p>
+                    The other three are the reciprocals:
+                </p>
+                <md>
+                    <mrow>\csc\theta \amp= \frac{1}{y} = 3</mrow>
+                    <mrow>\sec\theta \amp= \frac{1}{x} = -\frac{3}{2\sqrt{2}} = -\frac{3\sqrt{2}}{4}</mrow>
+                    <mrow>\cot\theta \amp= \frac{x}{y} = \frac{-2\sqrt{2}/3}{1/3} = -2\sqrt{2}</mrow>
+                </md>
+                <p>
+                    To rationalize <m>\frac{1}{2\sqrt{2}}</m>, we multiply the top and the bottom by <m>\sqrt{2}</m>: <m>\frac{1}{2\sqrt{2}} \cdot \frac{\sqrt{2}}{\sqrt{2}} = \frac{\sqrt{2}}{4}</m>.
+                </p>
+            </solution>
+        </activity>
+
+        <activity>
+            <statement>
+                <p>
+                    The point <m>P\left(x,\ -\dfrac{4}{7}\right)</m> is on the unit circle, and <m>x \lt 0</m>. Find the exact value of <m>x</m>.
+                </p>
+            </statement>
+            <solution>
+                <p>
+                    Every point on the unit circle satisfies <m>x^2 + y^2 = 1</m>. We know <m>y = -\frac{4}{7}</m>, so
+                </p>
+                <md>x^2 + \left(-\frac{4}{7}\right)^2 = 1 \implies x^2 = 1 - \frac{16}{49} = \frac{33}{49} \implies x = \pm\frac{\sqrt{33}}{7}.</md>
+                <p>
+                    The equation gives two answers, but the problem says <m>x \lt 0</m>. So we keep only the negative one:
+                </p>
+                <md>x = -\frac{\sqrt{33}}{7}</md>
+            </solution>
+        </activity>
+
+        <activity>
+            <statement>
+                <p>
+                    Find each value, if it exists.
+                </p>
+                <ol marker="a.">
+                    <li><m>\sin(\pi)</m> and <m>\cos(\pi)</m></li>
+                    <li><m>\tan\left(\dfrac{\pi}{2}\right)</m></li>
+                </ol>
+            </statement>
+            <solution>
+                <p>
+                    These angles have their terminal side on an <em>axis</em>, so we just read the point on the unit circle.
+                </p>
+                <ol marker="a.">
+                    <li>
+                        <p>
+                            The angle <m>\pi</m> is half a turn, which takes us to <m>(-1, 0)</m>. So <m>\sin(\pi) = 0</m> and <m>\cos(\pi) = -1</m>.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            The angle <m>\frac{\pi}{2}</m> takes us to <m>(0,1)</m>. Then <m>\tan\left(\frac{\pi}{2}\right) = \frac{y}{x} = \frac{1}{0}</m>, and we cannot divide by zero. So <m>\tan\left(\frac{\pi}{2}\right)</m> is <term>undefined</term>.
+                        </p>
+                    </li>
+                </ol>
+            </solution>
+        </activity>
+    </subsection>
+
+    <!-- ========================================================
+         REFERENCE ANGLES
+         ======================================================== -->
+
+    <subsection xml:id="reference-angles">
+        <title>Finding Exact Values with Reference Angles</title>
+
+        <definition>
+            <title>Reference Angle</title>
+            <p>
+                Let <m>\theta</m> be an angle in standard position whose terminal side is not on an axis. Its <term>reference angle</term> is the positive acute angle between the terminal side and the <m>x</m>-axis.
+            </p>
+        </definition>
+
+        <p>
+            <term>Careful:</term> we always measure to the <m>x</m>-axis, never to the <m>y</m>-axis.
+        </p>
+
+        <p>
+            Why is this useful? The points of the unit circle with the same reference angle are mirror images of each other, so their coordinates are the same numbers <em>except for the signs</em>. And the quadrant tells us the signs. A common way to remember them is <term><q>All Students Take Calculus</q></term>:
+        </p>
+
+        <figure xml:id="fig-1-3-astc">
+            <caption><q>All Students Take Calculus</q>: which functions are positive in each quadrant</caption>
+            <image width="70%">
+                <shortdescription>The four quadrants. Quadrant 1, letter A: all functions are positive. Quadrant 2, letter S: only sine and its reciprocal cosecant are positive. Quadrant 3, letter T: only tangent and its reciprocal cotangent are positive. Quadrant 4, letter C: only cosine and its reciprocal secant are positive.</shortdescription>
+                <latex-image>
+                    <![CDATA[
+                    \begin{adjustbox}{max width=\linewidth}
+                    \begin{tikzpicture}[font=\small,>=Latex]
+                      \fill[teal!10] (0,0) rectangle (4.8,3);
+                      \fill[rose!10] (0,0) rectangle (-4.8,3);
+                      \fill[navy!10] (0,0) rectangle (-4.8,-3);
+                      \fill[gold!12] (0,0) rectangle (4.8,-3);
+                      \draw[->,black!70,line width=.9pt] (-5.1,0)--(5.2,0) node[right,black] {$x$};
+                      \draw[->,black!70,line width=.9pt] (0,-3.3)--(0,3.4) node[above,black] {$y$};
+                      \node[align=center] at (2.4,1.5) {{\LARGE\bfseries\color{teal}A}\\[3pt]Quadrant I\\\textbf{All} functions\\are positive};
+                      \node[align=center] at (-2.4,1.5) {{\LARGE\bfseries\color{rose}S}\\[3pt]Quadrant II\\only \textbf{Sine}\\(and cosecant) are positive};
+                      \node[align=center] at (-2.4,-1.5) {{\LARGE\bfseries\color{navy}T}\\[3pt]Quadrant III\\only \textbf{Tangent}\\(and cotangent) are positive};
+                      \node[align=center] at (2.4,-1.5) {{\LARGE\bfseries\color{gold}C}\\[3pt]Quadrant IV\\only \textbf{Cosine}\\(and secant) are positive};
+                    \end{tikzpicture}
+                    \end{adjustbox}
+                    ]]>
+                </latex-image>
+            </image>
+        </figure>
+
+        <algorithm>
+            <title>How to Find Trigonometric Functions with a Reference Angle</title>
+            <ol>
+                <li>Draw the angle and find its <term>quadrant</term>. If the angle is larger than one full turn, first add or subtract <m>2\pi</m> (or <m>360^\circ</m>) until it is easy to draw.</li>
+                <li>Find the <term>reference angle</term>.</li>
+                <li>Find the function of the reference angle (from the special triangles).</li>
+                <li>Put the correct <term>sign</term>, using <q>All Students Take Calculus.</q></li>
+            </ol>
+        </algorithm>
+
+        <activity>
+            <statement>
+                <p>
+                    Find the exact value of <m>\sec(-150^\circ)</m>.
+                </p>
+            </statement>
+            <solution>
+                <p>
+                    Secant is the reciprocal of cosine, so we find <m>\cos(-150^\circ)</m> first. The angle is negative, so we rotate <em>clockwise</em>.
+                </p>
+                <figure xml:id="fig-1-3-ref-example">
+                    <caption>The angle <m>-150^\circ</m> and its reference angle <m>30^\circ</m></caption>
+                    <image width="55%">
+                        <shortdescription>A coordinate plane with a ray in the third quadrant. A clockwise arc from the positive x-axis to the ray is labeled negative 150 degrees. The acute angle between the ray and the negative x-axis is labeled 30 degrees, the reference angle.</shortdescription>
+                        <latex-image>
+                            <![CDATA[
+                            \begin{adjustbox}{max width=\linewidth}
+                            \begin{tikzpicture}[scale=1.15,font=\small,>=Latex]
+                              \draw[->,black!60,line width=.8pt] (-3.6,0)--(2.6,0) node[right,black] {$x$};
+                              \draw[->,black!60,line width=.8pt] (0,-2.5)--(0,1.4) node[above,black] {$y$};
+                              \fill[teal!15] (0,0)--(180:1.9) arc[start angle=180,end angle=210,radius=1.9]--cycle;
+                              \draw[teal,line width=1.4pt] (180:1.9) arc[start angle=180,end angle=210,radius=1.9];
+                              \draw[->,rose,line width=1.8pt] (0,0)--(210:3.4);
+                              \draw[->,gold,line width=1.3pt] (.9,0) arc[start angle=0,end angle=-150,radius=.9];
+                              \node[gold,right] at (-50:1) {$\theta=-150^\circ$};
+                              \node[teal,above] at (-2.1,.05) {reference angle $30^\circ$};
+                              \fill[navy] (0,0) circle(2pt);
+                            \end{tikzpicture}
+                            \end{adjustbox}
+                            ]]>
+                        </latex-image>
+                    </image>
+                </figure>
+                <ol>
+                    <li><term>Quadrant:</term> the terminal side is in Quadrant III.</li>
+                    <li><term>Reference angle:</term> a rotation of <m>180^\circ</m> would reach the negative <m>x</m>-axis, and we stopped <m>30^\circ</m> before it. The reference angle is <m>30^\circ</m>.</li>
+                    <li><term>Value:</term> <m>\cos(30^\circ) = \frac{\sqrt{3}}{2}</m>.</li>
+                    <li><term>Sign:</term> in Quadrant III only tangent (and cotangent) is positive, so cosine is negative.</li>
+                </ol>
+                <p>
+                    Therefore <m>\cos(-150^\circ) = -\frac{\sqrt{3}}{2}</m>, and
+                </p>
+                <md>\sec(-150^\circ) = \frac{1}{\cos(-150^\circ)} = \frac{1}{-\sqrt{3}/2} = -\frac{2}{\sqrt{3}} = -\frac{2\sqrt{3}}{3}.</md>
+            </solution>
+        </activity>
+
+        <activity>
+            <statement>
+                <p>
+                    Find the exact value.
+                </p>
+                <ol marker="a.">
+                    <li><m>\tan\left(\dfrac{5\pi}{3}\right)</m></li>
+                    <li><m>\sin\left(\dfrac{13\pi}{4}\right)</m></li>
+                </ol>
+            </statement>
+            <solution>
+                <ol marker="a.">
+                    <li>
+                        <p>
+                            The angle <m>\frac{5\pi}{3}</m> is in Quadrant IV, a little less than a full turn. What is missing to complete the turn is the reference angle: <m>2\pi - \frac{5\pi}{3} = \frac{\pi}{3}</m>. In Quadrant IV only cosine (and secant) is positive, so tangent is negative:
+                        </p>
+                        <md>\tan\left(\frac{5\pi}{3}\right) = -\tan\left(\frac{\pi}{3}\right) = -\sqrt{3}</md>
+                    </li>
+                    <li>
+                        <p>
+                            The angle <m>\frac{13\pi}{4}</m> is more than one full turn, so we subtract <m>2\pi = \frac{8\pi}{4}</m>. We get <m>\frac{13\pi}{4} - \frac{8\pi}{4} = \frac{5\pi}{4}</m>, which has the same terminal side. It is in Quadrant III, with reference angle <m>\frac{5\pi}{4} - \pi = \frac{\pi}{4}</m>, and sine is negative there:
+                        </p>
+                        <md>\sin\left(\frac{13\pi}{4}\right) = \sin\left(\frac{5\pi}{4}\right) = -\sin\left(\frac{\pi}{4}\right) = -\frac{\sqrt{2}}{2}</md>
+                    </li>
+                </ol>
+            </solution>
+        </activity>
+
+        <p>
+            <term>Try it yourself:</term> drag the point around the unit circle. Watch how the gold side (cosine) and the rose side (sine) change sign from one quadrant to the next, while the reference angle always stays between <m>0^\circ</m> and <m>90^\circ</m>. Can you predict the signs before you look?
+        </p>
+
+        <!-- Interactive: assets/interactives/unit-circle-explorer.html (self-contained HTML/JS) -->
+        <figure xml:id="fig-1-3-unit-circle-explorer">
+            <caption>Interactive: exploring the unit circle and reference angles</caption>
+            <interactive xml:id="interactive-unit-circle" iframe="interactives/unit-circle-explorer.html" width="100%" aspect="4:3">
+                <shortdescription>Interactive unit circle with a draggable point. It shows the angle in degrees and radians, the quadrant, the reference angle, and the values of sine, cosine, and tangent, which are exact at the special angles.</shortdescription>
+            </interactive>
+        </figure>
+    </subsection>
+
+    <!-- ========================================================
+         GRAPHS
+         ======================================================== -->
+
+    <subsection xml:id="trig-graphs">
+        <title>Graphs of the Trigonometric Functions</title>
+
+        <p><url href="https://youtu.be/8oEjxGjAeQI">Video: Trigonometric Functions and Their Graphs</url></p>
+
+        <p>
+            So far we have seen sine and cosine as <em>ratios</em>. But every angle gives exactly one point on the unit circle, so sine and cosine are also <em>functions</em>: the input is the angle, and the output is a coordinate of the point. In calculus we usually call the input <m>x</m>. <term>Careful:</term> in <m>y = \sin x</m>, the letter <m>x</m> is the <em>angle</em>, not the <m>x</m>-coordinate of the point on the circle.
+        </p>
+
+        <p>
+            <term>Try it yourself:</term> press <em>Play</em>, or move the slider, to turn the angle from <m>0</m> to <m>2\pi</m>. The height of the point on the circle becomes the height of the graph of sine. Then choose cosine, where we follow the <em>horizontal</em> distance, and tangent.
+        </p>
+
+        <!-- Interactive: assets/interactives/circle-to-graph.html (self-contained HTML/JS) -->
+        <figure xml:id="fig-1-3-circle-to-graph">
+            <caption>Interactive: from the unit circle to the graph</caption>
+            <interactive xml:id="interactive-circle-to-graph" iframe="interactives/circle-to-graph.html" width="100%" aspect="4:3">
+                <shortdescription>Interactive picture with the unit circle on the left and a graph on the right. As the angle turns from 0 to 2 pi, the graph of sine, cosine, or tangent is drawn from the matching length on the circle.</shortdescription>
+            </interactive>
+        </figure>
+
+        <p>
+            After one full turn we are back at the same point, so the values repeat. A function that repeats is called <term>periodic</term>, and the length of the shortest repeating piece is its <term>period</term>. Sine and cosine have period <m>2\pi</m>:
+        </p>
+        <md>\sin(x + 2\pi) = \sin x, \qquad \cos(x + 2\pi) = \cos x</md>
+
+        <figure xml:id="fig-1-3-sin-cos">
+            <caption>The graphs of <m>y = \sin x</m> and <m>y = \cos x</m>, with one period highlighted</caption>
+            <image width="95%">
+                <shortdescription>Two graphs from negative 2 pi to 2 pi. The sine graph passes through the origin, reaches 1 at pi over 2, crosses zero at pi, reaches negative 1 at 3 pi over 2, and returns to zero at 2 pi. The cosine graph starts at 1 when x is 0, crosses zero at pi over 2, reaches negative 1 at pi, and returns to 1 at 2 pi.</shortdescription>
+                <latex-image>
+                    <![CDATA[
+                    \begin{adjustbox}{max width=\linewidth}
+                    \begin{tikzpicture}[x=1.05cm,y=1.05cm,font=\small,>=Latex]
+                      \foreach \sh in {0,-4.1}{
+                      \begin{scope}[shift={(0,\sh)}]
+                        \foreach \yy in {-1,1}{\draw[softgray,line width=.6pt] (-6.6,\yy)--(6.6,\yy);}
+                        \draw[->,black!60,line width=.8pt] (-6.9,0)--(7,0) node[right,black] {$x$};
+                        \draw[->,black!60,line width=.8pt] (0,-1.5)--(0,1.7) node[above,black] {$y$};
+                        \foreach \k/\lab in {-4/{-2\pi},-3/{-\frac{3\pi}{2}},-2/{-\pi},-1/{-\frac{\pi}{2}},1/{\frac{\pi}{2}},2/{\pi},3/{\frac{3\pi}{2}},4/{2\pi}}
+                          {\draw[black!60] ({\k*1.5708},.07)--({\k*1.5708},-.07) ; \node[below,font=\footnotesize,text=graytext] at ({\k*1.5708},-1.1) {$\lab$};}
+                        \node[left,font=\footnotesize,text=graytext] at (-6.6,1) {$1$};
+                        \node[left,font=\footnotesize,text=graytext] at (-6.6,-1) {$-1$};
+                      \end{scope}}
+                      \draw[rose!45,line width=1.4pt,domain=-6.5:6.5,samples=160,smooth] plot (\x,{sin(\x r)});
+                      \draw[rose,line width=2.2pt,domain=0:6.2832,samples=100,smooth] plot (\x,{sin(\x r)});
+                      \foreach \px/\py in {0/0,1.5708/1,3.1416/0,4.7124/-1,6.2832/0}{\fill[navy] (\px,\py) circle(2.4pt);}
+                      \node[rose,right] at (1.9,1.35) {$y=\sin x$};
+                      \begin{scope}[shift={(0,-4.1)}]
+                      \draw[gold!45,line width=1.4pt,domain=-6.5:6.5,samples=160,smooth] plot (\x,{cos(\x r)});
+                      \draw[gold,line width=2.2pt,domain=0:6.2832,samples=100,smooth] plot (\x,{cos(\x r)});
+                      \foreach \px/\py in {0/1,1.5708/0,3.1416/-1,4.7124/0,6.2832/1}{\fill[navy] (\px,\py) circle(2.4pt);}
+                      \node[gold,right] at (.5,1.35) {$y=\cos x$};
+                      \end{scope}
+                    \end{tikzpicture}
+                    \end{adjustbox}
+                    ]]>
+                </latex-image>
+            </image>
+        </figure>
+
+        <p>
+            The tangent function is different. Since <m>\tan x = \frac{\sin x}{\cos x}</m>, it is undefined wherever <m>\cos x = 0</m>, that is, at <m>x = \pm\frac{\pi}{2}, \pm\frac{3\pi}{2}, \ldots</m> The graph has a <term>vertical asymptote</term> at each of these values. Also, tangent repeats sooner: its period is only <m>\pi</m>.
+        </p>
+
+        <figure xml:id="fig-1-3-tan">
+            <caption>The graph of <m>y = \tan x</m>, with its vertical asymptotes</caption>
+            <image width="70%">
+                <shortdescription>The tangent graph from negative 3 pi over 2 to 3 pi over 2. It has dashed vertical asymptotes at odd multiples of pi over 2. Between two asymptotes the graph rises from negative infinity to infinity, crossing zero at negative pi, 0, and pi.</shortdescription>
+                <latex-image>
+                    <![CDATA[
+                    \begin{adjustbox}{max width=\linewidth}
+                    \begin{tikzpicture}[x=.95cm,y=.6cm,font=\small,>=Latex]
+                      \draw[->,black!60,line width=.8pt] (-5.3,0)--(5.5,0) node[right,black] {$x$};
+                      \draw[->,black!60,line width=.8pt] (0,-4.3)--(0,4.6) node[above,black] {$y$};
+                      \foreach \k in {-3,-1,1,3}{\draw[gold,densely dashed,line width=1pt] ({\k*1.5708},-4)--({\k*1.5708},4);}
+                      \foreach \c in {-3.1416,0,3.1416}{\draw[teal!90!black,line width=1.8pt,<->,domain=-1.318:1.318,samples=80,smooth] plot ({\x+\c},{tan(\x r)});}
+                      \foreach \k/\lab in {-3/{-\frac{3\pi}{2}},-1/{-\frac{\pi}{2}},1/{\frac{\pi}{2}},3/{\frac{3\pi}{2}}}
+                        {\node[below,font=\footnotesize,text=graytext] at ({\k*1.5708},-4) {$\lab$};}
+                      \node[below right,font=\footnotesize,text=graytext] at (3.1416,0) {$\pi$};
+                      \node[below right,font=\footnotesize,text=graytext] at (-3.1416,0) {$-\pi$};
+                      \foreach \c in {-3.1416,0,3.1416}{\fill[navy] (\c,0) circle(2.3pt);}
+                    \end{tikzpicture}
+                    \end{adjustbox}
+                    ]]>
+                </latex-image>
+            </image>
+        </figure>
+
+        <table xml:id="table-1-3-graphs">
+            <title>Domain, Range, Period, and Symmetry</title>
+            <tabular halign="center">
+                <row bottom="major">
+                    <cell>Function</cell>
+                    <cell>Domain</cell>
+                    <cell>Range</cell>
+                    <cell>Period</cell>
+                    <cell>Symmetry</cell>
+                </row>
+                <row>
+                    <cell><m>\sin x</m></cell>
+                    <cell><m>(-\infty,\infty)</m></cell>
+                    <cell><m>[-1,1]</m></cell>
+                    <cell><m>2\pi</m></cell>
+                    <cell>odd</cell>
+                </row>
+                <row>
+                    <cell><m>\cos x</m></cell>
+                    <cell><m>(-\infty,\infty)</m></cell>
+                    <cell><m>[-1,1]</m></cell>
+                    <cell><m>2\pi</m></cell>
+                    <cell>even</cell>
+                </row>
+                <row>
+                    <cell><m>\tan x</m></cell>
+                    <cell>all <m>x</m> with <m>\cos x \neq 0</m></cell>
+                    <cell><m>(-\infty,\infty)</m></cell>
+                    <cell><m>\pi</m></cell>
+                    <cell>odd</cell>
+                </row>
+                <row>
+                    <cell><m>\csc x</m></cell>
+                    <cell>all <m>x</m> with <m>\sin x \neq 0</m></cell>
+                    <cell><m>(-\infty,-1] \cup [1,\infty)</m></cell>
+                    <cell><m>2\pi</m></cell>
+                    <cell>odd</cell>
+                </row>
+                <row>
+                    <cell><m>\sec x</m></cell>
+                    <cell>all <m>x</m> with <m>\cos x \neq 0</m></cell>
+                    <cell><m>(-\infty,-1] \cup [1,\infty)</m></cell>
+                    <cell><m>2\pi</m></cell>
+                    <cell>even</cell>
+                </row>
+                <row>
+                    <cell><m>\cot x</m></cell>
+                    <cell>all <m>x</m> with <m>\sin x \neq 0</m></cell>
+                    <cell><m>(-\infty,\infty)</m></cell>
+                    <cell><m>\pi</m></cell>
+                    <cell>odd</cell>
+                </row>
+            </tabular>
+        </table>
+
+        <activity>
+            <statement>
+                <p>
+                    Use the graph of <m>f(x) = \sin x</m> on the interval <m>[0, 2\pi]</m>.
+                </p>
+                <ol marker="a.">
+                    <li>Where is <m>f(x) = 0</m>?</li>
+                    <li>Where does <m>f</m> reach its highest value and its lowest value?</li>
+                    <li>On which intervals is <m>f</m> increasing? Decreasing?</li>
+                </ol>
+            </statement>
+            <solution>
+                <ol marker="a.">
+                    <li>The graph crosses the <m>x</m>-axis at <m>x = 0</m>, <m>x = \pi</m>, and <m>x = 2\pi</m>.</li>
+                    <li>The highest value is <m>1</m>, at <m>x = \frac{\pi}{2}</m>. The lowest value is <m>-1</m>, at <m>x = \frac{3\pi}{2}</m>.</li>
+                    <li>It is increasing on <m>\left(0, \frac{\pi}{2}\right)</m> and <m>\left(\frac{3\pi}{2}, 2\pi\right)</m>, and decreasing on <m>\left(\frac{\pi}{2}, \frac{3\pi}{2}\right)</m>.</li>
+                </ol>
+                <p>
+                    Now look at the graph of <m>\cos x</m>. It is <em>positive</em> exactly where sine is increasing, and <em>negative</em> exactly where sine is decreasing. This is not a coincidence: in Chapter 3 we will see that the derivative of <m>\sin x</m> is <m>\cos x</m>.
+                </p>
+            </solution>
+        </activity>
+    </subsection>
+
+    <!-- ========================================================
+         IDENTITIES
+         ======================================================== -->
+
+    <subsection xml:id="trig-identities">
+        <title>Trigonometric Identities</title>
+
+        <p>
+            An <term>identity</term> is an equation that is true for <em>every</em> value of the variable where both sides are defined. We use identities to rewrite an expression in a simpler form, and this will help us with limits, derivatives, and integrals.
+        </p>
+
+        <p><url href="https://youtu.be/Ql7ducUjiG0">Video: Fundamental Trigonometric Identities</url></p>
+
+        <definition>
+            <title>Fundamental Identities</title>
+            <p>
+                <term>Reciprocal identities:</term>
+            </p>
+            <md>\csc\theta = \frac{1}{\sin\theta} \qquad \sec\theta = \frac{1}{\cos\theta} \qquad \cot\theta = \frac{1}{\tan\theta}</md>
+            <p>
+                <term>Quotient identities:</term>
+            </p>
+            <md>\tan\theta = \frac{\sin\theta}{\cos\theta} \qquad \cot\theta = \frac{\cos\theta}{\sin\theta}</md>
+            <p>
+                <term>Pythagorean identities:</term>
+            </p>
+            <md>\sin^2\theta + \cos^2\theta = 1 \qquad 1 + \tan^2\theta = \sec^2\theta \qquad 1 + \cot^2\theta = \csc^2\theta</md>
+        </definition>
+
+        <p>
+            The first Pythagorean identity is just the unit circle equation <m>x^2 + y^2 = 1</m> with <m>x = \cos\theta</m> and <m>y = \sin\theta</m>. If we divide it by <m>\cos^2\theta</m> we get the second one, and if we divide it by <m>\sin^2\theta</m> we get the third one. So you only need to remember the first.
+        </p>
+
+        <p>
+            <term>Notation:</term> <m>\sin^2\theta</m> means <m>(\sin\theta)^2</m>: first find the sine, then square it.
+        </p>
+
+        <activity>
+            <statement>
+                <p>
+                    Suppose <m>\sin\theta = \dfrac{2}{3}</m> and <m>\theta</m> is in Quadrant II. Find <m>\cos\theta</m> and <m>\tan\theta</m>.
+                </p>
+            </statement>
+            <solution>
+                <p>
+                    We know the sine and we want the cosine, so we use <m>\sin^2\theta + \cos^2\theta = 1</m>:
+                </p>
+                <md>\cos^2\theta = 1 - \left(\frac{2}{3}\right)^2 = 1 - \frac{4}{9} = \frac{5}{9} \implies \cos\theta = \pm\frac{\sqrt{5}}{3}</md>
+                <p>
+                    In Quadrant II cosine is negative, so <m>\cos\theta = -\dfrac{\sqrt{5}}{3}</m>. Then
+                </p>
+                <md>\tan\theta = \frac{\sin\theta}{\cos\theta} = \frac{2/3}{-\sqrt{5}/3} = -\frac{2}{\sqrt{5}} = -\frac{2\sqrt{5}}{5}.</md>
+                <p>
+                    <term>Common mistake:</term> forgetting the <m>\pm</m> when taking the square root. The identity does not know the quadrant; <em>you</em> have to choose the sign.
+                </p>
+            </solution>
+        </activity>
+
+        <activity>
+            <statement>
+                <p>
+                    Simplify <m>\dfrac{1 - \cos^2 x}{\sin x \cos x}</m>.
+                </p>
+            </statement>
+            <solution>
+                <p>
+                    The numerator looks like part of the Pythagorean identity: <m>1 - \cos^2 x = \sin^2 x</m>. So
+                </p>
+                <md>\frac{1 - \cos^2 x}{\sin x \cos x} = \frac{\sin^2 x}{\sin x \cos x} = \frac{\cancel{\sin x} \cdot \sin x}{\cancel{\sin x} \cdot \cos x} = \frac{\sin x}{\cos x} = \tan x.</md>
+            </solution>
+        </activity>
+
+        <p>
+            The next identities are used less often, but we will need some of them later in the course. You should know that they exist and how to use them.
+        </p>
+
+        <p><url href="https://youtu.be/a70-dYvDJZY">Video: More Trigonometric Identities</url></p>
+
+        <definition>
+            <title>More Identities</title>
+            <p>
+                <term>Sum and difference:</term>
+            </p>
+            <md>
+                <mrow>\sin(x \pm y) \amp= \sin x \cos y \pm \cos x \sin y</mrow>
+                <mrow>\cos(x \pm y) \amp= \cos x \cos y \mp \sin x \sin y</mrow>
+            </md>
+            <p>
+                <term>Double angle:</term>
+            </p>
+            <md>
+                <mrow>\sin(2\theta) \amp= 2\sin\theta\cos\theta</mrow>
+                <mrow>\cos(2\theta) \amp= \cos^2\theta - \sin^2\theta = 1 - 2\sin^2\theta = 2\cos^2\theta - 1</mrow>
+            </md>
+            <p>
+                <term>Power reducing:</term>
+            </p>
+            <md>\sin^2\theta = \frac{1 - \cos(2\theta)}{2} \qquad \cos^2\theta = \frac{1 + \cos(2\theta)}{2}</md>
+            <p>
+                <term>Half angle</term> (the sign depends on the quadrant of <m>\frac{\theta}{2}</m>):
+            </p>
+            <md>\sin\frac{\theta}{2} = \pm\sqrt{\frac{1 - \cos\theta}{2}} \qquad \cos\frac{\theta}{2} = \pm\sqrt{\frac{1 + \cos\theta}{2}}</md>
+        </definition>
+
+        <p>
+            <term>Careful:</term> <m>\sin(x+y)</m> is <em>not</em> <m>\sin x + \sin y</m>, and <m>\sin(2\theta)</m> is <em>not</em> <m>2\sin\theta</m>. For example, <m>\sin\left(2 \cdot \frac{\pi}{2}\right) = \sin(\pi) = 0</m>, but <m>2\sin\left(\frac{\pi}{2}\right) = 2</m>.
+        </p>
+
+        <activity>
+            <statement>
+                <ol marker="a.">
+                    <li>Find the exact value of <m>\cos(75^\circ)</m>.</li>
+                    <li>If <m>\sin\theta = \dfrac{2}{3}</m> and <m>\theta</m> is in Quadrant II, find <m>\sin(2\theta)</m>.</li>
+                </ol>
+            </statement>
+            <solution>
+                <ol marker="a.">
+                    <li>
+                        <p>
+                            We write <m>75^\circ</m> as a sum of special angles, <m>75^\circ = 45^\circ + 30^\circ</m>:
+                        </p>
+                        <md>
+                            <mrow>\cos(45^\circ + 30^\circ) \amp= \cos 45^\circ \cos 30^\circ - \sin 45^\circ \sin 30^\circ</mrow>
+                            <mrow>\amp= \frac{\sqrt{2}}{2} \cdot \frac{\sqrt{3}}{2} - \frac{\sqrt{2}}{2} \cdot \frac{1}{2} = \frac{\sqrt{6} - \sqrt{2}}{4}</mrow>
+                        </md>
+                    </li>
+                    <li>
+                        <p>
+                            We already found <m>\cos\theta = -\frac{\sqrt{5}}{3}</m> for this angle. So
+                        </p>
+                        <md>\sin(2\theta) = 2\sin\theta\cos\theta = 2 \cdot \frac{2}{3} \cdot \left(-\frac{\sqrt{5}}{3}\right) = -\frac{4\sqrt{5}}{9}.</md>
+                    </li>
+                </ol>
+            </solution>
+        </activity>
+    </subsection>
+
+    <!-- ========================================================
+         EQUATIONS
+         ======================================================== -->
+
+    <subsection xml:id="trig-equations">
+        <title>Solving Trigonometric Equations</title>
+
+        <p><url href="https://youtu.be/aq4b24jcZOc">Video: Solving Trigonometric Equations</url></p>
+
+        <p>
+            An identity is true for all angles. A <term>trigonometric equation</term> is true only for <em>some</em> angles, and we want to find them. We use the same reference angles as before, but now we work backwards: we know the value and we look for the angle.
+        </p>
+
+        <algorithm>
+            <title>How to Solve a Trigonometric Equation on <m>[0, 2\pi)</m></title>
+            <ol>
+                <li>Use algebra (and identities, if needed) to get equations like <m>\sin x = k</m> or <m>\cos x = k</m>.</li>
+                <li>Find the <term>reference angle</term> from the special angles.</li>
+                <li>Use the <term>sign</term> of <m>k</m> to decide the quadrants, and write the angle in each one.</li>
+            </ol>
+        </algorithm>
+
+        <activity>
+            <statement>
+                <p>
+                    Find all solutions of <m>2\cos x + 1 = 0</m> on the interval <m>[0, 2\pi)</m>.
+                </p>
+            </statement>
+            <solution>
+                <p>
+                    First isolate the cosine: <m>\cos x = -\frac{1}{2}</m>.
+                </p>
+                <p>
+                    The reference angle is <m>\frac{\pi}{3}</m>, because <m>\cos\left(\frac{\pi}{3}\right) = \frac{1}{2}</m>. Cosine is <em>negative</em> in Quadrants II and III, so there are two solutions:
+                </p>
+                <md>\text{Quadrant II: } x = \pi - \frac{\pi}{3} = \frac{2\pi}{3} \qquad \text{Quadrant III: } x = \pi + \frac{\pi}{3} = \frac{4\pi}{3}</md>
+            </solution>
+        </activity>
+
+        <activity>
+            <statement>
+                <p>
+                    Find all solutions of <m>\sin(2x) = \sin x</m> on the interval <m>[0, 2\pi)</m>.
+                </p>
+            </statement>
+            <solution>
+                <p>
+                    One side has the angle <m>2x</m> and the other has <m>x</m>. The double angle identity gives us the same angle everywhere. Then we move everything to one side and factor:
+                </p>
+                <md>
+                    <mrow>2\sin x\cos x \amp= \sin x</mrow>
+                    <mrow>2\sin x\cos x - \sin x \amp= 0</mrow>
+                    <mrow>\sin x\,(2\cos x - 1) \amp= 0</mrow>
+                </md>
+                <p>
+                    So one of the two factors must be zero:
+                </p>
+                <ul>
+                    <li><m>\sin x = 0</m> gives <m>x = 0</m> and <m>x = \pi</m>.</li>
+                    <li><m>\cos x = \frac{1}{2}</m> gives <m>x = \frac{\pi}{3}</m> (Quadrant I) and <m>x = 2\pi - \frac{\pi}{3} = \frac{5\pi}{3}</m> (Quadrant IV).</li>
+                </ul>
+                <md>x = 0,\ \frac{\pi}{3},\ \pi,\ \frac{5\pi}{3}</md>
+                <p>
+                    <term>Common mistake:</term> dividing both sides by <m>\sin x</m> at the beginning. When <m>\sin x = 0</m> that is dividing by zero, and we would lose the solutions <m>x = 0</m> and <m>x = \pi</m>. Factor instead of dividing.
+                </p>
+            </solution>
+        </activity>
+
+        <p>
+            We will use all of this very soon. In Chapter 2 we will study the limit of <m>\frac{\sin x}{x}</m> as <m>x</m> approaches <m>0</m>, in Chapter 3 we will find the derivatives of the six trigonometric functions, and in Chapter 4 we will solve trigonometric equations to find maximum and minimum values.
+        </p>
+    </subsection>
+
+</section>

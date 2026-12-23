@@ -1,0 +1,287 @@
+% ============================================================
+% Worksheet 1.3 : Trigonometric Functions  (MATH 1850 Calculus I)
+% Student version.  For the solutions, compile worksheet1-3-solutions.tex
+% Compile with:  tectonic worksheet1-3.tex
+% ============================================================
+\documentclass[11pt]{article}
+\usepackage{calcws}
+\usepackage{cancel}   % \cancel{...} draws a slash through a common factor
+
+\wsnumber{1.3}
+\wstitle{Trigonometric Functions}
+\wssection{OpenStax Calculus Volume 1, Section 1.3}
+
+% small axes for drawing an angle:
+% \anglepic{label}{angle in degrees}{start of reference arc}{arc radius}
+\newcommand{\anglepic}[4]{%
+  \begin{tikzpicture}[scale=0.8,baseline=0pt]
+    \draw[black!75,line width=0.7pt,-{Stealth[length=2mm]}] (-1.7,0)--(1.85,0) node[right,font=\scriptsize] {$x$};
+    \draw[black!75,line width=0.7pt,-{Stealth[length=2mm]}] (0,-1.7)--(0,1.85) node[above,font=\scriptsize] {$y$};
+    \ifsolutions
+      \fill[teal!20] (0,0)--(#3:1.0) arc[start angle=#3,end angle=#2,radius=1.0]--cycle;
+      \draw[rose,line width=1.3pt,-{Stealth[length=2mm]}] (0,0)--(#2:1.6);
+      \draw[gold,line width=1pt,-{Stealth[length=1.6mm]}] (#4,0) arc[start angle=0,end angle=#2,radius=#4];
+    \fi
+    \node[font=\small,anchor=base] at (0,-2.3) {#1};
+  \end{tikzpicture}}
+
+\begin{document}
+\makewsheader
+
+\begin{goals}
+Convert between degrees and radians; find trigonometric functions from a right triangle, from a point
+on the terminal side, and from the unit circle; find exact values with reference angles; read the graphs of
+the trigonometric functions; use identities to simplify expressions and solve equations.
+\end{goals}
+
+\begin{keyconcepts}
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt]
+  \item \textbf{Radians:} $\pi$ radians $=180^\circ$. Multiply by $\frac{\pi}{180^\circ}$ to get radians and by
+        $\frac{180^\circ}{\pi}$ to get degrees.
+  \item \textbf{Right triangle:} $\sin\theta=\frac{\text{opp}}{\text{hyp}}$, \
+        $\cos\theta=\frac{\text{adj}}{\text{hyp}}$, \ $\tan\theta=\frac{\text{opp}}{\text{adj}}$.\\
+        \textbf{Reciprocals:} $\csc\theta=\frac1{\sin\theta}$, \ $\sec\theta=\frac1{\cos\theta}$, \ $\cot\theta=\frac1{\tan\theta}$.
+  \item \textbf{Any angle:} if $P(x,y)$ is on the terminal side and $r=\sqrt{x^2+y^2}$, then
+        $\sin\theta=\frac yr$, \ $\cos\theta=\frac xr$, \ $\tan\theta=\frac yx$. On the \textbf{unit circle}, $r=1$ and $P=(\cos\theta,\sin\theta)$.
+  \item \textbf{Reference angle:} the acute angle between the terminal side and the $x$-axis. It gives the value;
+        the quadrant gives the sign (``\textbf{A}ll \textbf{S}tudents \textbf{T}ake \textbf{C}alculus'').
+  \item \textbf{Special angles:}\quad
+        \renewcommand{\arraystretch}{1.35}%
+        \begin{tabular}[t]{|>{\columncolor{navy!10}}c|c|c|c|}\hline
+          $\theta$ & $30^\circ=\frac{\pi}{6}$ & $45^\circ=\frac{\pi}{4}$ & $60^\circ=\frac{\pi}{3}$\\\hline
+          $\sin\theta$ & $\frac12$ & $\frac{\sqrt2}{2}$ & $\frac{\sqrt3}{2}$\\\hline
+          $\cos\theta$ & $\frac{\sqrt3}{2}$ & $\frac{\sqrt2}{2}$ & $\frac12$\\\hline
+          $\tan\theta$ & $\frac{\sqrt3}{3}$ & $1$ & $\sqrt3$\\\hline
+        \end{tabular}
+  \item \textbf{Identities:} $\sin^2\theta+\cos^2\theta=1$, \ $1+\tan^2\theta=\sec^2\theta$, \ $1+\cot^2\theta=\csc^2\theta$, \
+        $\sin(2\theta)=2\sin\theta\cos\theta$, \ $\cos(2\theta)=2\cos^2\theta-1=1-2\sin^2\theta$, \
+        $\sin(x+y)=\sin x\cos y+\cos x\sin y$.
+\end{enumerate}
+\end{keyconcepts}
+
+% ============================================================
+\wspart{Angles}
+% ============================================================
+\problem[Degrees and radians]
+Convert each angle from degrees to radians, or from radians to degrees. Give exact answers.
+\begin{parts}(4)
+  \item $210^\circ$
+  \item $-75^\circ$
+  \item $\dfrac{7\pi}{4}$
+  \item $-\dfrac{2\pi}{9}$
+\end{parts}
+\begin{solution}{1.0in}
+(a) $210\cancel{{}^\circ}\cdot\dfrac{\pi}{180\cancel{{}^\circ}}=\dfrac{\cancel{30}\cdot7\pi}{\cancel{30}\cdot6}=\dfrac{7\pi}{6}$.\hspace*{\fill}\makebox[0.5\linewidth][l]{%
+(b) $-75\cancel{{}^\circ}\cdot\dfrac{\pi}{180\cancel{{}^\circ}}=-\dfrac{\cancel{15}\cdot5\pi}{\cancel{15}\cdot12}=-\dfrac{5\pi}{12}$.}
+
+\medskip
+(c) $\dfrac{7\cancel{\pi}}{4}\cdot\dfrac{180^\circ}{\cancel{\pi}}=\dfrac{7\cdot\cancel{4}\cdot45^\circ}{\cancel{4}}=315^\circ$.\hspace*{\fill}\makebox[0.5\linewidth][l]{%
+(d) $-\dfrac{2\cancel{\pi}}{9}\cdot\dfrac{180^\circ}{\cancel{\pi}}=-\dfrac{2\cdot\cancel{9}\cdot20^\circ}{\cancel{9}}=-40^\circ$.}
+\end{solution}
+
+\newpage
+\problem[Drawing angles]
+Draw each angle in standard position. Then give its quadrant and its reference angle.
+
+\begin{center}
+\anglepic{\textbf{(a)} $\theta=225^\circ$}{225}{180}{0.5}\hfill
+\anglepic{\textbf{(b)} $\theta=\frac{11\pi}{6}$}{330}{360}{0.5}\hfill
+\anglepic{\textbf{(c)} $\theta=-100^\circ$}{-100}{-180}{0.5}\hfill
+\anglepic{\textbf{(d)} $\theta=2$ (radians)}{114.6}{180}{0.5}
+\end{center}
+\begin{solution}{0.7in}
+The gold arrow shows the rotation and the shaded angle is the reference angle.
+(a) Quadrant III; $225^\circ-180^\circ=45^\circ$.
+\quad (b) Quadrant IV; $2\pi-\frac{11\pi}{6}=\frac{\pi}{6}$.
+\quad (c) Clockwise, past $-90^\circ$, so Quadrant III; $180^\circ-100^\circ=80^\circ$.
+\quad (d) There is no degree symbol, so this is $2$ \emph{radians}. Since $\frac{\pi}{2}\approx1.57<2<\pi\approx3.14$, it is in Quadrant II;
+the reference angle is $\pi-2\approx1.14$.
+\end{solution}
+
+% ============================================================
+\wspart{Trigonometric Functions}
+% ============================================================
+\problem[Right triangles]
+\begin{minipage}[t]{0.6\linewidth}
+\vspace{0pt}
+\begin{enumerate}[label=\textbf{(\alph*)},leftmargin=2em,itemsep=5pt]
+  \item Find the missing side of the triangle. Then find all six trigonometric functions of $\theta$.
+  \item A $20$-foot ladder leans against a wall and makes an angle of $60^\circ$ with the ground.
+        How high does it reach? How far is its base from the wall? Give exact answers.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}
+\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.23]
+  \draw[navy,line width=1.2pt,fill=teal!5] (0,0)--(15,0)--(15,8)--cycle;
+  \draw[black!60] (14,0)--(14,1)--(15,1);
+  \draw[gold,line width=1pt] (3.2,0) arc[start angle=0,end angle=28.07,radius=3.2];
+  \node[gold] at (14:4.4) {$\theta$};
+  \node[below] at (7.5,0) {$15$};
+  \node[above left] at (7.5,4) {$17$};
+  \ifsolutions\node[right,rose] at (15,4) {$8$};\else\node[right] at (15,4) {?};\fi
+\end{tikzpicture}
+\end{minipage}
+\begin{solution}{2.3in}
+(a) The missing side is opposite $\theta$: \ $\sqrt{17^2-15^2}=\sqrt{289-225}=\sqrt{64}=8$. Then
+\[\sin\theta=\tfrac{8}{17},\quad \cos\theta=\tfrac{15}{17},\quad \tan\theta=\tfrac{8}{15},\quad
+  \csc\theta=\tfrac{17}{8},\quad \sec\theta=\tfrac{17}{15},\quad \cot\theta=\tfrac{15}{8}.\]
+(b) The ladder is the hypotenuse. The height $h$ is opposite the $60^\circ$ angle and the distance $d$ is adjacent to it:
+\[h=20\sin 60^\circ=20\cdot\tfrac{\sqrt3}{2}=10\sqrt3\approx17.3\text{ ft},\qquad d=20\cos60^\circ=20\cdot\tfrac12=10\text{ ft}.\]
+\end{solution}
+
+\newpage
+\problem[A point on the terminal side]
+\begin{enumerate}[label=\textbf{(\alph*)},leftmargin=2em,itemsep=4pt]
+  \item The point $P(6,-8)$ is on the terminal side of $\theta$. Find all six trigonometric functions of $\theta$.
+  \item The point $Q\left(x,\frac25\right)$ is on the \emph{unit circle} and $x<0$. Find $x$. If $Q$ is on the terminal side of
+        $\alpha$, find $\tan\alpha$.
+\end{enumerate}
+\begin{solution}{2.2in}
+(a) $r=\sqrt{6^2+(-8)^2}=\sqrt{100}=10$, so
+\[\sin\theta=\tfrac{-8}{10}=-\tfrac45,\quad \cos\theta=\tfrac{6}{10}=\tfrac35,\quad \tan\theta=\tfrac{-8}{6}=-\tfrac43,\quad
+  \csc\theta=-\tfrac54,\quad \sec\theta=\tfrac53,\quad \cot\theta=-\tfrac34.\]
+(b) On the unit circle $x^2+y^2=1$, so $x^2=1-\frac{4}{25}=\frac{21}{25}$. Since $x<0$, \ $x=-\dfrac{\sqrt{21}}{5}$. Then
+$\tan\alpha=\dfrac yx=\dfrac{2/5}{-\sqrt{21}/5}=-\dfrac{2}{\sqrt{21}}=-\dfrac{2\sqrt{21}}{21}$.
+\end{solution}
+
+\problem[Exact values]
+Find the exact value, or say that it is undefined. Do not use a calculator.
+\begin{parts}(3)
+  \item $\sin\left(\dfrac{4\pi}{3}\right)$
+  \item $\cos\left(-\dfrac{\pi}{4}\right)$
+  \item $\tan\left(\dfrac{5\pi}{6}\right)$
+  \item $\csc(210^\circ)$
+  \item $\cos(5\pi)$
+  \item $\sec\left(\dfrac{3\pi}{2}\right)$
+\end{parts}
+\begin{solution}{2.4in}
+(a) Quadrant III, reference angle $\frac\pi3$, sine is negative: $-\sin\frac\pi3=-\frac{\sqrt3}{2}$.
+
+(b) Quadrant IV, reference angle $\frac\pi4$, cosine is positive: $\cos\frac\pi4=\frac{\sqrt2}{2}$.
+
+(c) Quadrant II, reference angle $\frac\pi6$, tangent is negative: $-\tan\frac\pi6=-\frac{\sqrt3}{3}$.
+
+(d) Quadrant III, reference angle $30^\circ$: $\sin(210^\circ)=-\frac12$, so $\csc(210^\circ)=\frac{1}{-1/2}=-2$.
+
+(e) $5\pi-4\pi=\pi$, and the point for $\pi$ is $(-1,0)$, so $\cos(5\pi)=-1$.
+
+(f) The point for $\frac{3\pi}{2}$ is $(0,-1)$, so $\cos\frac{3\pi}{2}=0$ and $\sec\frac{3\pi}{2}=\frac10$ is \textbf{undefined}.
+\end{solution}
+
+% ============================================================
+\newpage
+\wspart{Graphs}
+% ============================================================
+\problem[The graph of cosine]
+\begin{enumerate}[label=\textbf{(\alph*)},leftmargin=2em,itemsep=3pt]
+  \item Sketch one period of $y=\cos x$, for $0\le x\le2\pi$. Mark the points where $x=0,\ \frac{\pi}{2},\ \pi,\ \frac{3\pi}{2},\ 2\pi$.
+  \item On $[0,2\pi]$, where is $\cos x=0$? On which interval is $\cos x$ decreasing, and on which is it increasing?
+  \item What happens to $y=\tan x$ at the values of $x$ where $\cos x=0$? Explain why.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[x=1.35cm,y=1.1cm]
+  \foreach \k in {0,...,4}{\draw[softgray,line width=0.5pt] ({\k*1.5708},-1.4)--({\k*1.5708},1.4);}
+  \foreach \t in {-1,1}{\draw[softgray,line width=0.5pt] (0,\t)--(6.5,\t);}
+  \draw[black!75,line width=0.7pt,-{Stealth[length=2mm]}] (-0.3,0)--(6.8,0) node[right,font=\scriptsize] {$x$};
+  \draw[black!75,line width=0.7pt,-{Stealth[length=2mm]}] (0,-1.5)--(0,1.7) node[above,font=\scriptsize] {$y$};
+  \foreach \k/\lab in {1/{\frac{\pi}{2}},2/{\pi},3/{\frac{3\pi}{2}},4/{2\pi}}
+    {\draw[black!60] ({\k*1.5708},0.07)--({\k*1.5708},-0.07); \node[below,font=\small,text=graytext] at ({\k*1.5708},-1.4) {$\lab$};}
+  \node[left,font=\small,text=graytext] at (-0.05,1) {$1$};
+  \node[left,font=\small,text=graytext] at (-0.05,-1) {$-1$};
+  \ifsolutions
+    \draw[teal,line width=1.5pt,domain=0:6.2832,samples=100,smooth] plot (\x,{cos(\x r)});
+    \closeddot{0}{1} \closeddot{1.5708}{0} \closeddot{3.1416}{-1} \closeddot{4.7124}{0} \closeddot{6.2832}{1}
+  \fi
+\end{tikzpicture}
+\end{center}
+\begin{solution}{1.5in}
+(a) The five points are $(0,1)$, $\left(\frac\pi2,0\right)$, $(\pi,-1)$, $\left(\frac{3\pi}2,0\right)$, $(2\pi,1)$; see the graph.
+(b) $\cos x=0$ at $x=\frac\pi2$ and $x=\frac{3\pi}{2}$. It is decreasing on $(0,\pi)$ and increasing on $(\pi,2\pi)$.
+(c) $\tan x=\frac{\sin x}{\cos x}$, and we cannot divide by zero, so $\tan x$ is undefined there. Its graph has a
+\textbf{vertical asymptote} at $x=\frac\pi2$ and at $x=\frac{3\pi}2$.
+\end{solution}
+
+% ============================================================
+\wspart{Identities and Equations}
+% ============================================================
+\problem[Simplifying with identities]
+Write each expression as a single trigonometric function or a power of one.
+\begin{parts}(3)
+  \item $\tan x\cos x$
+  \item $(1-\sin x)(1+\sin x)$
+  \item $\dfrac{\sec^2x-1}{\sec^2x}$
+\end{parts}
+\begin{solution}{1.6in}
+(a) $\dfrac{\sin x}{\cancel{\cos x}}\cdot\cancel{\cos x}=\sin x$. \qquad
+(b) $1-\sin^2x=\cos^2x$.
+
+\medskip
+(c) $\sec^2x-1=\tan^2x$, so we get $\dfrac{\tan^2x}{\sec^2x}=\dfrac{\sin^2x}{\cancel{\cos^2x}}\cdot\cancel{\cos^2x}=\sin^2x$.
+\end{solution}
+
+\newpage
+\problem[Using one value to find the others]
+Suppose $\cos\theta=-\dfrac14$ and $\theta$ is in Quadrant III. Find the exact value of each.
+\begin{parts}(3)
+  \item $\sin\theta$
+  \item $\sin(2\theta)$
+  \item $\cos(2\theta)$
+\end{parts}
+\begin{solution}{1.8in}
+(a) $\sin^2\theta=1-\frac1{16}=\frac{15}{16}$, and sine is negative in Quadrant III, so $\sin\theta=-\dfrac{\sqrt{15}}{4}$.
+
+(b) $\sin(2\theta)=2\sin\theta\cos\theta=2\left(-\dfrac{\sqrt{15}}{4}\right)\left(-\dfrac14\right)=\dfrac{\sqrt{15}}{8}$.
+
+(c) $\cos(2\theta)=2\cos^2\theta-1=\dfrac{2}{16}-1=-\dfrac78$. \quad
+Check: $\left(\frac{\sqrt{15}}{8}\right)^2+\left(-\frac78\right)^2=\frac{15}{64}+\frac{49}{64}=1$. \checkmark
+\end{solution}
+
+\problem[Trigonometric equations]
+Find all solutions on the interval $[0,2\pi)$.
+\begin{parts}(3)
+  \item $2\sin x-\sqrt3=0$
+  \item $2\cos^2x-\cos x-1=0$
+  \item $\sin(2x)=\cos x$
+\end{parts}
+\begin{solution}{2.8in}
+(a) $\sin x=\frac{\sqrt3}{2}$: reference angle $\frac\pi3$, and sine is positive in Quadrants I and II, so $x=\dfrac\pi3,\ \dfrac{2\pi}{3}$.
+
+(b) Factor as a quadratic in $\cos x$: $(2\cos x+1)(\cos x-1)=0$. From $\cos x=-\frac12$ we get $x=\frac{2\pi}3,\ \frac{4\pi}3$, and from
+$\cos x=1$ we get $x=0$. Solutions: $x=0,\ \dfrac{2\pi}3,\ \dfrac{4\pi}3$.
+
+(c) $2\sin x\cos x-\cos x=0$, so $\cos x\,(2\sin x-1)=0$. From $\cos x=0$ we get $x=\frac\pi2,\ \frac{3\pi}2$, and from $\sin x=\frac12$ we get
+$x=\frac\pi6,\ \frac{5\pi}6$. Solutions: $x=\dfrac\pi6,\ \dfrac\pi2,\ \dfrac{5\pi}6,\ \dfrac{3\pi}2$.
+(Dividing by $\cos x$ at the start would lose two solutions.)
+\end{solution}
+
+\problem[Calculus preview: a difference quotient]
+Let $f(x)=\sin x$ and $h\neq0$. Use the identity for $\sin(x+h)$ to show that
+\[\frac{f(x+h)-f(x)}{h}=\sin x\left(\frac{\cos h-1}{h}\right)+\cos x\left(\frac{\sin h}{h}\right).\]
+\begin{solution}{1.8in}
+\begin{align*}
+\frac{\sin(x+h)-\sin x}{h}&=\frac{\sin x\cos h+\cos x\sin h-\sin x}{h}
+=\frac{\sin x(\cos h-1)+\cos x\sin h}{h}\\
+&=\sin x\left(\frac{\cos h-1}{h}\right)+\cos x\left(\frac{\sin h}{h}\right).
+\end{align*}
+In Chapter 3 we let $h\to0$. The first fraction goes to $0$ and the second goes to $1$, so the derivative of $\sin x$ is $\cos x$.
+\end{solution}
+
+% ============================================================
+\begin{answerkey}
+\ans{1.} (a) $\frac{7\pi}{6}$ \ (b) $-\frac{5\pi}{12}$ \ (c) $315^\circ$ \ (d) $-40^\circ$
+\ans{2.} (a) Quadrant III, $45^\circ$ \ (b) Quadrant IV, $\frac\pi6$ \ (c) Quadrant III, $80^\circ$ \ (d) Quadrant II, $\pi-2\approx1.14$
+\ans{3.} (a) missing side $8$; $\sin\theta=\frac8{17}$, $\cos\theta=\frac{15}{17}$, $\tan\theta=\frac8{15}$, $\csc\theta=\frac{17}8$,
+  $\sec\theta=\frac{17}{15}$, $\cot\theta=\frac{15}8$ \ (b) height $10\sqrt3\approx17.3$ ft; distance $10$ ft
+\ans{4.} (a) $\sin\theta=-\frac45$, $\cos\theta=\frac35$, $\tan\theta=-\frac43$, $\csc\theta=-\frac54$, $\sec\theta=\frac53$, $\cot\theta=-\frac34$
+  \ (b) $x=-\frac{\sqrt{21}}5$, $\tan\alpha=-\frac{2\sqrt{21}}{21}$
+\ans{5.} (a) $-\frac{\sqrt3}2$ \ (b) $\frac{\sqrt2}2$ \ (c) $-\frac{\sqrt3}3$ \ (d) $-2$ \ (e) $-1$ \ (f) undefined
+\ans{6.} (a) through $(0,1)$, $(\frac\pi2,0)$, $(\pi,-1)$, $(\frac{3\pi}2,0)$, $(2\pi,1)$ \ (b) zero at $\frac\pi2$, $\frac{3\pi}2$;
+  decreasing on $(0,\pi)$, increasing on $(\pi,2\pi)$ \ (c) undefined, with vertical asymptotes, because $\tan x=\frac{\sin x}{\cos x}$
+\ans{7.} (a) $\sin x$ \ (b) $\cos^2x$ \ (c) $\sin^2x$
+\ans{8.} (a) $-\frac{\sqrt{15}}4$ \ (b) $\frac{\sqrt{15}}8$ \ (c) $-\frac78$
+\ans{9.} (a) $\frac\pi3,\ \frac{2\pi}3$ \ (b) $0,\ \frac{2\pi}3,\ \frac{4\pi}3$ \ (c) $\frac\pi6,\ \frac\pi2,\ \frac{5\pi}6,\ \frac{3\pi}2$
+\ans{10.} Write $\sin(x+h)=\sin x\cos h+\cos x\sin h$, group the two terms with $\sin x$, and split the fraction.
+\end{answerkey}
+
+\end{document}

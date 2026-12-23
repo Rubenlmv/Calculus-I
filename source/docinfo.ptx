@@ -2,6 +2,8 @@
 
 <docinfo xmlns:xi="http://www.w3.org/2001/XInclude">
 <directories external="../assets" generated="../generated-assets" />
+  <!-- \cancel{...} draws a slash through a common factor -->
+  <math-package latex-name="cancel" mathjax-name="cancel"/>
   <macros>
     \newcommand{\N}{\mathbb N}
     \newcommand{\Z}{\mathbb Z}

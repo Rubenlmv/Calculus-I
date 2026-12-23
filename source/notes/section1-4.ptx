@@ -1,0 +1,1028 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="section-1-4">
+    <title>Section 1.4 Inverse Functions</title>
+
+    <!-- ========================================================
+         INTRODUCTION
+         ======================================================== -->
+
+    <introduction>
+        <p>
+            <term>Learning goals:</term> Decide whether a function is one-to-one; check that two functions are inverses of each other; find the inverse of a function algebraically; graph an inverse by reflecting about the line <m>y = x</m>; restrict a domain so that an inverse exists; and evaluate the inverse trigonometric functions.
+        </p>
+
+        <p>
+            A function takes an input and gives an output. Very often we need to go <em>backwards</em>: we know the output and we want the input that produced it. For example, <m>\sin\left(\frac{\pi}{6}\right) = \frac{1}{2}</m> answers <q>what is the sine of this angle?</q> But in many problems the question is <q>which angle has sine <m>\frac{1}{2}</m>?</q> The function that answers the backwards question is called the <term>inverse function</term>. It does not always exist, so first we need to know when it does.
+        </p>
+    </introduction>
+
+    <!-- ========================================================
+         ONE-TO-ONE
+         ======================================================== -->
+
+    <subsection xml:id="one-to-one">
+        <title>One-to-One Functions</title>
+
+        <p>
+            To go backwards, each output must come from <em>only one</em> input. For <m>f(x) = x^2</m> this fails: if we only know that the output is <m>9</m>, we cannot tell if the input was <m>3</m> or <m>-3</m>. Functions without this problem have a name.
+        </p>
+
+        <definition>
+            <title>One-to-One Function</title>
+            <p>
+                A function <m>f</m> is <term>one-to-one</term> if different inputs always have different outputs: for every <m>x_1</m> and <m>x_2</m> in the domain of <m>f</m>,
+            </p>
+            <md>\text{if } x_1 \neq x_2, \text{ then } f(x_1) \neq f(x_2).</md>
+        </definition>
+
+        <figure xml:id="fig-1-4-mapping">
+            <caption>Left: a one-to-one function. Right: a function that is not one-to-one, because two inputs share the output <m>9</m></caption>
+            <image width="85%">
+                <shortdescription>Two mapping diagrams. On the left, the inputs 1, 2, 3 go to three different outputs 6, 7, 8. On the right, the inputs -3 and 3 both go to the output 9, and the input 1 goes to the output 1.</shortdescription>
+                <latex-image>
+                    <![CDATA[
+                    \begin{adjustbox}{max width=\linewidth}
+                    \begin{tikzpicture}[scale=1,font=\small,>=Latex]
+                      \begin{scope}
+                        \draw[navy,line width=1.1pt,fill=teal!6] (0,0) ellipse (.75 and 1.6);
+                        \draw[navy,line width=1.1pt,fill=gold!8] (3.2,0) ellipse (.75 and 1.6);
+                        \foreach \y/\a/\b in {.9/1/6,0/2/7,-.9/3/8}{
+                          \node (l) at (0,\y) {$\a$}; \node (r) at (3.2,\y) {$\b$};
+                          \draw[->,teal!80!black,line width=1.1pt] (l)--(r);}
+                        \node at (1.6,2.05) {$f(x)=x+5$};
+                        \node[font=\small\bfseries,teal!80!black] at (1.6,-2.1) {one-to-one};
+                      \end{scope}
+                      \begin{scope}[shift={(6.6,0)}]
+                        \draw[navy,line width=1.1pt,fill=teal!6] (0,0) ellipse (.75 and 1.6);
+                        \draw[navy,line width=1.1pt,fill=gold!8] (3.2,0) ellipse (.75 and 1.6);
+                        \node (a) at (0,.9) {$-3$}; \node (b) at (0,0) {$3$}; \node (c) at (0,-.9) {$1$};
+                        \node (n) at (3.2,.45) {$9$}; \node (o) at (3.2,-.9) {$1$};
+                        \draw[->,rose,line width=1.1pt] (a)--(n);
+                        \draw[->,rose,line width=1.1pt] (b)--(n);
+                        \draw[->,teal!80!black,line width=1.1pt] (c)--(o);
+                        \node at (1.6,2.05) {$f(x)=x^2$};
+                        \node[font=\small\bfseries,rose] at (1.6,-2.1) {not one-to-one};
+                      \end{scope}
+                    \end{tikzpicture}
+                    \end{adjustbox}
+                    ]]>
+                </latex-image>
+            </image>
+        </figure>
+
+        <activity>
+            <statement>
+                <p>
+                    Use the definition to decide whether each function is one-to-one.
+                </p>
+                <ol marker="a.">
+                    <li><m>f(x) = 5</m></li>
+                    <li><m>f(x) = x + 5</m></li>
+                    <li><m>f(x) = \sqrt{x}</m></li>
+                </ol>
+            </statement>
+            <solution>
+                <ol marker="a.">
+                    <li>
+                        <p>
+                            <term>Not one-to-one.</term> All the inputs have the same output, <m>5</m>. For example, <m>f(1) = f(2) = 5</m>. To show that a function is <em>not</em> one-to-one, one example like this is enough.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            <term>One-to-one.</term> If <m>x_1 \neq x_2</m>, then <m>x_1 + 5 \neq x_2 + 5</m>. That is, <m>f(x_1) \neq f(x_2)</m>.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            <term>One-to-one.</term> Two different numbers <m>x_1, x_2 \ge 0</m> have different square roots, so <m>f(x_1) \neq f(x_2)</m>.
+                        </p>
+                    </li>
+                </ol>
+            </solution>
+        </activity>
+
+        <p>
+            If we have the graph, there is a faster way. A horizontal line <m>y = c</m> hits the graph at every point whose <em>output</em> is <m>c</m>. If it hits the graph twice, two inputs share the output <m>c</m>.
+        </p>
+
+        <assemblage xml:id="hlt-rule">
+            <title>Horizontal Line Test</title>
+            <p>
+                A function <m>y = f(x)</m> is one-to-one if and only if <em>no</em> horizontal line crosses its graph more than once.
+            </p>
+        </assemblage>
+
+        <p>
+            Do not confuse the two tests. The <em>vertical</em> line test tells us if a graph is a function. The <em>horizontal</em> line test tells us if a function is one-to-one.
+        </p>
+
+        <activity>
+            <statement>
+                <p>
+                    Use the horizontal line test to decide whether <m>f(x) = x^2 - 3</m> and <m>g(x) = \dfrac{x^3}{4}</m> are one-to-one.
+                </p>
+            </statement>
+            <solution>
+                <figure xml:id="fig-1-4-hlt">
+                    <caption>The line <m>y = 1</m> crosses the graph of <m>f</m> twice. Every horizontal line crosses the graph of <m>g</m> exactly once</caption>
+                    <image width="90%">
+                        <shortdescription>Two graphs. On the left, the parabola y = x squared minus 3 with a dashed horizontal line y = 1 crossing it at (-2, 1) and (2, 1). On the right, the increasing curve y = x cubed over 4 with three dashed horizontal lines, each crossing it exactly once.</shortdescription>
+                        <latex-image>
+                            <![CDATA[
+                            \begin{adjustbox}{max width=\linewidth}
+                            \begin{tikzpicture}[x=0.5cm,y=0.5cm,font=\scriptsize,>=Latex]
+                              \begin{scope}
+                                \coordgrid{-5}{5}{-5}{5}
+                                \draw[teal!80!black,line width=1.5pt,<->,domain=-2.75:2.75,samples=90,smooth] plot (\x,{\x*\x-3});
+                                \draw[rose,line width=1.2pt,densely dashed] (-5,1)--(5,1);
+                                \fill[rose] (-2,1) circle(3pt) (2,1) circle(3pt);
+                                \node[rose,fill=white,inner sep=1pt] at (-3.7,1.75) {$(-2,1)$};
+                                \node[rose,fill=white,inner sep=1pt] at (3.5,1.75) {$(2,1)$};
+                                \node[font=\small] at (0,-5.9) {$f(x)=x^2-3$: \textbf{not} one-to-one};
+                              \end{scope}
+                              \begin{scope}[shift={(13,0)}]
+                                \coordgrid{-5}{5}{-5}{5}
+                                \draw[teal!80!black,line width=1.5pt,<->,domain=-2.68:2.68,samples=90,smooth] plot (\x,{\x*\x*\x/4});
+                                \foreach \c/\a in {3.5/2.41014,1/1.5874,-3/-2.28943}{
+                                  \draw[gold,line width=1pt,densely dashed] (-5,\c)--(5,\c);
+                                  \fill[gold] (\a,\c) circle(3pt);}
+                                \node[font=\small] at (0,-5.9) {$g(x)=\frac{x^3}{4}$: one-to-one};
+                              \end{scope}
+                            \end{tikzpicture}
+                            \end{adjustbox}
+                            ]]>
+                        </latex-image>
+                    </image>
+                </figure>
+                <p>
+                    <m>f</m> is <term>not one-to-one</term>: the line <m>y = 1</m> crosses its graph at <m>(-2,1)</m> and at <m>(2,1)</m>, so <m>f(-2) = f(2)</m>.
+                </p>
+                <p>
+                    <m>g</m> is <term>one-to-one</term>: its graph is always going up, so it can never come back to the same height.
+                </p>
+                <p>
+                    <term>Remember:</term> a function that is always increasing, or always decreasing, is one-to-one.
+                </p>
+            </solution>
+        </activity>
+    </subsection>
+
+    <!-- ========================================================
+         INVERSE FUNCTIONS
+         ======================================================== -->
+
+    <subsection xml:id="inverse-functions">
+        <title>The Inverse of a Function</title>
+
+        <p>
+            One-to-one functions have an important property: they have inverses. The inverse <em>undoes</em> what the function did.
+        </p>
+
+        <definition>
+            <title>Inverse Function</title>
+            <p>
+                Let <m>f</m> be a one-to-one function. Then <m>g</m> is the <term>inverse</term> of <m>f</m> if both of these conditions are true:
+            </p>
+            <ol marker="1.">
+                <li><m>(f \circ g)(x) = x</m> for all <m>x</m> in the domain of <m>g</m>;</li>
+                <li><m>(g \circ f)(x) = x</m> for all <m>x</m> in the domain of <m>f</m>.</li>
+            </ol>
+            <p>
+                The inverse of <m>f</m> is denoted by <m>f^{-1}</m>, and we read it <q><m>f</m> inverse.</q>
+            </p>
+        </definition>
+
+        <p>
+            If <m>g</m> is the inverse of <m>f</m>, then <m>f</m> is also the inverse of <m>g</m>. With the notation <m>f^{-1}</m>, the two conditions say:
+        </p>
+        <md>f\big(f^{-1}(x)\big) = x \qquad \text{and} \qquad f^{-1}\big(f(x)\big) = x.</md>
+
+        <figure xml:id="fig-1-4-undo">
+            <caption>The inverse takes the output <m>b</m> back to the input <m>a</m></caption>
+            <image width="60%">
+                <shortdescription>Two ovals. The left oval is the domain of f, which is the range of f inverse, and contains the point a. The right oval is the range of f, which is the domain of f inverse, and contains the point b. An arrow labeled f goes from a to b, and an arrow labeled f inverse goes from b back to a.</shortdescription>
+                <latex-image>
+                    <![CDATA[
+                    \begin{adjustbox}{max width=\linewidth}
+                    \begin{tikzpicture}[scale=1.1,font=\small,>=Latex]
+                      \draw[navy,line width=1.2pt,fill=teal!7] (0,0) ellipse (1.05 and 1.45);
+                      \draw[navy,line width=1.2pt,fill=gold!9] (4.6,0) ellipse (1.05 and 1.45);
+                      \fill[navy] (0,0) circle(2.4pt) node[left] {$a$};
+                      \fill[navy] (4.6,0) circle(2.4pt) node[right] {$b$};
+                      \draw[->,teal!80!black,line width=1.6pt] (.15,.12) to[bend left=28] node[above] {$f$} (4.45,.12);
+                      \draw[->,rose,line width=1.6pt] (4.45,-.12) to[bend left=28] node[below] {$f^{-1}$} (.15,-.12);
+                      \node[align=center] at (0,-2.05) {domain of $f$\\$=$ range of $f^{-1}$};
+                      \node[align=center] at (4.6,-2.05) {range of $f$\\$=$ domain of $f^{-1}$};
+                      \node at (2.3,1.55) {$f(a)=b$};
+                      \node at (2.3,-1.6) {$f^{-1}(b)=a$};
+                    \end{tikzpicture}
+                    \end{adjustbox}
+                    ]]>
+                </latex-image>
+            </image>
+        </figure>
+
+        <assemblage xml:id="inverse-swap">
+            <title>The Inverse Switches Inputs and Outputs</title>
+            <p>
+                If <m>f</m> is one-to-one, then:
+                <ul>
+                    <li><m>f(a) = b</m> means exactly the same as <m>f^{-1}(b) = a</m>;</li>
+                    <li>the domain of <m>f^{-1}</m> is the range of <m>f</m>;</li>
+                    <li>the range of <m>f^{-1}</m> is the domain of <m>f</m>.</li>
+                </ul>
+            </p>
+        </assemblage>
+
+        <p>
+            <term>Careful with the notation:</term> the <m>-1</m> in <m>f^{-1}</m> is <em>not</em> an exponent. <m>f^{-1}(x)</m> does not mean <m>\dfrac{1}{f(x)}</m>. For example, the inverse of <m>f(x) = 3x</m> (multiply by <m>3</m>) is <m>f^{-1}(x) = \dfrac{1}{3}x</m> (divide by <m>3</m>), but <m>\dfrac{1}{f(x)} = \dfrac{1}{3x}</m> is a different function.
+        </p>
+
+        <p>
+            For simple functions we can find the inverse just by thinking about how to undo each one:
+        </p>
+
+        <table xml:id="table-1-4-simple">
+            <title>Some Functions and Their Inverses</title>
+            <tabular halign="center">
+                <row bottom="major">
+                    <cell>Function</cell>
+                    <cell>Inverse</cell>
+                    <cell>Why</cell>
+                </row>
+                <row>
+                    <cell><m>f(x) = 3x</m></cell>
+                    <cell><m>f^{-1}(x) = \frac{1}{3}x</m></cell>
+                    <cell>dividing undoes multiplying</cell>
+                </row>
+                <row>
+                    <cell><m>f(x) = x + 4</m></cell>
+                    <cell><m>f^{-1}(x) = x - 4</m></cell>
+                    <cell>subtracting undoes adding</cell>
+                </row>
+                <row>
+                    <cell><m>f(x) = \sqrt{x}</m></cell>
+                    <cell><m>f^{-1}(x) = x^2,\ x \ge 0</m></cell>
+                    <cell>squaring undoes the square root</cell>
+                </row>
+            </tabular>
+        </table>
+
+        <p>
+            In the last row, the condition <m>x \ge 0</m> is important. The outputs of <m>\sqrt{x}</m> are never negative, and these outputs are the inputs of the inverse. So the inverse is only <em>half</em> of the parabola.
+        </p>
+
+        <activity>
+            <statement>
+                <p>
+                    A one-to-one function <m>f</m> is given by the table.
+                </p>
+                <table xml:id="table-1-4-values">
+                    <title>Values of <m>f</m></title>
+                    <tabular halign="center">
+                        <row bottom="medium">
+                            <cell right="medium"><m>x</m></cell>
+                            <cell><m>-2</m></cell>
+                            <cell><m>0</m></cell>
+                            <cell><m>1</m></cell>
+                            <cell><m>3</m></cell>
+                            <cell><m>5</m></cell>
+                        </row>
+                        <row>
+                            <cell right="medium"><m>f(x)</m></cell>
+                            <cell><m>4</m></cell>
+                            <cell><m>1</m></cell>
+                            <cell><m>-2</m></cell>
+                            <cell><m>0</m></cell>
+                            <cell><m>3</m></cell>
+                        </row>
+                    </tabular>
+                </table>
+                <p>
+                    Find <m>f(3)</m>, <m>f^{-1}(3)</m>, <m>f^{-1}(-2)</m>, and <m>f^{-1}\big(f(0)\big)</m>.
+                </p>
+            </statement>
+            <solution>
+                <ul>
+                    <li><m>f(3) = 0</m>. Here <m>3</m> is an <em>input</em>, so we look in the top row.</li>
+                    <li><m>f^{-1}(3) = 5</m>. Now <m>3</m> is an <em>output</em> of <m>f</m>, so we look for it in the bottom row: <m>f(5) = 3</m>.</li>
+                    <li><m>f^{-1}(-2) = 1</m>, because <m>f(1) = -2</m>.</li>
+                    <li><m>f^{-1}\big(f(0)\big) = 0</m>, because the inverse undoes <m>f</m>. We can also do it in two steps: <m>f(0) = 1</m> and <m>f^{-1}(1) = 0</m>.</li>
+                </ul>
+            </solution>
+        </activity>
+
+        <p>
+            To <em>verify</em> that two functions are inverses of each other, we compute both compositions and check that we get <m>x</m> each time.
+        </p>
+
+        <p><url href="https://youtu.be/d40FhQEq9J8">Video: How to Determine if Two Functions Are Inverses</url></p>
+
+        <activity>
+            <statement>
+                <p>
+                    Show that <m>f(x) = 5x - 2</m> and <m>g(x) = \dfrac{x+2}{5}</m> are inverses of each other.
+                </p>
+            </statement>
+            <solution>
+                <p>
+                    Condition 1. Put <m>g(x)</m> inside <m>f</m>:
+                </p>
+                <md>(f \circ g)(x) = f\left(\frac{x+2}{5}\right) = \cancel{5} \cdot \frac{x+2}{\cancel{5}} - 2 = (x + 2) - 2 = x</md>
+                <p>
+                    Condition 2. Put <m>f(x)</m> inside <m>g</m>:
+                </p>
+                <md>(g \circ f)(x) = g(5x - 2) = \frac{(5x - 2) + 2}{5} = \frac{\cancel{5}x}{\cancel{5}} = x</md>
+                <p>
+                    Both compositions give <m>x</m>, so <m>g = f^{-1}</m> and <m>f = g^{-1}</m>.
+                </p>
+            </solution>
+        </activity>
+    </subsection>
+
+    <!-- ========================================================
+         FINDING THE INVERSE
+         ======================================================== -->
+
+    <subsection xml:id="finding-inverse">
+        <title>Finding the Inverse of a Function Algebraically</title>
+
+        <p>
+            The inverse switches inputs and outputs. So in the equation <m>y = f(x)</m> we switch the letters <m>x</m> and <m>y</m>, and then we solve.
+        </p>
+
+        <algorithm>
+            <title>How to Find the Inverse of a One-to-One Function <m>f</m></title>
+            <ol marker="1.">
+                <li>Replace <m>f(x)</m> with <m>y</m>.</li>
+                <li>Switch <m>x</m> and <m>y</m>.</li>
+                <li>Solve for <m>y</m>.</li>
+                <li>Replace <m>y</m> with <m>f^{-1}(x)</m>.</li>
+            </ol>
+        </algorithm>
+
+        <activity>
+            <statement>
+                <p>
+                    Find the inverse of the function <m>f(x) = 4x + 1</m>.
+                </p>
+            </statement>
+            <solution>
+                <ol marker="1.">
+                    <li>
+                        <p>
+                            Replace <m>f(x)</m> with <m>y</m>:
+                        </p>
+                        <md>y = 4x + 1</md>
+                    </li>
+                    <li>
+                        <p>
+                            Switch <m>x</m> and <m>y</m>:
+                        </p>
+                        <md>x = 4y + 1</md>
+                    </li>
+                    <li>
+                        <p>
+                            Solve for <m>y</m>:
+                        </p>
+                        <md>x = 4y + 1 \implies 4y = x - 1 \implies y = \frac{x - 1}{4}</md>
+                    </li>
+                    <li>
+                        <p>
+                            Replace <m>y</m> with <m>f^{-1}(x)</m>:
+                        </p>
+                        <md>f^{-1}(x) = \frac{x - 1}{4} = \frac{x}{4} - \frac{1}{4}</md>
+                    </li>
+                </ol>
+                <p>
+                    <term>Quick check with a number:</term> <m>f(2) = 9</m>, and <m>f^{-1}(9) = \frac{9-1}{4} = 2</m>. The inverse took us back to <m>2</m>.
+                </p>
+            </solution>
+        </activity>
+
+        <p>
+            When <m>y</m> appears in two places, the trick is to collect all the terms with <m>y</m> on one side and then <em>factor out</em> <m>y</m>.
+        </p>
+
+        <activity>
+            <statement>
+                <p>
+                    Find the inverse of the function <m>f(x) = \dfrac{x-4}{x+3}</m>. Then use it to find the range of <m>f</m>.
+                </p>
+            </statement>
+            <solution>
+                <ol marker="1.">
+                    <li>
+                        <p>
+                            Replace <m>f(x)</m> with <m>y</m>:
+                        </p>
+                        <md>y = \frac{x-4}{x+3}</md>
+                    </li>
+                    <li>
+                        <p>
+                            Switch <m>x</m> and <m>y</m>:
+                        </p>
+                        <md>x = \frac{y-4}{y+3}</md>
+                    </li>
+                    <li>
+                        <p>
+                            Solve for <m>y</m>:
+                        </p>
+                        <md>
+                            <mrow>x(y+3) \amp= y - 4 \amp \amp \text{multiply both sides by } y + 3</mrow>
+                            <mrow>xy + 3x \amp= y - 4 \amp \amp \text{distribute}</mrow>
+                            <mrow>xy - y \amp= -3x - 4 \amp \amp \text{collect the } y \text{ terms on one side}</mrow>
+                            <mrow>y(x - 1) \amp= -3x - 4 \amp \amp \text{factor out } y</mrow>
+                            <mrow>y \amp= \frac{-3x-4}{x-1} \amp \amp \text{divide by } x - 1</mrow>
+                        </md>
+                    </li>
+                    <li>
+                        <p>
+                            Replace <m>y</m> with <m>f^{-1}(x)</m>:
+                        </p>
+                        <md>f^{-1}(x) = \frac{-3x-4}{x-1}</md>
+                    </li>
+                </ol>
+                <p>
+                    <term>Quick check with a number:</term> <m>f(4) = \frac{0}{7} = 0</m>, and <m>f^{-1}(0) = \frac{-4}{-1} = 4</m>.
+                </p>
+                <p>
+                    <term>The range of <m>f</m>:</term> it is the domain of <m>f^{-1}</m>. The denominator <m>x - 1</m> cannot be zero, so the domain of <m>f^{-1}</m> is all real numbers except <m>1</m>. Therefore the range of <m>f</m> is <m>(-\infty, 1) \cup (1, \infty)</m>.
+                </p>
+            </solution>
+        </activity>
+    </subsection>
+
+    <!-- ========================================================
+         GRAPHS
+         ======================================================== -->
+
+    <subsection xml:id="graphing-inverse">
+        <title>Graphing Inverse Functions</title>
+
+        <p>
+            If <m>(a,b)</m> is on the graph of <m>f</m>, then <m>f(a) = b</m>, so <m>f^{-1}(b) = a</m> and the point <m>(b,a)</m> is on the graph of <m>f^{-1}</m>. Switching the two coordinates of a point <em>reflects</em> it about the line <m>y = x</m>.
+        </p>
+
+        <assemblage xml:id="inverse-reflection">
+            <title>The Graph of the Inverse</title>
+            <p>
+                The graph of <m>f^{-1}</m> is the reflection of the graph of <m>f</m> about the line <m>y = x</m>. Every point <m>\big(x, f(x)\big)</m> on the graph of <m>f</m> goes to the point <m>\big(f(x), x\big)</m> on the graph of <m>f^{-1}</m>.
+            </p>
+        </assemblage>
+
+        <figure xml:id="fig-1-4-reflection">
+            <caption>The graphs of <m>f(x) = \frac{x^3}{8}</m> and <m>f^{-1}(x) = 2\sqrt[3]{x}</m> are mirror images about the line <m>y = x</m></caption>
+            <image width="60%">
+                <shortdescription>A coordinate plane with the curve y = x cubed over 8 in teal, its reflection y = 2 times the cube root of x in rose, and the dashed line y = x. The point (2, 1) on the first curve and its mirror image (1, 2) on the second are joined by a dotted segment.</shortdescription>
+                <latex-image>
+                    <![CDATA[
+                    \begin{adjustbox}{max width=\linewidth}
+                    \begin{tikzpicture}[x=0.75cm,y=0.75cm,font=\small,>=Latex]
+                      \coordgrid{-5}{5}{-5}{5}
+                      \draw[gold,line width=1.1pt,densely dashed] (-5,-5)--(5,5);
+                      \draw[teal!80!black,line width=1.7pt,<->,domain=-3.4:3.4,samples=90,smooth] plot (\x,{\x*\x*\x/8});
+                      \draw[rose,line width=1.7pt,<->,domain=-3.4:3.4,samples=90,smooth] plot ({\x*\x*\x/8},\x);
+                      \draw[black!70,line width=1pt,densely dotted] (2,1)--(1,2);
+                      \fill[teal!80!black] (2,1) circle(3pt) node[below right,inner sep=2pt] {$(2,1)$};
+                      \fill[rose] (1,2) circle(3pt) node[above left,inner sep=2pt] {$(1,2)$};
+                      \node[teal!80!black,fill=white,inner sep=1.5pt] at (2.6,3.9) {$f$};
+                      \node[rose,fill=white,inner sep=1.5pt] at (4.4,2.45) {$f^{-1}$};
+                      \node[gold,above right,inner sep=1pt] at (4.7,5.05) {$y=x$};
+                    \end{tikzpicture}
+                    \end{adjustbox}
+                    ]]>
+                </latex-image>
+            </image>
+        </figure>
+
+        <p>
+            <term>Try it yourself:</term> choose a function and press <term>Reflect</term> to flip its graph about the line <m>y = x</m>. Then drag the point and compare the coordinates. Try <m>x^2</m> with all real numbers: is its reflection the graph of a function?
+        </p>
+
+        <!-- Interactive: assets/interactives/inverse-reflection.html (self-contained HTML/JS) -->
+        <figure xml:id="fig-1-4-reflect-interactive">
+            <caption>Interactive: reflecting a graph about the line <m>y = x</m></caption>
+            <interactive xml:id="interactive-inverse-reflection" iframe="interactives/inverse-reflection.html" width="100%" aspect="4:3">
+                <shortdescription>A coordinate plane with the graph of a chosen function and the line y = x. A button and a slider reflect the graph about the line. A draggable point (a, b) on the graph has a mirror image (b, a). For x squared on all real numbers, the reflection fails the vertical line test.</shortdescription>
+            </interactive>
+        </figure>
+
+        <activity>
+            <statement>
+                <p>
+                    The graph of <m>f</m> is made of two line segments, from <m>(-3,-1)</m> to <m>(0,1)</m> and from <m>(0,1)</m> to <m>(2,5)</m>. Sketch the graph of <m>f^{-1}</m> and give its domain and range.
+                </p>
+            </statement>
+            <solution>
+                <p>
+                    We do not need a formula. Switch the coordinates of the three points and connect the new points in the same order:
+                </p>
+                <md>(-3,-1) \to (-1,-3), \qquad (0,1) \to (1,0), \qquad (2,5) \to (5,2)</md>
+                <figure xml:id="fig-1-4-segments">
+                    <caption>The graph of <m>f</m> and its reflection, the graph of <m>f^{-1}</m></caption>
+                    <image width="50%">
+                        <shortdescription>A coordinate plane with the graph of f, two segments through (-3, -1), (0, 1), and (2, 5), and the graph of f inverse, two segments through (-1, -3), (1, 0), and (5, 2). The dashed line y = x is between them.</shortdescription>
+                        <latex-image>
+                            <![CDATA[
+                            \begin{adjustbox}{max width=\linewidth}
+                            \begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\small,>=Latex]
+                              \coordgrid{-6}{6}{-6}{6}
+                              \draw[gold,line width=1pt,densely dashed] (-6,-6)--(6,6);
+                              \draw[teal!80!black,line width=1.6pt] (-3,-1)--(0,1)--(2,5);
+                              \draw[rose,line width=1.6pt] (-1,-3)--(1,0)--(5,2);
+                              \fill[teal!80!black] (-3,-1) circle(2.8pt) (0,1) circle(2.8pt) (2,5) circle(2.8pt);
+                              \fill[rose] (-1,-3) circle(2.8pt) (1,0) circle(2.8pt) (5,2) circle(2.8pt);
+                              \node[teal!80!black,fill=white,inner sep=1pt] at (-3.4,-1.65) {$(-3,-1)$};
+                              \node[teal!80!black,fill=white,inner sep=1pt] at (-1.35,1.5) {$(0,1)$};
+                              \node[teal!80!black,fill=white,inner sep=1pt] at (.8,5.35) {$(2,5)$};
+                              \node[rose,fill=white,inner sep=1pt] at (-1.7,-3.65) {$(-1,-3)$};
+                              \node[rose,fill=white,inner sep=1pt] at (2.15,-.75) {$(1,0)$};
+                              \node[rose,fill=white,inner sep=1pt] at (4.9,1.2) {$(5,2)$};
+                              \node[teal!80!black,font=\normalsize,fill=white,inner sep=1pt] at (.55,3.3) {$f$};
+                              \node[rose,font=\normalsize,fill=white,inner sep=1pt] at (3.5,.45) {$f^{-1}$};
+                            \end{tikzpicture}
+                            \end{adjustbox}
+                            ]]>
+                        </latex-image>
+                    </image>
+                </figure>
+                <p>
+                    The domain of <m>f</m> is <m>[-3,2]</m> and its range is <m>[-1,5]</m>. For the inverse they switch: the domain of <m>f^{-1}</m> is <m>[-1,5]</m> and its range is <m>[-3,2]</m>.
+                </p>
+            </solution>
+        </activity>
+        <p>
+            <term>Now try your own.</term> In the <term>Function</term> tab, type any function, such as <c>x^3 + 1</c> or <c>sqrt(x + 2)</c>, and press <term>Build the inverse</term>. The graph of the inverse is drawn point by point, only by switching the coordinates, so we do not need its formula. If your function is not one-to-one, use the limits to keep only one piece of it. In the <term>Points</term> tab, plot your own points and see where each one goes. To test yourself, turn off <term>Show the inverse</term>, guess the new points, and turn it on again.
+        </p>
+
+        <!-- Interactive: assets/interactives/inverse-builder.html (self-contained HTML/JS) -->
+        <figure xml:id="fig-1-4-builder-interactive">
+            <caption>Interactive: build the graph of an inverse from a function or from points</caption>
+            <interactive xml:id="interactive-inverse-builder" iframe="interactives/inverse-builder.html" width="100%" aspect="6:5">
+                <shortdescription>A coordinate plane with two tabs. In the Function tab, the student types a function, with optional limits for its domain, and the graph of the inverse is drawn point by point by switching the coordinates of each point; if the function is not one-to-one, a horizontal line shows why. In the Points tab, the student plots points and each point (a, b) is reflected to (b, a).</shortdescription>
+            </interactive>
+        </figure>
+
+    </subsection>
+
+    <!-- ========================================================
+         RESTRICTING THE DOMAIN
+         ======================================================== -->
+
+    <subsection xml:id="restricting-domain">
+        <title>Restricting the Domain</title>
+
+        <p>
+            What can we do if a function is <em>not</em> one-to-one? We can keep only a piece of its graph where it is one-to-one. This is called <term>restricting the domain</term>.
+        </p>
+
+        <p>
+            The function <m>f(x) = x^2</m> has no inverse on <m>(-\infty,\infty)</m>. But if we keep only the inputs <m>x \ge 0</m>, the graph passes the horizontal line test, and the inverse is <m>f^{-1}(x) = \sqrt{x}</m>.
+        </p>
+
+        <figure xml:id="fig-1-4-restrict">
+            <caption>With the restricted domain <m>x \ge 0</m>, the function <m>f(x) = x^2</m> has the inverse <m>f^{-1}(x) = \sqrt{x}</m></caption>
+            <image width="50%">
+                <shortdescription>A coordinate plane. The right half of the parabola y = x squared is drawn thick, and the left half is drawn faint and dashed. The curve y = square root of x is the reflection of the thick half about the dashed line y = x.</shortdescription>
+                <latex-image>
+                    <![CDATA[
+                    \begin{adjustbox}{max width=\linewidth}
+                    \begin{tikzpicture}[x=0.75cm,y=0.75cm,font=\small,>=Latex]
+                      \coordgrid{-3}{6}{-2}{6}
+                      \draw[gold,line width=1pt,densely dashed] (-2,-2)--(6,6);
+                      \draw[black!35,line width=1.3pt,densely dashed,domain=-2.4:0,samples=60,smooth] plot (\x,{\x*\x});
+                      \draw[teal!80!black,line width=1.7pt,->,domain=0:2.4,samples=60,smooth] plot (\x,{\x*\x});
+                      \draw[rose,line width=1.7pt,->,domain=0:2.4,samples=60,smooth] plot ({\x*\x},\x);
+                      \fill[navy] (0,0) circle(2.8pt);
+                      \node[teal!80!black,fill=white,inner sep=1pt] at (1.05,4.3) {$x^2$};
+                      \node[rose,fill=white,inner sep=1pt] at (5.1,1.6) {$\sqrt{x}$};
+                    \end{tikzpicture}
+                    \end{adjustbox}
+                    ]]>
+                </latex-image>
+            </image>
+        </figure>
+
+        <activity>
+            <statement>
+                <p>
+                    Find the inverse of <m>f(x) = (x+2)^2</m> with the restricted domain <m>x \ge -2</m>. Give the domain and range of <m>f^{-1}</m>.
+                </p>
+            </statement>
+            <solution>
+                <p>
+                    The vertex of this parabola is at <m>x = -2</m>, so with <m>x \ge -2</m> we keep only the right half, which is one-to-one. Write <m>y = (x+2)^2</m>, switch <m>x</m> and <m>y</m>, and solve:
+                </p>
+                <md>x = (y+2)^2 \implies y + 2 = \pm\sqrt{x}</md>
+                <p>
+                    Which sign? The outputs <m>y</m> of <m>f^{-1}</m> are the <em>inputs</em> of <m>f</m>, so <m>y \ge -2</m>. Then <m>y + 2 \ge 0</m>, and we choose the <em>positive</em> root:
+                </p>
+                <md>y + 2 = \sqrt{x} \implies f^{-1}(x) = \sqrt{x} - 2</md>
+                <p>
+                    The domain of <m>f^{-1}</m> is <m>[0,\infty)</m> and its range is <m>[-2,\infty)</m>.
+                </p>
+                <p>
+                    <term>Common mistake:</term> leaving the <m>\pm</m> in the answer. A function has only one output for each input, so we must choose one sign, and the restricted domain tells us which one.
+                </p>
+            </solution>
+        </activity>
+    </subsection>
+
+    <!-- ========================================================
+         INVERSE TRIG FUNCTIONS
+         ======================================================== -->
+
+    <subsection xml:id="inverse-trig">
+        <title>Inverse Trigonometric Functions</title>
+
+        <p><url href="https://youtu.be/YXWKpgmLgHk">Video: Inverse Trigonometric Functions</url></p>
+
+        <p>
+            The trigonometric functions repeat, so they are very far from being one-to-one: a horizontal line can cross the graph of sine infinitely many times. We do the same as with <m>x^2</m>. We restrict each domain to an interval where the function is one-to-one and still takes all of its values.
+        </p>
+
+        <figure xml:id="fig-1-4-restricted-trig">
+            <caption>The thick piece of each graph is the one we keep to define the inverse</caption>
+            <image width="100%">
+                <shortdescription>Three graphs with a thick piece on each. Sine is thick from negative pi over 2 to pi over 2, where it rises from -1 to 1. Cosine is thick from 0 to pi, where it falls from 1 to -1. Tangent is thick between its asymptotes at negative pi over 2 and pi over 2.</shortdescription>
+                <latex-image>
+                    <![CDATA[
+                    \begin{adjustbox}{max width=\linewidth}
+                    \begin{tikzpicture}[x=0.52cm,y=1.15cm,font=\large,>=Latex]
+                      \begin{scope}
+                        \fill[teal!10] (-1.5708,-1.6) rectangle (1.5708,1.6);
+                        \draw[->,black!60] (-5.2,0)--(5.4,0) node[right] {$x$};
+                        \draw[->,black!60] (0,-1.75)--(0,1.9) node[above] {$y$};
+                        \draw[black!40,line width=1pt,domain=-5:5,samples=100,smooth] plot (\x,{sin(\x r)});
+                        \draw[rose,line width=2.2pt,domain=-1.5708:1.5708,samples=50,smooth] plot (\x,{sin(\x r)});
+                        \fill[rose] (-1.5708,-1) circle(2.4pt) (1.5708,1) circle(2.4pt);
+                        \node[below] at (-1.75,0) {$-\frac{\pi}{2}$}; \node[below] at (1.65,0) {$\frac{\pi}{2}$};
+                        \node[font=\Large] at (0,-2.4) {$y=\sin x$ on $\left[-\frac{\pi}{2},\frac{\pi}{2}\right]$};
+                      \end{scope}
+                      \begin{scope}[shift={(12.6,0)}]
+                        \fill[teal!10] (0,-1.6) rectangle (3.1416,1.6);
+                        \draw[->,black!60] (-3.6,0)--(7,0) node[right] {$x$};
+                        \draw[->,black!60] (0,-1.75)--(0,1.9) node[above] {$y$};
+                        \draw[black!40,line width=1pt,domain=-3.4:6.6,samples=100,smooth] plot (\x,{cos(\x r)});
+                        \draw[gold,line width=2.2pt,domain=0:3.1416,samples=50,smooth] plot (\x,{cos(\x r)});
+                        \fill[gold] (0,1) circle(2.4pt) (3.1416,-1) circle(2.4pt);
+                        \node[below left] at (0,0) {$0$}; \node[above right,inner sep=1.5pt] at (3.1416,0) {$\pi$};
+                        \node[font=\Large] at (1.6,-2.4) {$y=\cos x$ on $[0,\pi]$};
+                      \end{scope}
+                      \begin{scope}[shift={(27,0)}]
+                        \fill[teal!10] (-1.5708,-1.6) rectangle (1.5708,1.6);
+                        \draw[->,black!60] (-5,0)--(5.2,0) node[right] {$x$};
+                        \draw[->,black!60] (0,-1.75)--(0,1.9) node[above] {$y$};
+                        \foreach \s in {-3.1416,3.1416}
+                          \draw[black!40,line width=1pt,domain=-1.24:1.24,samples=50,smooth] plot ({\x+\s},{.55*tan(\x r)});
+                        \draw[teal!80!black,line width=2.2pt,domain=-1.24:1.24,samples=50,smooth] plot (\x,{.55*tan(\x r)});
+                        \draw[black!55,densely dashed] (-1.5708,-1.7)--(-1.5708,1.7) (1.5708,-1.7)--(1.5708,1.7);
+                        \node[below left,inner sep=1.5pt] at (-1.5708,0) {$-\frac{\pi}{2}$}; \node[below right,inner sep=1.5pt] at (1.5708,0) {$\frac{\pi}{2}$};
+                        \node[font=\Large] at (0,-2.4) {$y=\tan x$ on $\left(-\frac{\pi}{2},\frac{\pi}{2}\right)$};
+                      \end{scope}
+                    \end{tikzpicture}
+                    \end{adjustbox}
+                    ]]>
+                </latex-image>
+            </image>
+        </figure>
+
+        <definition>
+            <title>The Inverse Trigonometric Functions</title>
+            <p>
+                Each inverse trigonometric function answers the question <q>which angle in this interval has this value?</q>
+            </p>
+            <ul>
+                <li><m>\sin^{-1}(x) = \theta</m> means <m>\sin\theta = x</m> and <m>-\frac{\pi}{2} \le \theta \le \frac{\pi}{2}</m>.</li>
+                <li><m>\cos^{-1}(x) = \theta</m> means <m>\cos\theta = x</m> and <m>0 \le \theta \le \pi</m>.</li>
+                <li><m>\tan^{-1}(x) = \theta</m> means <m>\tan\theta = x</m> and <m>-\frac{\pi}{2} \lt \theta \lt \frac{\pi}{2}</m>.</li>
+                <li><m>\cot^{-1}(x) = \theta</m> means <m>\cot\theta = x</m> and <m>0 \lt \theta \lt \pi</m>.</li>
+                <li><m>\sec^{-1}(x) = \theta</m> means <m>\sec\theta = x</m> and <m>0 \le \theta \le \pi</m>, <m>\theta \neq \frac{\pi}{2}</m>.</li>
+                <li><m>\csc^{-1}(x) = \theta</m> means <m>\csc\theta = x</m> and <m>-\frac{\pi}{2} \le \theta \le \frac{\pi}{2}</m>, <m>\theta \neq 0</m>.</li>
+            </ul>
+        </definition>
+
+        <p>
+            We leave out <m>\frac{\pi}{2}</m> for secant because <m>\cos\frac{\pi}{2} = 0</m>, and we leave out <m>0</m> for cosecant because <m>\sin 0 = 0</m>. The reciprocals are undefined there.
+        </p>
+
+        <p>
+            You will also see the names <m>\arcsin x</m>, <m>\arccos x</m>, <m>\arctan x</m>, and so on. They mean exactly the same as <m>\sin^{-1}x</m>, <m>\cos^{-1}x</m>, <m>\tan^{-1}x</m>. <term>Careful:</term> once more, the <m>-1</m> is not an exponent. The reciprocal <m>\dfrac{1}{\sin x}</m> is <m>\csc x</m>, not <m>\sin^{-1}x</m>.
+        </p>
+
+        <table xml:id="table-1-4-inverse-trig">
+            <title>Domain and Range of the Inverse Trigonometric Functions</title>
+            <tabular halign="center">
+                <row bottom="major">
+                    <cell>Function</cell>
+                    <cell>Domain (the numbers we can put in)</cell>
+                    <cell>Range (the angles we can get)</cell>
+                </row>
+                <row>
+                    <cell><m>\sin^{-1}x</m></cell>
+                    <cell><m>[-1,1]</m></cell>
+                    <cell><m>\left[-\frac{\pi}{2},\frac{\pi}{2}\right]</m></cell>
+                </row>
+                <row>
+                    <cell><m>\cos^{-1}x</m></cell>
+                    <cell><m>[-1,1]</m></cell>
+                    <cell><m>[0,\pi]</m></cell>
+                </row>
+                <row>
+                    <cell><m>\tan^{-1}x</m></cell>
+                    <cell><m>(-\infty,\infty)</m></cell>
+                    <cell><m>\left(-\frac{\pi}{2},\frac{\pi}{2}\right)</m></cell>
+                </row>
+                <row>
+                    <cell><m>\cot^{-1}x</m></cell>
+                    <cell><m>(-\infty,\infty)</m></cell>
+                    <cell><m>(0,\pi)</m></cell>
+                </row>
+                <row>
+                    <cell><m>\sec^{-1}x</m></cell>
+                    <cell><m>(-\infty,-1] \cup [1,\infty)</m></cell>
+                    <cell><m>\left[0,\frac{\pi}{2}\right) \cup \left(\frac{\pi}{2},\pi\right]</m></cell>
+                </row>
+                <row>
+                    <cell><m>\csc^{-1}x</m></cell>
+                    <cell><m>(-\infty,-1] \cup [1,\infty)</m></cell>
+                    <cell><m>\left[-\frac{\pi}{2},0\right) \cup \left(0,\frac{\pi}{2}\right]</m></cell>
+                </row>
+            </tabular>
+        </table>
+
+        <p>
+            To graph each inverse, we reflect the restricted piece about the line <m>y = x</m>. Notice that the <em>vertical</em> asymptotes of tangent become <em>horizontal</em> asymptotes of <m>\tan^{-1}x</m>.
+        </p>
+
+        <figure xml:id="fig-1-4-inverse-trig-graphs">
+            <caption>The graphs of the six inverse trigonometric functions</caption>
+            <image width="100%">
+                <shortdescription>Six graphs. Inverse sine rises from (-1, negative pi over 2) to (1, pi over 2). Inverse cosine falls from (-1, pi) to (1, 0). Inverse tangent rises between the horizontal asymptotes y = negative pi over 2 and y = pi over 2. Inverse cotangent falls between the asymptotes y = pi and y = 0. Inverse secant has two pieces, from (1, 0) up toward pi over 2, and from (-1, pi) down toward pi over 2. Inverse cosecant has two pieces, from (1, pi over 2) down toward 0, and from (-1, negative pi over 2) up toward 0.</shortdescription>
+                <latex-image>
+                    <![CDATA[
+                    \begin{adjustbox}{max width=\linewidth}
+                    \begin{tikzpicture}[y=0.8cm,font=\normalsize,>=Latex]
+                      % axes: \axs{half width}{ymin}{ymax}
+                      \newcommand{\axs}[3]{\draw[->,black!60] (-#1,0)--(#1,0) node[right] {$x$}; \draw[->,black!60] (0,#2)--(0,#3) node[above] {$y$};}
+                      \newcommand{\ytk}[2]{\draw[black!60] ([xshift=-2pt]0,#1)--([xshift=2pt]0,#1); \node[left,fill=white,inner sep=1pt,xshift=-3pt] at (0,#1) {$#2$};}
+                      \newcommand{\ytkr}[2]{\draw[black!60] ([xshift=-2pt]0,#1)--([xshift=2pt]0,#1); \node[right,fill=white,inner sep=1pt,xshift=3pt] at (0,#1) {$#2$};}
+                      \newcommand{\xtk}{\foreach \t in {-1,1}{\draw[black!60] ([yshift=-2pt]\t,0)--([yshift=2pt]\t,0); \node[below,yshift=-2pt] at (\t,0) {$\t$};}}
+                      % ---- row 1 ----
+                      \begin{scope}[x=1.1cm]
+                        \axs{1.75}{-2.1}{2.2} \xtk \ytk{1.5708}{\frac{\pi}{2}} \ytk{-1.5708}{-\frac{\pi}{2}}
+                        \draw[rose,line width=1.8pt,domain=-1.5708:1.5708,samples=60,smooth,variable=\t] plot ({sin(\t r)},\t);
+                        \fill[rose] (1,1.5708) circle(2.2pt) (-1,-1.5708) circle(2.2pt);
+                        \node[font=\large] at (0,-2.85) {$y=\sin^{-1}x$};
+                      \end{scope}
+                      \begin{scope}[shift={(5.7cm,-1.25cm)},x=1.1cm]
+                        \axs{1.75}{-.5}{3.75} \xtk \ytkr{1.5708}{\frac{\pi}{2}} \ytk{3.1416}{\pi}
+                        \draw[gold,line width=1.8pt,domain=0:3.1416,samples=60,smooth,variable=\t] plot ({cos(\t r)},\t);
+                        \fill[gold] (1,0) circle(2.2pt) (-1,3.1416) circle(2.2pt);
+                        \node[font=\large] at (0,-1.28) {$y=\cos^{-1}x$};
+                      \end{scope}
+                      \begin{scope}[shift={(11.4cm,0)},x=.52cm]
+                        \axs{4.6}{-2.1}{2.2} \xtk
+                        \draw[black!55,densely dashed] (-4.3,1.5708)--(4.3,1.5708) (-4.3,-1.5708)--(4.3,-1.5708);
+                        \ytk{1.5708}{\frac{\pi}{2}} \ytk{-1.5708}{-\frac{\pi}{2}}
+                        \draw[teal!80!black,line width=1.8pt,<->,domain=-1.34:1.34,samples=70,smooth,variable=\t] plot ({tan(\t r)},\t);
+                        \node[font=\large] at (0,-2.85) {$y=\tan^{-1}x$};
+                      \end{scope}
+                      % ---- row 2 ----
+                      \begin{scope}[shift={(0,-5.7cm)},x=.52cm]
+                        \axs{4.6}{-2.1}{2.2} \xtk \ytk{1.5708}{\frac{\pi}{2}} \ytkr{-1.5708}{-\frac{\pi}{2}}
+                        \draw[rose,line width=1.8pt,->,domain=1.5708:.2443,samples=60,smooth,variable=\t] plot ({1/sin(\t r)},\t);
+                        \draw[rose,line width=1.8pt,->,domain=-1.5708:-.2443,samples=60,smooth,variable=\t] plot ({1/sin(\t r)},\t);
+                        \fill[rose] (1,1.5708) circle(2.2pt) (-1,-1.5708) circle(2.2pt);
+                        \node[font=\large] at (0,-2.85) {$y=\csc^{-1}x$};
+                      \end{scope}
+                      \begin{scope}[shift={(5.7cm,-6.95cm)},x=.52cm]
+                        \axs{4.6}{-.5}{3.75} \xtk
+                        \draw[black!55,densely dashed] (-4.3,1.5708)--(4.3,1.5708);
+                        \ytk{1.5708}{\frac{\pi}{2}} \ytkr{3.1416}{\pi}
+                        \draw[gold,line width=1.8pt,->,domain=0:1.3265,samples=60,smooth,variable=\t] plot ({1/cos(\t r)},\t);
+                        \draw[gold,line width=1.8pt,->,domain=3.1416:1.8151,samples=60,smooth,variable=\t] plot ({1/cos(\t r)},\t);
+                        \fill[gold] (1,0) circle(2.2pt) (-1,3.1416) circle(2.2pt);
+                        \node[font=\large] at (0,-1.28) {$y=\sec^{-1}x$};
+                      \end{scope}
+                      \begin{scope}[shift={(11.4cm,-6.95cm)},x=.52cm]
+                        \axs{4.6}{-.5}{3.75} \xtk
+                        \draw[black!55,densely dashed] (-4.3,3.1416)--(4.3,3.1416);
+                        \ytkr{1.5708}{\frac{\pi}{2}} \ytk{3.1416}{\pi}
+                        \draw[teal!80!black,line width=1.8pt,<->,domain=.2308:2.9108,samples=70,smooth,variable=\t] plot ({cos(\t r)/sin(\t r)},\t);
+                        \node[font=\large] at (0,-1.28) {$y=\cot^{-1}x$};
+                      \end{scope}
+                    \end{tikzpicture}
+                    \end{adjustbox}
+                    ]]>
+                </latex-image>
+            </image>
+        </figure>
+    </subsection>
+
+    <!-- ========================================================
+         EVALUATING INVERSE TRIG
+         ======================================================== -->
+
+    <subsection xml:id="evaluating-inverse-trig">
+        <title>Evaluating Inverse Trigonometric Functions</title>
+
+        <p>
+            <url href="https://youtu.be/LUpa5nPskAc?t=274">Video 1: Evaluating Inverse Sine, Inverse Cosine, and Inverse Tangent</url>
+        </p>
+        <p>
+            <url href="https://youtu.be/IikDBR6T1zQ?t=240">Video 2: Evaluating Inverse Cosecant, Inverse Secant, and Inverse Cotangent</url>
+        </p>
+
+        <algorithm>
+            <title>How to Evaluate an Inverse Trigonometric Function</title>
+            <ol marker="1.">
+                <li>Call the answer <m>\theta</m>. It is an <em>angle</em>.</li>
+                <li>Rewrite the equation without the inverse. For example, <m>\cos^{-1}(x) = \theta</m> becomes <m>\cos\theta = x</m>.</li>
+                <li>Use the unit circle to find the angle with that value <em>in the correct interval</em>.</li>
+            </ol>
+        </algorithm>
+
+        <activity>
+            <statement>
+                <p>
+                    Find the exact value of each expression, in radians.
+                </p>
+                <ol marker="a.">
+                    <li><m>\sin^{-1}\left(-\dfrac{1}{2}\right)</m></li>
+                    <li><m>\cos^{-1}\left(-\dfrac{\sqrt{3}}{2}\right)</m></li>
+                    <li><m>\sin^{-1}(2)</m></li>
+                </ol>
+            </statement>
+            <solution>
+                <ol marker="a.">
+                    <li>
+                        <p>
+                            We want <m>\sin\theta = -\frac{1}{2}</m> with <m>\theta</m> in <m>\left[-\frac{\pi}{2},\frac{\pi}{2}\right]</m>. Sine is negative, so the angle is below the <m>x</m>-axis, in Quadrant IV, with reference angle <m>\frac{\pi}{6}</m>:
+                        </p>
+                        <md>\sin^{-1}\left(-\frac{1}{2}\right) = -\frac{\pi}{6}</md>
+                        <p>
+                            <term>Common mistake:</term> answering <m>\frac{11\pi}{6}</m>. It has the correct sine, but it is not in the interval <m>\left[-\frac{\pi}{2},\frac{\pi}{2}\right]</m>.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            We want <m>\cos\theta = -\frac{\sqrt{3}}{2}</m> with <m>\theta</m> in <m>[0,\pi]</m>. Cosine is negative, so the angle is in Quadrant II, with reference angle <m>\frac{\pi}{6}</m>:
+                        </p>
+                        <md>\cos^{-1}\left(-\frac{\sqrt{3}}{2}\right) = \pi - \frac{\pi}{6} = \frac{5\pi}{6}</md>
+                    </li>
+                    <li>
+                        <p>
+                            <term>Undefined.</term> We would need <m>\sin\theta = 2</m>, but sine is never larger than <m>1</m>. The number <m>2</m> is not in the domain <m>[-1,1]</m> of <m>\sin^{-1}</m>.
+                        </p>
+                    </li>
+                </ol>
+            </solution>
+        </activity>
+
+        <activity>
+            <statement>
+                <p>
+                    Evaluate <m>\sec^{-1}\big(-\sqrt{2}\big)</m>. Give an exact answer in radians.
+                </p>
+            </statement>
+            <solution>
+                <p>
+                    Set <m>\sec^{-1}\big(-\sqrt{2}\big) = \theta</m>, where <m>\theta</m> is in <m>[0,\pi]</m>, because we restricted secant to that interval. Then
+                </p>
+                <md>\sec\theta = -\sqrt{2}.</md>
+                <p>
+                    The unit circle does not show secant directly, but <m>\sec\theta = \frac{1}{\cos\theta}</m>. So we take the reciprocal of both sides:
+                </p>
+                <md>\cos\theta = \frac{1}{-\sqrt{2}} = -\frac{\sqrt{2}}{2}</md>
+                <p>
+                    From the unit circle, the angle in <m>[0,\pi]</m> with this cosine is <m>\theta = \frac{3\pi}{4}</m>. Therefore <m>\sec^{-1}\big(-\sqrt{2}\big) = \dfrac{3\pi}{4}</m>.
+                </p>
+            </solution>
+        </activity>
+
+        <p>
+            Sometimes there is a composition. As always, we work from the <em>inside out</em>.
+        </p>
+
+        <activity>
+            <statement>
+                <p>
+                    Find the exact value of <m>\sin\big(\tan^{-1}(-1)\big)</m>.
+                </p>
+            </statement>
+            <solution>
+                <p>
+                    <term>Inside first.</term> Set <m>\tan^{-1}(-1) = \theta</m>, where <m>\theta</m> is in <m>\left(-\frac{\pi}{2},\frac{\pi}{2}\right)</m>. Then <m>\tan\theta = -1</m>, and from the unit circle <m>\theta = -\frac{\pi}{4}</m>.
+                </p>
+                <p>
+                    <term>Then the outside:</term>
+                </p>
+                <md>\sin\big(\tan^{-1}(-1)\big) = \sin\left(-\frac{\pi}{4}\right) = -\frac{\sqrt{2}}{2}</md>
+                <p>
+                    Notice that the final answer is a <em>number</em> (a sine), not an angle.
+                </p>
+            </solution>
+        </activity>
+
+        <p>
+            What happens if we apply an inverse trigonometric function to its own function? The rule <m>f^{-1}\big(f(x)\big) = x</m> is only true for <m>x</m> in the <em>restricted</em> domain. In the interactive below, move the point along the curve. The horizontal line finds the point on the <em>thick</em> piece with the same height, and that is the angle that the inverse gives back.
+        </p>
+
+        <!-- Interactive: assets/interactives/inverse-trig.html (self-contained HTML/JS) -->
+        <figure xml:id="fig-1-4-inverse-trig-interactive">
+            <caption>Interactive: which angle does the inverse give back?</caption>
+            <interactive xml:id="interactive-inverse-trig" iframe="interactives/inverse-trig.html" width="100%" aspect="4:3">
+                <shortdescription>The graph of sine, cosine, or tangent from negative 2 pi to 2 pi, with the restricted piece drawn thick. A draggable point on the graph has a horizontal line through it, which meets the thick piece at the angle that the inverse function gives back. The exact values are shown below the graph.</shortdescription>
+            </interactive>
+        </figure>
+
+        <activity>
+            <statement>
+                <p>
+                    Evaluate <m>\cot^{-1}\left(\cot\left(\dfrac{7\pi}{6}\right)\right)</m>. Give an exact answer in radians.
+                </p>
+            </statement>
+            <solution>
+                <p>
+                    The answer is <em>not</em> <m>\frac{7\pi}{6}</m>, because <m>\frac{7\pi}{6}</m> is not in the interval <m>(0,\pi)</m>. We start inside. From the unit circle, with <m>\frac{7\pi}{6}</m> in Quadrant III:
+                </p>
+                <md>\cot\left(\frac{7\pi}{6}\right) = \frac{\cos\left(\frac{7\pi}{6}\right)}{\sin\left(\frac{7\pi}{6}\right)} = \frac{-\sqrt{3}/\cancel{2}}{-1/\cancel{2}} = \frac{-\sqrt{3}}{-1} = \sqrt{3}</md>
+                <p>
+                    Now we need <m>\cot^{-1}\big(\sqrt{3}\big) = \theta</m>, that is, <m>\cot\theta = \sqrt{3}</m> with <m>\theta</m> in <m>(0,\pi)</m>. From the unit circle, <m>\theta = \frac{\pi}{6}</m>. Therefore
+                </p>
+                <md>\cot^{-1}\left(\cot\left(\frac{7\pi}{6}\right)\right) = \frac{\pi}{6}.</md>
+            </solution>
+        </activity>
+
+        <p>
+            If the angle is not a special one, we do not need to know it. We can draw a right triangle.
+        </p>
+
+        <activity>
+            <statement>
+                <p>
+                    Find each expression without a calculator.
+                </p>
+                <ol marker="a.">
+                    <li><m>\cos\left(\sin^{-1}\left(\dfrac{3}{5}\right)\right)</m></li>
+                    <li><m>\cos\big(\sin^{-1}(x)\big)</m>, for <m>-1 \lt x \lt 1</m></li>
+                </ol>
+            </statement>
+            <solution>
+                <p>
+                    In both parts, call the inside angle <m>\theta</m>. We know its sine, which is <m>\frac{\text{opposite}}{\text{hypotenuse}}</m>, and the Pythagorean Theorem gives the missing side.
+                </p>
+                <figure xml:id="fig-1-4-triangles">
+                    <caption>Left: <m>\sin\theta = \frac{3}{5}</m>. Right: <m>\sin\theta = x = \frac{x}{1}</m></caption>
+                    <image width="75%">
+                        <shortdescription>Two right triangles with the angle theta at the lower left. The first has opposite side 3, hypotenuse 5, and adjacent side 4. The second has opposite side x, hypotenuse 1, and adjacent side square root of 1 minus x squared.</shortdescription>
+                        <latex-image>
+                            <![CDATA[
+                            \begin{adjustbox}{max width=\linewidth}
+                            \begin{tikzpicture}[scale=.8,font=\small]
+                              \foreach \sh/\op/\hy/\ad in {0/3/5/4,7/x/1/{\sqrt{1-x^2}}}{
+                              \begin{scope}[shift={(\sh,0)}]
+                                \draw[navy,line width=1.6pt,fill=teal!6] (0,0)--(4,0)--(4,3)--cycle;
+                                \draw[black!60] (3.7,0)--(3.7,.3)--(4,.3);
+                                \draw[teal,line width=1.2pt] (.8,0) arc[start angle=0,end angle=36.87,radius=.8];
+                                \node[teal] at (18:1.15) {$\theta$};
+                                \node[rose,right] at (4,1.5) {$\op$};
+                                \node[above left] at (2,1.5) {$\hy$};
+                                \node[gold,below] at (2,0) {$\ad$};
+                              \end{scope}}
+                            \end{tikzpicture}
+                            \end{adjustbox}
+                            ]]>
+                        </latex-image>
+                    </image>
+                </figure>
+                <ol marker="a.">
+                    <li>
+                        <p>
+                            The adjacent side is <m>\sqrt{5^2 - 3^2} = \sqrt{16} = 4</m>, so
+                        </p>
+                        <md>\cos\left(\sin^{-1}\left(\frac{3}{5}\right)\right) = \cos\theta = \frac{\text{adjacent}}{\text{hypotenuse}} = \frac{4}{5}.</md>
+                    </li>
+                    <li>
+                        <p>
+                            The adjacent side is <m>\sqrt{1^2 - x^2} = \sqrt{1 - x^2}</m>, so
+                        </p>
+                        <md>\cos\big(\sin^{-1}(x)\big) = \frac{\sqrt{1 - x^2}}{1} = \sqrt{1 - x^2}.</md>
+                        <p>
+                            This is also correct when <m>x</m> is negative or zero: then <m>\theta</m> is in <m>\left(-\frac{\pi}{2}, 0\right]</m>, where cosine is still positive.
+                        </p>
+                    </li>
+                </ol>
+            </solution>
+        </activity>
+
+        <p>
+            Inverse functions will come back many times. In Section 1.5 we will meet the logarithm, which is the inverse of the exponential function. In Section 3.7 we will find the derivatives of inverse functions, and there we will use the formula <m>\cos\big(\sin^{-1}(x)\big) = \sqrt{1-x^2}</m> from the last example. In Section 5.7 the inverse trigonometric functions will appear as the answers to integrals.
+        </p>
+    </subsection>
+
+</section>

@@ -1,0 +1,288 @@
+% ============================================================
+% Worksheet 1.4 : Inverse Functions  (MATH 1850 Calculus I)
+% Student version.  For the solutions, compile worksheet1-4-solutions.tex
+% Compile with:  tectonic worksheet1-4.tex
+% ============================================================
+\documentclass[11pt]{article}
+\usepackage{calcws}
+\usepackage{cancel}   % \cancel{...} draws a slash through a common factor
+
+\wsnumber{1.4}
+\wstitle{Inverse Functions}
+\wssection{OpenStax Calculus Volume 1, Section 1.4}
+
+% small graph for the horizontal line test: \smallgraph{label}{curve}{solution marks}
+\newcommand{\smallgraph}[3]{%
+  \begin{tikzpicture}[x=0.44cm,y=0.44cm,step=1,baseline=0pt]
+    \gridplane{-4}{4}{-4}{4}
+    #2
+    \ifsolutions #3\fi
+    \node[font=\small] at (0,-5.4) {#1};
+  \end{tikzpicture}}
+
+\begin{document}
+\makewsheader
+
+\begin{goals}
+Decide whether a function is one-to-one; check that two functions are inverses; find an inverse algebraically;
+graph an inverse by reflecting about the line $y=x$; restrict a domain so that an inverse exists; and evaluate
+the inverse trigonometric functions.
+\end{goals}
+
+\begin{keyconcepts}
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt]
+  \item \textbf{One-to-one:} different inputs always have different outputs. \textbf{Horizontal line test:} no horizontal line
+        crosses the graph more than once.
+  \item \textbf{Inverse:} $f^{-1}(b)=a$ means $f(a)=b$. Also $f\big(f^{-1}(x)\big)=x$ and $f^{-1}\big(f(x)\big)=x$.
+        \ The $-1$ is \emph{not} an exponent.
+  \item \textbf{Domain and range switch:} the domain of $f^{-1}$ is the range of $f$, and the range of $f^{-1}$ is the domain of $f$.
+  \item \textbf{To find $f^{-1}$:} write $y=f(x)$, switch $x$ and $y$, solve for $y$, and replace $y$ with $f^{-1}(x)$.
+  \item \textbf{Graph:} reflect the graph of $f$ about the line $y=x$. The point $(a,b)$ goes to $(b,a)$.
+  \item \textbf{Inverse trigonometric functions} give back an angle in a fixed interval:\\[3pt]
+        \renewcommand{\arraystretch}{1.4}%
+        \begin{tabular}{|c|c|c|c|c|c|}\hline
+          \rowcolor{navy!10}$\sin^{-1}x$ & $\cos^{-1}x$ & $\tan^{-1}x$ & $\cot^{-1}x$ & $\sec^{-1}x$ & $\csc^{-1}x$\\\hline
+          $\left[-\frac\pi2,\frac\pi2\right]$ & $[0,\pi]$ & $\left(-\frac\pi2,\frac\pi2\right)$ & $(0,\pi)$ &
+          $[0,\pi]$, not $\frac\pi2$ & $\left[-\frac\pi2,\frac\pi2\right]$, not $0$\\\hline
+        \end{tabular}
+\end{enumerate}
+\end{keyconcepts}
+
+% ============================================================
+\wspart{One-to-One Functions and Inverses}
+% ============================================================
+\problem[The horizontal line test]
+Decide whether each function is one-to-one. If it is not, draw a horizontal line that shows why.
+
+\begin{center}
+\smallgraph{\textbf{(a)}}
+  {\draw[navy,line width=1.3pt,<->] (-4,3)--(0,-1)--(4,3);}
+  {\draw[rose,line width=1pt,dashed] (-4,1)--(4,1); \fill[rose] (-2,1) circle(2.4pt) (2,1) circle(2.4pt);}\hfill
+\smallgraph{\textbf{(b)}}
+  {\draw[navy,line width=1.3pt,<->,domain=-2.5:2.5,samples=60,smooth] plot (\x,{-\x*\x*\x/4});}{}\hfill
+\smallgraph{\textbf{(c)}}
+  {\draw[navy,line width=1.3pt,<->,domain=-2.85:2.85,samples=80,smooth] plot (\x,{(\x*\x*\x-4*\x)/3});}
+  {\draw[rose,line width=1pt,dashed] (-4,0)--(4,0); \fill[rose] (-2,0) circle(2.4pt) (0,0) circle(2.4pt) (2,0) circle(2.4pt);}
+\end{center}
+\begin{solution}{0.7in}
+(a) \textbf{Not one-to-one.} For example, the line $y=1$ crosses the graph twice, at $x=-2$ and $x=2$.
+
+(b) \textbf{One-to-one.} The graph is always going down, so every horizontal line crosses it only once.
+
+(c) \textbf{Not one-to-one.} The line $y=0$ (the $x$-axis) crosses the graph three times, at $x=-2$, $x=0$, and $x=2$.
+\end{solution}
+
+\newpage
+\problem[Reading an inverse from a table]
+The function $f$ is one-to-one. Some of its values are in the table.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|>{\columncolor{navy!10}}c|c|c|c|c|c|}\hline
+$x$ & $-1$ & $0$ & $2$ & $4$ & $7$\\\hline
+$f(x)$ & $6$ & $4$ & $-1$ & $2$ & $0$\\\hline
+\end{tabular}
+\end{center}
+Find each value.
+\begin{parts}(4)
+  \item $f(4)$
+  \item $f^{-1}(4)$
+  \item $f^{-1}(-1)$
+  \item $f^{-1}\big(f(7)\big)$
+\end{parts}
+\begin{solution}{1.0in}
+(a) $f(4)=2$; here $4$ is an \emph{input}. \quad
+(b) $f^{-1}(4)=0$, because $f(0)=4$; here $4$ is an \emph{output} of $f$. \quad
+(c) $f^{-1}(-1)=2$, because $f(2)=-1$. \quad
+(d) $f^{-1}\big(f(7)\big)=7$, because the inverse undoes $f$.
+\end{solution}
+
+\problem[Checking inverses]
+Use both compositions to decide whether $f$ and $g$ are inverses of each other.
+\begin{parts}(2)
+  \item $f(x)=3x-6$, \quad $g(x)=\dfrac{x}{3}+2$
+  \item $f(x)=2x+8$, \quad $g(x)=\dfrac{x}{2}-8$
+\end{parts}
+\begin{solution}{2.5in}
+(a) $(f\circ g)(x)=3\left(\dfrac{x}{3}+2\right)-6=\dfrac{\cancel{3}x}{\cancel{3}}+6-6=x$, \ and \
+$(g\circ f)(x)=\dfrac{3x-6}{3}+2=\dfrac{\cancel{3}(x-2)}{\cancel{3}}+2=x$.\\[3pt]
+Both compositions give $x$, so \textbf{yes}, $g=f^{-1}$.
+
+\medskip
+(b) $(f\circ g)(x)=2\left(\dfrac{x}{2}-8\right)+8=x-16+8=x-8$.\\[3pt]
+This is not $x$, so \textbf{no}, they are not inverses. (The inverse of $f$ is $\frac{x-8}{2}=\frac{x}{2}-4$.)
+\end{solution}
+
+% ============================================================
+\newpage
+\wspart{Finding and Graphing Inverses}
+% ============================================================
+\problem[Finding the inverse]
+Find $f^{-1}(x)$. Each function is one-to-one.
+\begin{parts}(3)
+  \item $f(x)=5-2x$
+  \item $f(x)=x^3+4$
+  \item $f(x)=\dfrac{2x+1}{x-3}$
+\end{parts}
+\begin{solution}{4.1in}
+In each part we switch $x$ and $y$ and solve for $y$.
+
+(a) $x=5-2y\ \Longrightarrow\ 2y=5-x\ \Longrightarrow\ y=\dfrac{5-x}{2}$. \ So $f^{-1}(x)=\dfrac{5-x}{2}$.
+
+\medskip
+(b) $x=y^3+4\ \Longrightarrow\ y^3=x-4\ \Longrightarrow\ y=\sqrt[3]{x-4}$. \ So $f^{-1}(x)=\sqrt[3]{x-4}$.
+
+\medskip
+(c) We multiply by the denominator, collect the terms with $y$ on one side, and factor out $y$:
+\begin{align*}
+x=\frac{2y+1}{y-3}\ &\Longrightarrow\ x(y-3)=2y+1\ \Longrightarrow\ xy-3x=2y+1\\
+&\Longrightarrow\ xy-2y=3x+1\ \Longrightarrow\ y(x-2)=3x+1\ \Longrightarrow\ y=\frac{3x+1}{x-2}.
+\end{align*}
+So $f^{-1}(x)=\dfrac{3x+1}{x-2}$. \ Check: $f(4)=\frac{9}{1}=9$ and $f^{-1}(9)=\frac{28}{7}=4$. \checkmark
+\end{solution}
+
+\problem[Domain and range]
+Use your answer to Problem 4(c). Find the domain and the range of $f(x)=\dfrac{2x+1}{x-3}$.
+\begin{solution}{1.3in}
+The denominator of $f$ cannot be zero, so $x\neq3$: the domain of $f$ is $(-\infty,3)\cup(3,\infty)$.
+The range of $f$ is the domain of $f^{-1}(x)=\dfrac{3x+1}{x-2}$, where $x\neq2$: the range of $f$ is $(-\infty,2)\cup(2,\infty)$.
+\end{solution}
+
+\newpage
+\problem[Graphing the inverse]
+\begin{minipage}[t]{0.5\linewidth}
+\vspace{0pt}
+The graph of $f$ is made of two line segments.
+\begin{enumerate}[label=\textbf{(\alph*)},leftmargin=2em,itemsep=4pt]
+  \item Draw the line $y=x$ and sketch the graph of $f^{-1}$ on the same axes.
+  \item Find $f^{-1}(2)$ and $f^{-1}(-2)$.
+  \item Give the domain and the range of $f^{-1}$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\linewidth}
+\vspace{0pt}\centering
+\begin{tikzpicture}[x=0.52cm,y=0.52cm,step=1]
+  \gridplane{-5}{5}{-5}{5}
+  \draw[navy,line width=1.4pt] (-4,-2)--(-1,0)--(3,2);
+  \fill[navy] (-4,-2) circle(2.4pt) (-1,0) circle(2.4pt) (3,2) circle(2.4pt);
+  \node[navy,font=\small,fill=white,inner sep=1pt] at (-2.6,-1.75) {$f$};
+  \ifsolutions
+    \draw[gold,line width=1pt,dashed] (-5,-5)--(5,5);
+    \draw[rose,line width=1.4pt] (-2,-4)--(0,-1)--(2,3);
+    \fill[rose] (-2,-4) circle(2.4pt) (0,-1) circle(2.4pt) (2,3) circle(2.4pt);
+    \node[rose,font=\small,fill=white,inner sep=1pt] at (.75,-2.7) {$f^{-1}$};
+    \node[gold,font=\scriptsize,fill=white,inner sep=1pt] at (3.4,4.6) {$y=x$};
+  \fi
+\end{tikzpicture}
+\end{minipage}
+\begin{solution}{0.8in}
+(a) Switch the coordinates: $(-4,-2)\to(-2,-4)$, \ $(-1,0)\to(0,-1)$, \ $(3,2)\to(2,3)$. Then connect the new points.
+\ (b) $f^{-1}(2)=3$ because $f(3)=2$, and $f^{-1}(-2)=-4$ because $f(-4)=-2$.
+\ (c) They switch: the domain of $f^{-1}$ is $[-2,2]$ (the range of $f$), and the range of $f^{-1}$ is $[-4,3]$ (the domain of $f$).
+\end{solution}
+
+\problem[Restricting the domain]
+Let $f(x)=(x-3)^2+1$.
+\begin{enumerate}[label=\textbf{(\alph*)},leftmargin=2em,itemsep=3pt]
+  \item Explain why $f$ has no inverse on $(-\infty,\infty)$.
+  \item Restrict the domain to $x\ge3$ and find $f^{-1}(x)$. Give the domain and the range of $f^{-1}$.
+\end{enumerate}
+\begin{solution}{3.0in}
+(a) It is not one-to-one. For example, $f(2)=2$ and $f(4)=2$, so the output $2$ comes from two inputs.
+
+\medskip
+(b) Switch and solve: $x=(y-3)^2+1\ \Longrightarrow\ (y-3)^2=x-1\ \Longrightarrow\ y-3=\pm\sqrt{x-1}$.
+The outputs of $f^{-1}$ are the inputs of $f$, so $y\ge3$. Then $y-3\ge0$ and we choose the positive root:
+\[f^{-1}(x)=3+\sqrt{x-1}.\]
+Its domain is $[1,\infty)$ and its range is $[3,\infty)$.
+\end{solution}
+
+% ============================================================
+\newpage
+\wspart{Inverse Trigonometric Functions}
+% ============================================================
+\problem[Exact values]
+Find the exact value of each expression, in radians.
+\begin{parts}(3)
+  \item $\sin^{-1}\left(-\dfrac{\sqrt2}{2}\right)$
+  \item $\cos^{-1}\left(-\dfrac12\right)$
+  \item $\tan^{-1}\big(\sqrt3\big)$
+  \item $\sec^{-1}(2)$
+  \item $\csc^{-1}(-2)$
+  \item $\cot^{-1}(-1)$
+\end{parts}
+\begin{solution}{2.7in}
+(a) $\sin\theta=-\frac{\sqrt2}2$ with $\theta$ in $\left[-\frac\pi2,\frac\pi2\right]$: \ $\theta=-\dfrac\pi4$.
+
+(b) $\cos\theta=-\frac12$ with $\theta$ in $[0,\pi]$, so Quadrant II: \ $\theta=\pi-\frac\pi3=\dfrac{2\pi}3$.
+
+(c) $\tan\theta=\sqrt3$ with $\theta$ in $\left(-\frac\pi2,\frac\pi2\right)$: \ $\theta=\dfrac\pi3$.
+
+(d) $\sec\theta=2$ means $\cos\theta=\frac12$, with $\theta$ in $[0,\pi]$: \ $\theta=\dfrac\pi3$.
+
+(e) $\csc\theta=-2$ means $\sin\theta=-\frac12$, with $\theta$ in $\left[-\frac\pi2,\frac\pi2\right]$: \ $\theta=-\dfrac\pi6$.
+
+(f) $\cot\theta=-1$ with $\theta$ in $(0,\pi)$, so Quadrant II: \ $\theta=\dfrac{3\pi}4$.
+\end{solution}
+
+\problem[Compositions]
+Find the exact value. Work from the inside out.
+\begin{parts}(2)
+  \item $\cos\left(\sin^{-1}\left(-\dfrac12\right)\right)$
+  \item $\cos^{-1}\left(\cos\left(\dfrac{5\pi}3\right)\right)$
+  \item $\sin^{-1}\left(\sin\left(\dfrac{2\pi}5\right)\right)$
+  \item $\sin\left(\cos^{-1}\left(\dfrac8{17}\right)\right)$
+\end{parts}
+\begin{solution}{3.0in}
+(a) $\sin^{-1}\left(-\frac12\right)=-\frac\pi6$, so we get $\cos\left(-\frac\pi6\right)=\dfrac{\sqrt3}2$.
+
+\medskip
+(b) $\frac{5\pi}3$ is not in $[0,\pi]$, so the answer is not $\frac{5\pi}3$. We have $\cos\left(\frac{5\pi}3\right)=\frac12$, and $\cos^{-1}\left(\frac12\right)=\dfrac\pi3$.
+
+\medskip
+(c) $\frac{2\pi}5$ \emph{is} in $\left[-\frac\pi2,\frac\pi2\right]$, because $\frac25<\frac12$. So the inverse gives back the same angle: $\dfrac{2\pi}5$.
+
+\medskip
+(d) Let $\theta=\cos^{-1}\left(\frac8{17}\right)$. In a right triangle with adjacent side $8$ and hypotenuse $17$, the opposite side is
+$\sqrt{17^2-8^2}=\sqrt{225}=15$. So $\sin\theta=\dfrac{15}{17}$.
+\end{solution}
+
+\newpage
+\problem[Calculus preview: the slope of an inverse]
+\begin{enumerate}[label=\textbf{(\alph*)},leftmargin=2em,itemsep=4pt]
+  \item Find the inverse of $f(x)=4x-3$. What is the slope of the line $y=f(x)$? What is the slope of the line $y=f^{-1}(x)$?
+  \item Now find the inverse of $f(x)=mx+b$, where $m\neq0$. How are the two slopes related?
+  \item Why do we need $m\neq0$?
+\end{enumerate}
+\begin{solution}{4.2in}
+(a) $x=4y-3\ \Longrightarrow\ y=\dfrac{x+3}4$, so $f^{-1}(x)=\dfrac14x+\dfrac34$. The slope of $f$ is $4$ and the slope of $f^{-1}$ is $\dfrac14$.
+
+\medskip
+(b) $x=my+b\ \Longrightarrow\ my=x-b\ \Longrightarrow\ y=\dfrac{x-b}m$, so $f^{-1}(x)=\dfrac1m\,x-\dfrac bm$.
+The slopes are \textbf{reciprocals}: $m$ and $\dfrac1m$.
+
+\medskip
+(c) If $m=0$, then $f(x)=b$ is a constant function. It is not one-to-one, so it has no inverse. (Also, we cannot divide by $0$.)
+
+\medskip
+In Section 3.7 we will see that the same idea works for curves: the slope of $f^{-1}$ at the point $(b,a)$ is the reciprocal of the slope of
+$f$ at the point $(a,b)$.
+\end{solution}
+
+% ============================================================
+\begin{answerkey}
+\ans{1.} (a) not one-to-one; for example, $y=1$ crosses it twice \ (b) one-to-one \ (c) not one-to-one; $y=0$ crosses it three times
+\ans{2.} (a) $2$ \ (b) $0$ \ (c) $2$ \ (d) $7$
+\ans{3.} (a) yes \ (b) no; $(f\circ g)(x)=x-8$
+\ans{4.} (a) $f^{-1}(x)=\frac{5-x}2$ \ (b) $f^{-1}(x)=\sqrt[3]{x-4}$ \ (c) $f^{-1}(x)=\frac{3x+1}{x-2}$
+\ans{5.} domain $(-\infty,3)\cup(3,\infty)$; range $(-\infty,2)\cup(2,\infty)$
+\ans{6.} (a) segments from $(-2,-4)$ to $(0,-1)$ and from $(0,-1)$ to $(2,3)$ \ (b) $f^{-1}(2)=3$, $f^{-1}(-2)=-4$
+  \ (c) domain $[-2,2]$, range $[-4,3]$
+\ans{7.} (a) not one-to-one; for example, $f(2)=f(4)=2$ \ (b) $f^{-1}(x)=3+\sqrt{x-1}$, domain $[1,\infty)$, range $[3,\infty)$
+\ans{8.} (a) $-\frac\pi4$ \ (b) $\frac{2\pi}3$ \ (c) $\frac\pi3$ \ (d) $\frac\pi3$ \ (e) $-\frac\pi6$ \ (f) $\frac{3\pi}4$
+\ans{9.} (a) $\frac{\sqrt3}2$ \ (b) $\frac\pi3$ \ (c) $\frac{2\pi}5$ \ (d) $\frac{15}{17}$
+\ans{10.} (a) $f^{-1}(x)=\frac{x+3}4$; slopes $4$ and $\frac14$ \ (b) $f^{-1}(x)=\frac{x-b}m$; the slopes are reciprocals, $m$ and $\frac1m$
+  \ (c) if $m=0$, $f$ is constant, so it is not one-to-one
+\end{answerkey}
+
+\end{document}
