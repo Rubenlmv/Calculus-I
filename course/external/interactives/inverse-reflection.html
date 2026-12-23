@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reflecting a graph about the line y = x</title>
+<!--
+  Interactive for Calculus I, Section 1.4 (Inverse Functions: graphing the inverse).
+  Self-contained: no libraries, no network. Embedded with
+  <interactive iframe="interactives/inverse-reflection.html"> in section1-4.ptx.
+  Colors match the TikZ figures: f = teal, reflection = rose, line y = x = gold.
+-->
+<style>
+  :root {
+    --bg: #ffffff; --panel: #f7f9fc; --ink: #071b35; --muted: #42536b;
+    --line: #d7e0eb; --grid: #e8edf3; --axis: #7f8ea1;
+    --f: #187E87; --g: #B63F4C; --mir: #B76D16; --gold: #ffda00;
+    --btn: #071b35; --btn-ink: #ffffff; --chip: #eef2f7;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b1422; --panel: #13213a; --ink: #e6ebf2; --muted: #a9b6c8;
+    --line: #24375a; --grid: #182843; --axis: #5f7190;
+    --f: #4fc3cc; --g: #f07c8a; --mir: #f0b45a;
+    --btn: #ffda00; --btn-ink: #071b35; --chip: #16253d;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+    font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .wrap { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); height: 100%; min-height: 0; }
+  .stage { min-width: 0; min-height: 0; }
+  svg { width: 100%; height: 100%; display: block; touch-action: none; user-select: none; cursor: pointer; }
+  .panel { background: var(--panel); border-left: 1px solid var(--line); padding: 10px 14px;
+    display: flex; flex-direction: column; gap: 9px; overflow-y: auto; font-size: 14px; }
+  .label { font-family: ui-monospace, "IBM Plex Mono", Menlo, Consolas, monospace;
+    font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  select, button { font: inherit; font-size: 13.5px; font-weight: 600; width: 100%; border: 1px solid var(--line);
+    border-radius: 10px; padding: 6px 10px; background: var(--bg); color: var(--ink); cursor: pointer; }
+  button { background: var(--btn); color: var(--btn-ink); border-color: var(--btn); }
+  input[type=range] { width: 100%; height: 22px; margin: 0; accent-color: var(--g); }
+  select:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .chip { font-family: Georgia, "Times New Roman", serif; font-size: 16.5px; background: var(--chip);
+    border: 1px solid var(--line); border-radius: 8px; padding: 3px 10px; margin-top: 4px; }
+  .cf { color: var(--f); } .cg { color: var(--g); }
+  .note { font-size: 13px; line-height: 1.45; color: var(--muted); }
+  .note.bad { color: var(--g); font-weight: 600; }
+  .handle:focus { outline: none; }
+  .handle:focus-visible .ring { stroke-width: .16; }
+  @media (max-width: 560px) {
+    .wrap { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+    .panel { border-left: 0; border-top: 1px solid var(--line); padding: 6px 8px; gap: 4px; }
+    .label { display: none; } .note { font-size: 11.5px; }
+    select, button { padding: 3px 8px; font-size: 12px; }
+    .chip { font-size: 13px; padding: 1px 8px; margin-top: 2px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stage">
+    <svg id="svg" viewBox="-5.7 -5.7 11.4 11.4" role="application"
+         aria-label="Coordinate plane with the graph of f, the line y = x, and the reflected graph.">
+      <defs><clipPath id="clip"><rect x="-5" y="-5" width="10" height="10"/></clipPath></defs>
+      <g id="grid" font-size=".34" fill="var(--muted)"></g>
+      <g clip-path="url(#clip)">
+        <line x1="-5" y1="5" x2="5" y2="-5" stroke="var(--mir)" stroke-width=".055" stroke-dasharray=".2 .14"/>
+        <path id="pf" fill="none" stroke="var(--f)" stroke-width=".1" stroke-linecap="round" stroke-linejoin="round"/>
+        <path id="pg" fill="none" stroke="var(--g)" stroke-width=".1" stroke-linecap="round" stroke-linejoin="round"/>
+        <line id="vl" y1="-5" y2="5" stroke="var(--g)" stroke-width=".05" stroke-dasharray=".12 .1"/>
+      </g>
+      <text x="5.05" y="-5.15" font-size=".38" fill="var(--mir)" text-anchor="middle">y = x</text>
+      <line id="link" stroke="var(--muted)" stroke-width=".045" stroke-dasharray=".08 .1"/>
+      <circle id="q2" r=".13" fill="var(--g)"/>
+      <circle id="q" r=".15" fill="var(--g)"/>
+      <g id="handle" class="handle" tabindex="0" role="slider" aria-label="Input a of the point on the graph of f" style="cursor: grab">
+        <circle r=".5" fill="transparent"/>
+        <circle class="ring" r=".25" fill="none" stroke="var(--gold)" stroke-width=".08"/>
+        <circle r=".15" fill="var(--f)"/>
+      </g>
+    </svg>
+  </div>
+  <div class="panel">
+    <div>
+      <label class="label" for="fn">Function f</label>
+      <select id="fn"></select>
+    </div>
+    <div>
+      <button id="go">Reflect</button>
+      <input id="t" type="range" min="0" max="100" value="0" aria-label="How far the graph is turned about the line y = x">
+    </div>
+    <div>
+      <div class="label">Point and its mirror image</div>
+      <div class="chip cf" id="rf"></div>
+      <div class="chip cg" id="rg"></div>
+    </div>
+    <div class="note" id="note" aria-live="polite"></div>
+  </div>
+</div>
+<script>
+(function () {
+  // Dark mode: follow the PreTeXt page that embeds us (same origin), else the OS.
+  function syncTheme() {
+    let dark = false;
+    try { dark = window.parent.document.documentElement.classList.contains('dark-mode'); }
+    catch (e) { dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches; }
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  }
+  syncTheme();
+  try {
+    new MutationObserver(syncTheme).observe(window.parent.document.documentElement,
+      { attributes: true, attributeFilter: ['class'] });
+  } catch (e) {}
+
+  const $ = id => document.getElementById(id);
+  const set = (el, a) => { for (const k in a) el.setAttribute(k, a[k]); };
+  // dom: inputs we draw;  one: is f one-to-one?
+  const FNS = [
+    { name: 'x³/8',               f: x => x * x * x / 8, dom: [-3.4, 3.4], a: 2, one: true, inv: '2∛x' },
+    { name: '½x + 2',             f: x => x / 2 + 2,     dom: [-5, 5],     a: 2, one: true, inv: '2x − 4' },
+    { name: '√x',                 f: x => Math.sqrt(x),  dom: [0, 5],      a: 4, one: true, inv: 'x², for x ≥ 0' },
+    { name: 'x², for x ≥ 0',      f: x => x * x,         dom: [0, 2.23],   a: 2, one: true, inv: '√x' },
+    { name: 'x², all real numbers', f: x => x * x,       dom: [-2.23, 2.23], a: 2, one: false }
+  ];
+  $('fn').innerHTML = FNS.map((o, i) => `<option value="${i}">f(x) = ${o.name}</option>`).join('');
+
+  let g = '';
+  for (let i = -5; i <= 5; i++) g += `<path d="M${i} -5V5M-5 ${i}H5" stroke="var(--grid)" stroke-width=".03"/>`;
+  g += `<path d="M-5.2 0H5.2M0 -5.2V5.2" stroke="var(--axis)" stroke-width=".05"/>`;
+  for (const i of [-4, -2, 2, 4]) g += `<text x="${i}" y=".45" text-anchor="middle">${String(i).replace('-', '−')}</text>
+      <text x="-.16" y="${-i + .12}" text-anchor="end">${String(i).replace('-', '−')}</text>`;
+  g += `<text x="5.4" y=".12" font-style="italic" text-anchor="middle">x</text><text x="0" y="-5.32" font-style="italic" text-anchor="middle">y</text>`;
+  $('grid').innerHTML = g;
+
+  let k = 0, a = 2, t = 0, raf = 0;
+  // Turn the plane about the line y = x: the part of (x,y) along the line stays, the part across it is multiplied by cos(pi t).
+  const turn = (x, y) => { const s = (x + y) / 2, d = (x - y) / 2 * Math.cos(Math.PI * t); return [s + d, s - d]; };
+  function path(map) {
+    const { f, dom } = FNS[k], N = 160; let d = '';
+    for (let i = 0; i <= N; i++) {
+      const x = dom[0] + (dom[1] - dom[0]) * i / N, [u, v] = map(x, f(x));
+      d += (i ? 'L' : 'M') + u.toFixed(3) + ' ' + (-v).toFixed(3);
+    }
+    return d;
+  }
+  const num = v => String(+(Math.abs(v) < 5e-3 ? 0 : v).toFixed(2)).replace('-', '−');
+  function draw() {
+    const o = FNS[k], b = o.f(a), done = t >= .999, [u, v] = turn(a, b);
+    $('pf').setAttribute('d', path((x, y) => [x, y]));
+    $('pg').setAttribute('d', path(turn)); $('pg').style.display = t > 0 ? '' : 'none';
+    set($('handle'), { transform: `translate(${a} ${-b})`, 'aria-valuemin': o.dom[0], 'aria-valuemax': o.dom[1], 'aria-valuenow': a,
+      'aria-valuetext': `point ${num(a)}, ${num(b)}; mirror image ${num(b)}, ${num(a)}` });
+    set($('q'), { cx: u, cy: -v }); $('q').style.display = t > 0 ? '' : 'none';
+    set($('link'), { x1: a, y1: -b, x2: u, y2: -v });
+    const fail = done && !o.one && Math.abs(a) > .02;
+    set($('vl'), { x1: b, x2: b }); $('vl').style.display = fail ? '' : 'none';
+    set($('q2'), { cx: b, cy: a }); $('q2').style.display = fail ? '' : 'none';
+    $('rf').innerHTML = `<i>f</i>(${num(a)}) = ${num(b)} &nbsp;→&nbsp; (${num(a)}, ${num(b)})`;
+    $('rg').innerHTML = !done ? 'Mirror image: press Reflect'
+      : o.one ? `<i>f</i><sup>−1</sup>(${num(b)}) = ${num(a)} &nbsp;→&nbsp; (${num(b)}, ${num(a)})` : `Mirror image: (${num(b)}, ${num(a)})`;
+    $('go').textContent = raf ? 'Reflecting…' : done ? 'Back to the start' : 'Reflect';
+    $('t').value = Math.round(t * 100);
+    const n = $('note'); n.className = 'note' + (done && !o.one ? ' bad' : '');
+    n.innerHTML = !done ? 'The graph of <i>f</i> will turn about the dashed line <i>y</i> = <i>x</i>, like a page of a book. Drag the point to choose another input.'
+      : o.one ? `The reflection is the graph of <i>f</i><sup>−1</sup>(<i>x</i>) = ${o.inv}. The coordinates of the point switched places.`
+      : fail ? `The reflection is not a function: the vertical line <i>x</i> = ${num(b)} crosses it twice, at heights ${num(Math.abs(a))} and ${num(-Math.abs(a))}. So <i>f</i> has no inverse here.`
+      : 'The reflection fails the vertical line test, so <i>f</i> has no inverse here. Drag the point away from 0 to see why.';
+  }
+  function stop() { cancelAnimationFrame(raf); raf = 0; }
+  $('go').addEventListener('click', () => {
+    if (raf) return;
+    if (t >= .999) { t = 0; return draw(); }
+    const s = performance.now(), from = t;
+    raf = requestAnimationFrame(function step(now) {
+      t = Math.min(1, from + Math.max(0, now - s) / 1600);
+      if (t < 1) raf = requestAnimationFrame(step); else raf = 0;
+      draw();
+    });
+    draw();
+  });
+  $('t').addEventListener('input', () => { stop(); t = $('t').value / 100; draw(); });
+  $('fn').addEventListener('change', () => { stop(); k = +$('fn').value; a = FNS[k].a; t = 0; draw(); });
+
+  function move(x) { const [lo, hi] = FNS[k].dom; a = Math.min(hi, Math.max(lo, Math.round(x * 10) / 10)); draw(); }
+  const svg = $('svg');
+  function at(e) { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); return [p.x, -p.y]; }
+  function drag(e) {                          // go to the point of the graph closest to the pointer
+    const [px, py] = at(e), { f, dom } = FNS[k]; let best = 1e9, bx = a;
+    for (let x = dom[0]; x <= dom[1] + 1e-9; x += .02) {
+      const d = (x - px) ** 2 + (f(x) - py) ** 2; if (d < best) { best = d; bx = x; }
+    }
+    move(bx);
+  }
+  let down = false;
+  svg.addEventListener('pointerdown', e => { down = true; svg.setPointerCapture(e.pointerId); drag(e); $('handle').focus({ preventScroll: true }); });
+  svg.addEventListener('pointermove', e => { if (down) drag(e); });
+  for (const ev of ['pointerup', 'pointercancel']) svg.addEventListener(ev, () => { down = false; });
+  $('handle').addEventListener('keydown', e => {
+    const s = { ArrowRight: .1, ArrowUp: .1, ArrowLeft: -.1, ArrowDown: -.1 }[e.key];
+    if (s) { e.preventDefault(); move(a + s); }
+  });
+  draw();
+})();
+</script>
+</body>
+</html>

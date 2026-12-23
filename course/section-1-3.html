@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: denver                         *-->
+<!--*  Palette:                              *-->
+<!--******************************************-->
+<head xmlns:og="http://ogp.me/ns#" xmlns:book="https://ogp.me/ns/book#">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Trigonometric Functions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="_static/pretext/fonts/material-symbols-outlined.css">
+<link href="_static/pretext/css/theme.css" rel="stylesheet" type="text/css">
+<style>
+@counter-style ptx-marker-1 { system: extends lower-alpha; prefix: ''; suffix: '. '; }
+@counter-style ptx-marker-2 { system: extends decimal; prefix: ''; suffix: '. '; }
+</style>
+<link rel="stylesheet" type="text/css" href="external/css/custom.css">
+<script type="module">import { startMathJax } from './_static/pretext/js/dist/mathjax_startup.js';
+startMathJax({
+hasWebworkReps: false,
+hasSage: false,
+isReact: false,
+htmlPresentation: false,
+lang: "en-US",
+});
+</script><script defer data-pretext-mathjax="true" onerror="this.dataset.loadFailed = 'true';" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><meta name="Keywords" content="Authored in PreTeXt">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:type" content="book">
+<meta name="twitter:title" content="Calculus I">
+<meta property="og:title" content="Calculus I">
+<meta property="book:title" content="Calculus I">
+<meta name="twitter:description" content="MATH 1850">
+<meta property="og:description" content="MATH 1850">
+<meta name="twitter:card" content="summary">
+<script src="_static/pretext/js/jquery.min.js"></script><script src="_static/pretext/js/dist/pretext-core.js?v=2.59"></script><script src="_static/pretext/js/dist/pretext-read-aloud.js?v=2.59"></script><!--** eBookConfig configures Runestone components to run      **-->
+<!--** locally in the reader's browser                         **-->
+<!--** No external communication:                              **-->
+<!--**     log level is 0, Runestone Services are disabled     **-->
+<script type="text/javascript">
+eBookConfig = {};
+eBookConfig.useRunestoneServices = false;
+eBookConfig.host = 'http://127.0.0.1:8000';
+eBookConfig.course = 'PTX_Course_Title_Here';
+eBookConfig.basecourse = 'PTX_Base_Course';
+eBookConfig.isLoggedIn = false;
+eBookConfig.email = '';
+eBookConfig.logLevel = 0;
+eBookConfig.username = '';
+eBookConfig.enableScratchAC = false;
+eBookConfig.runestone_version = '8.4.8';
+</script>
+<!--*** Runestone Services ***-->
+<script src="_static/prefix-runtime.192da8b8aa8af17e.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.e435badf01969432.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.7bf230f34dbe9689.css">
+<script src="_static/pretext/js/dist/lti_iframe_resizer.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="lunr-pretext-search-index.js" async=""></script><script src="_static/pretext/js/dist/pretext_search.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
+</script>
+</head>
+<body class="pretext book ignore-math">
+<a class="assistive" href="#ptx-content">Skip to main content</a><header id="ptx-masthead" class="ptx-masthead" role="banner"><div class="ptx-banner"><div class="title-container">
+<div class="heading ptx-banner-heading"><a href="root-1-2.html"><span class="title">Calculus I</span> <span class="subtitle">MATH 1850</span></a></div>
+<p class="byline">Instructor: Ruben Mamani</p>
+</div></div></header><nav id="ptx-navbar" class="ptx-navbar navbar"><div class="ptx-navbar-contents">
+<button id="ptx-toc-toggle" type="button" aria-controls="ptx-sidebar" class="toc-toggle button" title="Contents"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5d2;</span><span class="name">Contents</span></button><div class="ptx-search-box">
+<div class="ptx-search-widget"><button id="ptx-search-button" type="button" class="ptx-search-button button" title="Search Book"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe8b6;</span><span class="name">Search Book</span></button></div>
+<dialog id="ptx-search-dialog" class="ptx-dialog ptx-search-dialog"><div class="ptx-search-dialog-controls">
+<input aria-label="Search term" id="ptx-search-terms" class="ptx-search-terms" type="text" name="terms" placeholder="Search terms"><button aria-label="Close" id="ptx-search-close" class="ptx-search-close"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cd;</span></button>
+</div>
+<div id="ptx-search-status" class="ptx-search-status" aria-live="polite" aria-atomic="true"></div>
+<h2 class="heading ptx-search-results-heading">Search Results: </h2>
+<div id="ptx-search-empty" class="ptx-search-empty"><span>No results.</span></div>
+<ol id="ptx-search-results" class="ptx-search-results"></ol></dialog>
+</div>
+<span class="nav-other-controls"><button id="ptx-embed-button" class="ptx-embed-button button" title="Embed this page"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe86f;</span><span class="name">Embed</span></button><dialog class="ptx-dialog ptx-embed-popup" id="ptx-embed-popup"><div class="ptx-embed-popup-controls">
+<p>Copy the code below to embed this page in your own website or LMS page.</p>
+<button class="ptx-embed-close-button button" id="ptx-embed-close-button" title="Close"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cd;</span></button>
+</div>
+<div class="ptx-embed-code-container">
+<textarea class="ptx-embed-code-textbox" id="ptx-embed-code-textbox" readonly aria-label="Embed"><iframe src="https://example.com/embed" width="100%" height="1000"></iframe></textarea><button autofocus="autofocus" class="ptx-embed-copy-button button" id="ptx-embed-copy-button" title="Copy"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe14d;</span><span class="name">Copy</span></button>
+</div></dialog><button id="ptx-read-aloud-button" class="ptx-read-aloud-button button" title="Read aloud" aria-expanded="false"><span class="icon material-symbols-outlined" aria-hidden="true">&#xf1bc;</span><span class="name">Read aloud</span></button><div id="ptx-read-aloud-player" class="ptx-read-aloud-player" hidden="hidden" role="group" aria-label="Read aloud">
+<button id="ptx-read-aloud-prev" class="button" title="Previous sentence"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe045;</span></button><button id="ptx-read-aloud-toggle" class="ptx-read-aloud-toggle button" title="Play"><span class="ptx-read-aloud-icon-play"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe037;</span></span><span class="ptx-read-aloud-icon-pause"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe034;</span></span></button><button id="ptx-read-aloud-next" class="button" title="Next sentence"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe044;</span></button><a id="ptx-read-aloud-continue" class="ptx-read-aloud-continue button" hidden="hidden">Continue<span class="icon material-symbols-outlined" aria-hidden="true">&#xe037;</span></a><button id="ptx-read-aloud-settings-button" class="ptx-read-aloud-settings-button button" title="Reading settings"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe429;</span></button>
+</div>
+<dialog class="ptx-dialog ptx-read-aloud-settings-popup" id="ptx-read-aloud-settings-popup"><div class="ptx-readability-options-popup-controls">
+<h2 class="heading">Read aloud settings</h2>
+<button class="ptx-read-aloud-settings-close-button button" id="ptx-read-aloud-settings-close-button" title="Close"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cd;</span></button>
+</div>
+<div class="ptx-readability-options-group">
+<label for="ptx-read-aloud-voice"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe91f;</span><span>Voice</span></label><select id="ptx-read-aloud-voice"></select><label class="ptx-readability-slider-label" for="ptx-read-aloud-rate"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe9e4;</span><span>Reading speed</span><output id="ptx-read-aloud-rate-value" for="ptx-read-aloud-rate">1×</output></label><input type="range" id="ptx-read-aloud-rate" min="0.5" max="2" step="0.1" value="1"><label for="ptx-read-aloud-asides"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5d7;</span><span>Collapsed content</span></label><select id="ptx-read-aloud-asides"><option value="skip">Announce, do not read</option>
+<option value="read">Read automatically</option></select><label for="ptx-read-aloud-autoscroll"><input type="checkbox" id="ptx-read-aloud-autoscroll" checked><span>Follow along (auto-scroll)</span></label><label for="ptx-read-aloud-autocontinue"><input type="checkbox" id="ptx-read-aloud-autocontinue"><span>Continue to the next page automatically</span></label>
+</div></dialog><button id="ptx-readability-options-button" class="ptx-readability-options-button button" title="Readability settings"><span class="icon material-symbols-outlined" aria-hidden="true">&#xf6f1;</span><span class="name">Readability settings</span></button><dialog class="ptx-dialog ptx-readability-options-popup" id="ptx-readability-options-popup"><div class="ptx-readability-options-popup-controls">
+<h2 class="heading">Readability settings</h2>
+<button class="ptx-readability-options-close-button button" id="ptx-readability-options-close-button" title="Close"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cd;</span></button>
+</div>
+<div class="ptx-readability-options-group">
+<label class="ptx-readability-slider-label" for="ptx-readability-line-height"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe240;</span><span>Line height</span><output id="ptx-readability-line-height-value" for="ptx-readability-line-height">1.35</output></label><input type="range" id="ptx-readability-line-height" min="1.10" max="3" step="0.05" value="1.35">
+</div>
+<div class="ptx-readability-options-group">
+<label class="ptx-readability-slider-label" for="ptx-readability-font-size"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe245;</span><span>Content font size</span><output id="ptx-readability-font-size-value" for="ptx-readability-font-size">100%</output></label><input type="range" id="ptx-readability-font-size" min="0.8" max="1.5" step="0.05" value="1">
+</div>
+<fieldset class="ptx-readability-options-group ptx-readability-options-group-theme">
+<legend>Theme</legend>
+<label for="ptx-readability-theme-system"><input type="radio" name="ptx-readability-theme" id="ptx-readability-theme-system" value="system"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe1ab;</span><span>System</span></label><label for="ptx-readability-theme-light"><input type="radio" name="ptx-readability-theme" id="ptx-readability-theme-light" value="light"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe518;</span><span>Light</span></label><label for="ptx-readability-theme-dark"><input type="radio" name="ptx-readability-theme" id="ptx-readability-theme-dark" value="dark"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe51c;</span><span>Dark</span></label>
+</fieldset>
+<fieldset class="ptx-readability-options-group">
+<legend>Assistive technologies</legend>
+<label for="ptx-readability-accessible-permalinks"><input type="checkbox" id="ptx-readability-accessible-permalinks"><span>🔗</span><span>Expose permalinks</span></label>
+</fieldset>
+<div class="ptx-readability-options-group"><button type="button" class="ptx-readability-reset-button button" id="ptx-readability-reset-button"><span class="icon material-symbols-outlined" aria-hidden="true">&#xf053;</span><span class="name">Reset All</span></button></div></dialog></span><span class="treebuttons"><a class="previous-button button" href="section-1-2.html" title="Previous"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">Prev</span></a><a class="up-button button" href="chapter-1.html" title="Up"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Up</span></a><a class="next-button button" href="section-1-4.html" title="Next"><span class="name">Next</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a></span>
+</div></nav><div id="latex-macros" class="hidden-content process-math" style="display:none"><span class="process-math">\(\require{cancel}\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\lt}{&lt;}
+\newcommand{\gt}{&gt;}
+\newcommand{\amp}{&amp;}
+\definecolor{fillinmathshade}{gray}{0.9}
+\newcommand{\fillinmath}[1]{\mathchoice{\colorbox{fillinmathshade}{$\displaystyle     \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\textstyle        \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptstyle      \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptscriptstyle\phantom{\,#1\,}$}}}
+\)</span></div>
+<div class="ptx-page">
+<div id="ptx-sidebar" role="complementary" class="ptx-sidebar"><nav id="ptx-toc" tabindex="-1" aria-label="Contents" class="ptx-toc depth2 focused" data-preexpanded-levels="0" data-max-levels="2"><ul class="structural toc-item-list contains-active">
+<li class="toc-item toc-frontmatter">
+<div class="toc-title-box"><a href="frontmatter.html" class="internal"><span class="title">Front Matter</span></a></div>
+<ul id="ptx-toc-group-frontmatter" class="structural toc-item-list"><li class="toc-item toc-preface"><div class="toc-title-box"><a href="welcome.html" class="internal"><span class="title">Welcome</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="course-documents.html" class="internal"><span class="title">Course Documents</span></a></div>
+<ul id="ptx-toc-group-course-documents" class="structural toc-item-list"><li class="toc-item toc-section">
+<div class="toc-title-box"><a href="syllabus.html" class="internal"><span class="title">Syllabus</span></a></div>
+<ul id="ptx-toc-group-syllabus" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="syllabus.html#sec-course-info" class="internal"><span class="title">Course Information</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="syllabus.html#sec-learning-outcomes" class="internal"><span class="title">Course Overview and Learning Outcomes</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="syllabus.html#sec-expectations" class="internal"><span class="title">Course Expectations</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="syllabus.html#sec-assessments" class="internal"><span class="title">Assessments and Grades</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="syllabus.html#sec-participation" class="internal"><span class="title">Participation and Activities</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="syllabus.html#sec-homework" class="internal"><span class="title">Knewton Alta Homework</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="syllabus.html#sec-quizzes" class="internal"><span class="title">Quizzes</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="syllabus.html#sec-tests" class="internal"><span class="title">Tests and Final Exam</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="syllabus.html#sec-ai-policy" class="internal"><span class="title">AI Tool Usage</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="syllabus.html#sec-university-policies" class="internal"><span class="title">University Policies</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="syllabus.html#sec-schedule" class="internal"><span class="title">Course Schedule</span></a></div></li>
+</ul>
+</li></ul>
+</li>
+<li class="toc-item toc-chapter contains-active">
+<div class="toc-title-box"><a href="chapter-1.html" class="internal"><span class="codenumber">1</span> <span class="title">Functions</span></a></div>
+<ul class="structural toc-item-list contains-active" id="ptx-toc-group-chapter-1">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="chapter-1-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="section-1-1.html" class="internal"><span class="codenumber">1.1</span> <span class="title">Review of Functions</span></a></div>
+<ul id="ptx-toc-group-section-1-1" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-1.html#intervals" class="internal"><span class="title">Intervals</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-1.html#functions" class="internal"><span class="title">Functions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-1.html#finding-domain" class="internal"><span class="title">Finding the Domain from a Formula</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-1.html#domain-range-graph" class="internal"><span class="title">Domain and Range from a Graph</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-1.html#reading-graphs" class="internal"><span class="title">Reading a Graph: Intercepts, Increasing and Decreasing, Symmetry</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-1.html#graph-practice" class="internal"><span class="title">Practice: Putting It All Together</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-1.html#evaluating-functions" class="internal"><span class="title">Evaluating Functions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-1.html#operations" class="internal"><span class="title">Operations on Functions: Addition, Subtraction, Multiplication, and Division</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-1.html#composition" class="internal"><span class="title">Composition of Functions</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="section-1-2.html" class="internal"><span class="codenumber">1.2</span> <span class="title">Basic Classes of Functions</span></a></div>
+<ul id="ptx-toc-group-section-1-2" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-2.html#polynomial-functions" class="internal"><span class="title">Polynomial Functions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-2.html#polynomial-zeros" class="internal"><span class="title">Zeros of a Polynomial</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-2.html#end-behavior" class="internal"><span class="title">End Behavior: The Leading Coefficient Test</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-2.html#power-functions" class="internal"><span class="title">Power Functions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-2.html#root-functions" class="internal"><span class="title">Root Functions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-2.html#piecewise-functions" class="internal"><span class="title">Piecewise Functions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-2.html#classes-summary" class="internal"><span class="title">Summary</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-2.html#check-1-2" class="internal"><span class="title">Check Your Understanding</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section contains-active">
+<div class="toc-title-box"><a href="section-1-3.html" class="internal"><span class="codenumber">1.3</span> <span class="title">Trigonometric Functions</span></a></div>
+<ul class="structural toc-item-list active" id="ptx-toc-group-section-1-3">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-3.html#angles-radians" class="internal"><span class="title">Angles: Degrees and Radians</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-3.html#right-triangle-trig" class="internal"><span class="title">Trigonometric Functions of an Acute Angle</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-3.html#trig-any-angle" class="internal"><span class="title">Trigonometric Functions of Any Angle</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-3.html#reference-angles" class="internal"><span class="title">Finding Exact Values with Reference Angles</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-3.html#trig-graphs" class="internal"><span class="title">Graphs of the Trigonometric Functions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-3.html#trig-identities" class="internal"><span class="title">Trigonometric Identities</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-3.html#trig-equations" class="internal"><span class="title">Solving Trigonometric Equations</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="section-1-4.html" class="internal"><span class="codenumber">1.4</span> <span class="title">Inverse Functions</span></a></div>
+<ul id="ptx-toc-group-section-1-4" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-4.html#one-to-one" class="internal"><span class="title">One-to-One Functions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-4.html#inverse-functions" class="internal"><span class="title">The Inverse of a Function</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-4.html#finding-inverse" class="internal"><span class="title">Finding the Inverse of a Function Algebraically</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-4.html#graphing-inverse" class="internal"><span class="title">Graphing Inverse Functions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-4.html#restricting-domain" class="internal"><span class="title">Restricting the Domain</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-4.html#inverse-trig" class="internal"><span class="title">Inverse Trigonometric Functions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-4.html#evaluating-inverse-trig" class="internal"><span class="title">Evaluating Inverse Trigonometric Functions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-4.html#check-1-4" class="internal"><span class="title">Check Your Understanding</span></a></div></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="activities.html" class="internal"><span class="title">In-Class Activities</span></a></div>
+<ul id="ptx-toc-group-activities" class="structural toc-item-list"><li class="toc-item toc-worksheet"><div class="toc-title-box"><a href="worksheets.html" class="internal"><span class="codenumber">3.1</span> <span class="title">Worksheets</span></a></div></li></ul>
+</li>
+</ul></nav></div>
+<main class="ptx-main"><div id="ptx-content" class="ptx-content">
+<section class="section" id="section-1-3">
+<h1 class="heading hide-type">
+<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Trigonometric Functions</span>
+</h1>
+<section class="introduction" id="section-1-3-2">
+<div class="para" id="section-1-3-2-1">
+<dfn class="terminology">Learning goals:</dfn> Convert between degrees and radians; find the six trigonometric functions from a right triangle, from a point in the plane, and from the unit circle; use reference angles to find exact values; recognize the graphs of the trigonometric functions; and use trigonometric identities to rewrite expressions and solve equations.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#section-1-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="section-1-3-2-2">Many things in the world repeat: the tides, the seasons, a swinging pendulum, a sound wave. The trigonometric functions are the functions that describe <em class="emphasis">repeating</em> behavior, and in Chapter 3 we will find their derivatives. This section reviews the trigonometry we need for that. Most of it should look familiar, and each part has a short video in case you want to see it explained again.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#section-1-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div></section>
+<section class="subsection" id="angles-radians">
+<h2 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber"></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Angles: Degrees and Radians</span>
+</h2>
+<div class="para" id="angles-radians-2">
+<a class="external" href="https://youtu.be/0GkmnPdD6jY" target="_blank">Video: Understanding Radians and Angles</a><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#angles-radians-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<article class="definition definition-like" id="angles-radians-3"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Angle in Standard Position.</span>
+</h3>
+<div class="para" id="angles-radians-3-2">An <dfn class="terminology">angle</dfn> is made by rotating a ray about its endpoint, called the <dfn class="terminology">vertex</dfn>. The ray starts at the <dfn class="terminology">initial side</dfn> and stops at the <dfn class="terminology">terminal side</dfn>. An angle is in <dfn class="terminology">standard position</dfn> if its vertex is at the origin <span class="process-math">\((0,0)\)</span> and its initial side lies along the positive <span class="process-math">\(x\)</span>-axis.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#angles-radians-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Definition 1.3.1: Angle in Standard Position"><a tabindex="-1" href="#angles-radians-3" title="Copy heading and permalink for Definition 1.3.1: Angle in Standard Position" aria-label="Copy heading and permalink for Definition 1.3.1: Angle in Standard Position">🔗</a></div>
+</article>
+<div class="para" id="angles-radians-4">The sign of the angle tells us which way to rotate:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#angles-radians-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<ul class="disc" id="angles-radians-5">
+<li id="angles-radians-5-1">
+<div class="para" id="p-derived-angles-radians-5-1">
+<dfn class="terminology">Positive</dfn> angles rotate <em class="emphasis">counterclockwise</em>.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#angles-radians-5-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="angles-radians-5-2">
+<div class="para" id="p-derived-angles-radians-5-2">
+<dfn class="terminology">Negative</dfn> angles rotate <em class="emphasis">clockwise</em>.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#angles-radians-5-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+</ul>
+<figure class="figure figure-like" id="fig-1-3-standard"><div class="image-box" style="width: 90%; margin-left: 5%; margin-right: 5%;"><img src="generated/latex-image/fig-1-3-standard-2.svg" role="img" class="contained" alt="Two coordinate planes. On the left, a ray rotates counterclockwise from the positive x-axis to a terminal side in the first quadrant, labeled 45 degrees. On the right, a ray rotates clockwise from the positive x-axis to a terminal side in the fourth quadrant, labeled negative 60 degrees."></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.1<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>A positive angle and a negative angle in standard position<div class="autopermalink" aria-hidden="true" data-description="Figure 1.3.1"><a tabindex="-1" href="#fig-1-3-standard" title="Copy heading and permalink for Figure 1.3.1" aria-label="Copy heading and permalink for Figure 1.3.1">🔗</a></div></figcaption>
+</figure>
+<div class="para" id="angles-radians-7">We can measure an angle in <dfn class="terminology">degrees</dfn>, where one full turn is <span class="process-math">\(360^\circ\text{.}\)</span> But the number <span class="process-math">\(360\)</span> is only a human choice, which comes from the calendars of ancient Babylon. Mathematicians use a more natural unit, based on the circle itself.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#angles-radians-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<article class="definition definition-like" id="angles-radians-8"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.2</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Radian.</span>
+</h3>
+<div class="para" id="angles-radians-8-2">Draw a circle of radius <span class="process-math">\(r\)</span> centered at the vertex of the angle. If the angle cuts off an arc of length <span class="process-math">\(s\)</span> on the circle, its measure in <dfn class="terminology">radians</dfn> is<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#angles-radians-8-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="angles-radians-8-3">
+\begin{equation*}
+\theta = \frac{s}{r}.
+\end{equation*}
+</div>
+<div class="para" id="angles-radians-8-4">So <span class="process-math">\(1\)</span> radian is the angle whose arc is exactly as long as the radius.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#angles-radians-8-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Definition 1.3.2: Radian"><a tabindex="-1" href="#angles-radians-8" title="Copy heading and permalink for Definition 1.3.2: Radian" aria-label="Copy heading and permalink for Definition 1.3.2: Radian">🔗</a></div>
+</article>
+<figure class="figure figure-like" id="fig-1-3-radian"><div class="image-box" style="width: 80%; margin-left: 10%; margin-right: 10%;"><img src="generated/latex-image/fig-1-3-radian-2.svg" role="img" class="contained" alt="Two circles, each with an angle whose vertex is at the center. On the left, the angle theta cuts off an arc of length s on a circle of radius r. On the right, the arc has the same length as the radius, so the angle is 1 radian, about 57.3 degrees."></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.2<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>The radian measure of an angle compares the arc <span class="process-math">\(s\)</span> with the radius <span class="process-math">\(r\)</span><div class="autopermalink" aria-hidden="true" data-description="Figure 1.3.2"><a tabindex="-1" href="#fig-1-3-radian" title="Copy heading and permalink for Figure 1.3.2" aria-label="Copy heading and permalink for Figure 1.3.2">🔗</a></div></figcaption>
+</figure>
+<div class="para" id="angles-radians-10">The circumference of a circle is <span class="process-math">\(2\pi r\text{,}\)</span> so one full turn measures <span class="process-math">\(\dfrac{2\pi \cancel{r}}{\cancel{r}} = 2\pi\)</span> radians. A full turn is also <span class="process-math">\(360^\circ\text{,}\)</span> and half of each gives the relation to remember:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#angles-radians-10" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="angles-radians-11">
+\begin{equation*}
+\pi \text{ radians} = 180^\circ
+\end{equation*}
+</div>
+<article class="algorithm theorem-like" id="angles-radians-12"><h3 class="heading">
+<span class="type">Problem-Solving Strategy</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.3</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">How to Convert Between Degrees and Radians.</span>
+</h3>
+<ul class="disc" id="angles-radians-12-2">
+<li id="angles-radians-12-2-1">
+<div class="para" id="p-derived-angles-radians-12-2-1">
+<dfn class="terminology">Degrees to radians:</dfn> multiply by <span class="process-math">\(\dfrac{\pi}{180^\circ}\text{.}\)</span>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#angles-radians-12-2-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="angles-radians-12-2-2">
+<div class="para" id="p-derived-angles-radians-12-2-2">
+<dfn class="terminology">Radians to degrees:</dfn> multiply by <span class="process-math">\(\dfrac{180^\circ}{\pi}\text{.}\)</span>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#angles-radians-12-2-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+</ul>
+<div class="autopermalink" aria-hidden="true" data-description="Problem-Solving Strategy 1.3.3: How to Convert Between Degrees and Radians"><a tabindex="-1" href="#angles-radians-12" title="Copy heading and permalink for Problem-Solving Strategy 1.3.3: How to Convert Between Degrees and Radians" aria-label="Copy heading and permalink for Problem-Solving Strategy 1.3.3: How to Convert Between Degrees and Radians">🔗</a></div>
+</article>
+<div class="para" id="angles-radians-13">Why does this work? Since <span class="process-math">\(\pi\)</span> radians and <span class="process-math">\(180^\circ\)</span> are the same angle, both fractions are equal to <span class="process-math">\(1\text{,}\)</span> and multiplying by <span class="process-math">\(1\)</span> does not change the angle. Choose the fraction that <em class="emphasis">cancels</em> the unit you want to get rid of.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#angles-radians-13" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<article class="activity project-like" id="angles-radians-14"><h3 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.1</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="angles-radians-14-1-1">
+<li id="angles-radians-14-1-1-1">
+<div class="para" id="p-derived-angles-radians-14-1-1-1">Convert <span class="process-math">\(135^\circ\)</span> to radians.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#angles-radians-14-1-1-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
+</li>
+<li id="angles-radians-14-1-1-2">
+<div class="para" id="p-derived-angles-radians-14-1-1-2">Convert <span class="process-math">\(\dfrac{5\pi}{3}\)</span> radians to degrees.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#angles-radians-14-1-1-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
+</li>
+<li id="angles-radians-14-1-1-3">
+<div class="para" id="p-derived-angles-radians-14-1-1-3">Convert <span class="process-math">\(-210^\circ\)</span> to radians.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#angles-radians-14-1-1-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
+</li>
+</ol>
+<div class="solutions">
+<details id="angles-radians-14-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="angles-radians-14-2-1">
+<li id="angles-radians-14-2-1-1">
+<div class="para" id="angles-radians-14-2-1-1-1">We want the degrees to cancel, so <span class="process-math">\(180^\circ\)</span> goes in the denominator:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#angles-radians-14-2-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="angles-radians-14-2-1-1-2">
+\begin{equation*}
+135^\circ = 135\cancel{{}^\circ} \cdot \frac{\pi}{180\cancel{{}^\circ}} = \frac{135\pi}{180} = \frac{\cancel{45} \cdot 3\pi}{\cancel{45} \cdot 4} = \frac{3\pi}{4}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#angles-radians-14-2-1-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
+</li>
+<li id="angles-radians-14-2-1-2">
+<div class="para" id="angles-radians-14-2-1-2-1">Now we want <span class="process-math">\(\pi\)</span> to cancel, so <span class="process-math">\(\pi\)</span> goes in the denominator:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#angles-radians-14-2-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="angles-radians-14-2-1-2-2">
+\begin{equation*}
+\frac{5\pi}{3} = \frac{5\cancel{\pi}}{3} \cdot \frac{180^\circ}{\cancel{\pi}} = \frac{5 \cdot 180^\circ}{3} = \frac{5 \cdot \cancel{3} \cdot 60^\circ}{\cancel{3}} = 300^\circ
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#angles-radians-14-2-1-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
+</li>
+<li id="angles-radians-14-2-1-3">
+<div class="para" id="angles-radians-14-2-1-3-1">A negative angle works the same way. The sign stays:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#angles-radians-14-2-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="angles-radians-14-2-1-3-2">
+\begin{equation*}
+-210^\circ = -210\cancel{{}^\circ} \cdot \frac{\pi}{180\cancel{{}^\circ}} = -\frac{\cancel{30} \cdot 7\pi}{\cancel{30} \cdot 6} = -\frac{7\pi}{6}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#angles-radians-14-2-1-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 1.3.1.1"><a tabindex="-1" href="#angles-radians-14-2" title="Copy heading and permalink for Solution 1.3.1.1" aria-label="Copy heading and permalink for Solution 1.3.1.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 1.3.1"><a tabindex="-1" href="#angles-radians-14" title="Copy heading and permalink for Example 1.3.1" aria-label="Copy heading and permalink for Example 1.3.1">🔗</a></div>
+</article>
+<div class="para" id="angles-radians-15">
+<dfn class="terminology">Important for calculus:</dfn> when no degree symbol is written, the angle is in <em class="emphasis">radians</em>. So <span class="process-math">\(\sin(2)\)</span> means the sine of <span class="process-math">\(2\)</span> radians, not of <span class="process-math">\(2^\circ\text{.}\)</span> In calculus we almost always use radians, because the derivative formulas we will learn are only true in radians. Check that your calculator is in radian mode!<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#angles-radians-15" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Subsection: Angles: Degrees and Radians"><a tabindex="-1" href="#angles-radians" title="Copy heading and permalink for Subsection: Angles: Degrees and Radians" aria-label="Copy heading and permalink for Subsection: Angles: Degrees and Radians">🔗</a></div>
+</section>
+<section class="subsection" id="right-triangle-trig">
+<h2 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber"></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Trigonometric Functions of an Acute Angle</span>
+</h2>
+<div class="para" id="right-triangle-trig-2">
+<a class="external" href="https://www.youtube.com/watch?v=6hjr4n4MCPA" target="_blank">Video: Right Triangle Trigonometry Quick Review</a><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#right-triangle-trig-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="right-triangle-trig-3">Take a right triangle and choose one of its acute angles, <span class="process-math">\(\theta\text{.}\)</span> The three sides get their names from where they are <em class="emphasis">compared to</em> <span class="process-math">\(\theta\text{:}\)</span> the <dfn class="terminology">hypotenuse</dfn> is across from the right angle, the <dfn class="terminology">opposite</dfn> side is across from <span class="process-math">\(\theta\text{,}\)</span> and the <dfn class="terminology">adjacent</dfn> side is next to <span class="process-math">\(\theta\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#right-triangle-trig-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig-1-3-triangle"><div class="image-box" style="width: 55%; margin-left: 22.5%; margin-right: 22.5%;"><img src="generated/latex-image/fig-1-3-triangle-2.svg" role="img" class="contained" alt="A right triangle with the angle theta at the lower left and the right angle at the lower right. The bottom side is labeled adjacent, the vertical side on the right is labeled opposite, and the slanted side is labeled hypotenuse."></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.3<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>The sides of a right triangle, named from the angle <span class="process-math">\(\theta\)</span><div class="autopermalink" aria-hidden="true" data-description="Figure 1.3.3"><a tabindex="-1" href="#fig-1-3-triangle" title="Copy heading and permalink for Figure 1.3.3" aria-label="Copy heading and permalink for Figure 1.3.3">🔗</a></div></figcaption>
+</figure>
+<article class="definition definition-like" id="right-triangle-trig-5"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.4</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">The Six Trigonometric Functions of an Acute Angle.</span>
+</h3>
+<div class="displaymath process-math" id="right-triangle-trig-5-2">
+\begin{align*}
+\sin\theta \amp= \frac{\text{opposite}}{\text{hypotenuse}} \amp \csc\theta \amp= \frac{1}{\sin\theta} = \frac{\text{hypotenuse}}{\text{opposite}}\\
+\cos\theta \amp= \frac{\text{adjacent}}{\text{hypotenuse}} \amp \sec\theta \amp= \frac{1}{\cos\theta} = \frac{\text{hypotenuse}}{\text{adjacent}}\\
+\tan\theta \amp= \frac{\text{opposite}}{\text{adjacent}} \amp \cot\theta \amp= \frac{1}{\tan\theta} = \frac{\text{adjacent}}{\text{opposite}}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Definition 1.3.4: The Six Trigonometric Functions of an Acute Angle"><a tabindex="-1" href="#right-triangle-trig-5" title="Copy heading and permalink for Definition 1.3.4: The Six Trigonometric Functions of an Acute Angle" aria-label="Copy heading and permalink for Definition 1.3.4: The Six Trigonometric Functions of an Acute Angle">🔗</a></div>
+</article>
+<div class="para" id="right-triangle-trig-6">Many students remember the left column with the word <dfn class="terminology">SOH-CAH-TOA</dfn>. The right column is just the <em class="emphasis">reciprocals</em>. <dfn class="terminology">Careful:</dfn> the reciprocal of <em class="emphasis">sine</em> is <em class="emphasis">cosecant</em>, and the reciprocal of <em class="emphasis">cosine</em> is <em class="emphasis">secant</em>. The first letters do not match.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#right-triangle-trig-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="right-triangle-trig-7">If we know two sides of the triangle, the <dfn class="terminology">Pythagorean Theorem</dfn> gives us the third one. If <span class="process-math">\(c\)</span> is the hypotenuse and <span class="process-math">\(a\text{,}\)</span> <span class="process-math">\(b\)</span> are the other two sides, then<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#right-triangle-trig-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="right-triangle-trig-8">
+\begin{equation*}
+a^2 + b^2 = c^2.
+\end{equation*}
+</div>
+<article class="activity project-like" id="right-triangle-trig-9"><h3 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.2</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="right-triangle-trig-9-1-1">In a right triangle, the side opposite <span class="process-math">\(\theta\)</span> has length <span class="process-math">\(4\)</span> and the side adjacent to <span class="process-math">\(\theta\)</span> has length <span class="process-math">\(3\text{.}\)</span> Find all six trigonometric functions of <span class="process-math">\(\theta\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#right-triangle-trig-9-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details id="right-triangle-trig-9-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para" id="right-triangle-trig-9-2-1">First we need the hypotenuse:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#right-triangle-trig-9-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="right-triangle-trig-9-2-2">
+\begin{equation*}
+c^2 = 3^2 + 4^2 = 9 + 16 = 25 \implies c = \sqrt{25} = 5
+\end{equation*}
+</div>
+<div class="para" id="right-triangle-trig-9-2-3">Now we read each ratio, and flip it to get its reciprocal:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#right-triangle-trig-9-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="right-triangle-trig-9-2-4">
+\begin{align*}
+\sin\theta \amp= \frac{4}{5} \amp \cos\theta \amp= \frac{3}{5} \amp \tan\theta \amp= \frac{4}{3}\\
+\csc\theta \amp= \frac{5}{4} \amp \sec\theta \amp= \frac{5}{3} \amp \cot\theta \amp= \frac{3}{4}
+\end{align*}
+</div>
+<div class="para" id="right-triangle-trig-9-2-5">You can watch a similar example here: <a class="external" href="https://youtu.be/a5WQlcFTXyk" target="_blank">Video: Trigonometric Function Example</a>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#right-triangle-trig-9-2-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 1.3.2.1"><a tabindex="-1" href="#right-triangle-trig-9-2" title="Copy heading and permalink for Solution 1.3.2.1" aria-label="Copy heading and permalink for Solution 1.3.2.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 1.3.2"><a tabindex="-1" href="#right-triangle-trig-9" title="Copy heading and permalink for Example 1.3.2" aria-label="Copy heading and permalink for Example 1.3.2">🔗</a></div>
+</article>
+<section class="paragraphs" id="special-angles"><h3 class="heading"><span class="title">The Special Angles <span class="process-math">\(30^\circ\text{,}\)</span> <span class="process-math">\(45^\circ\text{,}\)</span> and <span class="process-math">\(60^\circ\)</span>.</span></h3>
+<div class="para" id="special-angles-2">For most angles we need a calculator. But for three acute angles we can find the <em class="emphasis">exact</em> values from two triangles:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#special-angles-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<ul class="disc" id="special-angles-3">
+<li id="special-angles-3-1">
+<div class="para" id="p-derived-special-angles-3-1">Cut a square of side <span class="process-math">\(1\)</span> along its diagonal. The diagonal is <span class="process-math">\(\sqrt{1^2+1^2} = \sqrt{2}\text{.}\)</span>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#special-angles-3-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="special-angles-3-2">
+<div class="para" id="p-derived-special-angles-3-2">Cut an equilateral triangle of side <span class="process-math">\(2\)</span> in half. The height is <span class="process-math">\(\sqrt{2^2-1^2} = \sqrt{3}\text{.}\)</span>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#special-angles-3-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+</ul>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraphs: The Special Angles 30^\circ 45^\circ and 60^\circ"><a tabindex="-1" href="#special-angles" title="Copy heading and permalink for Paragraphs: The Special Angles 30^\circ 45^\circ and 60^\circ" aria-label="Copy heading and permalink for Paragraphs: The Special Angles 30^\circ 45^\circ and 60^\circ">🔗</a></div>
+</section>
+<figure class="figure figure-like" id="fig-1-3-special"><div class="image-box" style="width: 75%; margin-left: 12.5%; margin-right: 12.5%;"><img src="generated/latex-image/fig-1-3-special-2.svg" role="img" class="contained" alt="Two right triangles. The first has two angles of 45 degrees, legs of length 1 and 1, and hypotenuse square root of 2. The second has angles of 60 and 30 degrees, with side 1 next to the 60 degree angle, side square root of 3 across from it, and hypotenuse 2."></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.4<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>The two special triangles<div class="autopermalink" aria-hidden="true" data-description="Figure 1.3.4"><a tabindex="-1" href="#fig-1-3-special" title="Copy heading and permalink for Figure 1.3.4" aria-label="Copy heading and permalink for Figure 1.3.4">🔗</a></div></figcaption>
+</figure>
+<figure class="table table-like" id="table-1-3-special"><figcaption><span class="type">Table</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.5<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Exact Values for the Special Angles<div class="autopermalink" aria-hidden="true" data-description="Table 1.3.5: Exact Values for the Special Angles"><a tabindex="-1" href="#table-1-3-special" title="Copy heading and permalink for Table 1.3.5: Exact Values for the Special Angles" aria-label="Copy heading and permalink for Table 1.3.5: Exact Values for the Special Angles">🔗</a></div></figcaption><div class="tabular-box natural-width"><table class="tabular">
+<tr>
+<td class="c m b3 r0 l0 t0 lines"><span class="process-math">\(\theta\)</span></td>
+<td class="c m b3 r0 l0 t0 lines"><span class="process-math">\(\sin\theta\)</span></td>
+<td class="c m b3 r0 l0 t0 lines"><span class="process-math">\(\cos\theta\)</span></td>
+<td class="c m b3 r0 l0 t0 lines"><span class="process-math">\(\tan\theta\)</span></td>
+</tr>
+<tr>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(30^\circ = \frac{\pi}{6}\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\frac{1}{2}\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\frac{\sqrt{3}}{2}\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\frac{\sqrt{3}}{3}\)</span></td>
+</tr>
+<tr>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(45^\circ = \frac{\pi}{4}\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\frac{\sqrt{2}}{2}\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\frac{\sqrt{2}}{2}\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(1\)</span></td>
+</tr>
+<tr>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(60^\circ = \frac{\pi}{3}\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\frac{\sqrt{3}}{2}\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\frac{1}{2}\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\sqrt{3}\)</span></td>
+</tr>
+</table></div>
+</figure>
+<div class="para" id="right-triangle-trig-13">These values are used all semester, so it is worth knowing them well. If you forget one, draw the triangle and read it again.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#right-triangle-trig-13" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<article class="activity project-like" id="right-triangle-trig-14"><h3 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.3</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="right-triangle-trig-14-1-1">Find the exact lengths <span class="process-math">\(a\)</span> and <span class="process-math">\(b\)</span> in the triangle below.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#right-triangle-trig-14-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<figure class="figure figure-like" id="fig-1-3-find-side"><div class="image-box" style="width: 35%; margin-left: 32.5%; margin-right: 32.5%;"><img src="generated/latex-image/fig-1-3-find-side-2.svg" role="img" class="contained" alt="A right triangle with a 60 degree angle at the lower left and the right angle at the lower right. The hypotenuse is 10, the bottom side is b, and the vertical side is a."></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.6<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>A right triangle with a <span class="process-math">\(60^\circ\)</span> angle and hypotenuse <span class="process-math">\(10\)</span><div class="autopermalink" aria-hidden="true" data-description="Figure 1.3.6"><a tabindex="-1" href="#fig-1-3-find-side" title="Copy heading and permalink for Figure 1.3.6" aria-label="Copy heading and permalink for Figure 1.3.6">🔗</a></div></figcaption>
+</figure><div class="solutions">
+<details id="right-triangle-trig-14-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para" id="right-triangle-trig-14-2-1">We know the hypotenuse, so we use sine and cosine. The side <span class="process-math">\(b\)</span> is <em class="emphasis">adjacent</em> to the <span class="process-math">\(60^\circ\)</span> angle:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#right-triangle-trig-14-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="right-triangle-trig-14-2-2">
+\begin{equation*}
+\cos(60^\circ) = \frac{b}{10} \implies b = 10\cos(60^\circ) = 10 \cdot \frac{1}{2} = 5
+\end{equation*}
+</div>
+<div class="para" id="right-triangle-trig-14-2-3">The side <span class="process-math">\(a\)</span> is <em class="emphasis">opposite</em> to it:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#right-triangle-trig-14-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="right-triangle-trig-14-2-4">
+\begin{equation*}
+\sin(60^\circ) = \frac{a}{10} \implies a = 10\sin(60^\circ) = 10 \cdot \frac{\sqrt{3}}{2} = 5\sqrt{3}
+\end{equation*}
+</div>
+<div class="para" id="right-triangle-trig-14-2-5">Check with the Pythagorean Theorem: <span class="process-math">\(5^2 + (5\sqrt{3})^2 = 25 + 75 = 100 = 10^2\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#right-triangle-trig-14-2-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 1.3.3.1"><a tabindex="-1" href="#right-triangle-trig-14-2" title="Copy heading and permalink for Solution 1.3.3.1" aria-label="Copy heading and permalink for Solution 1.3.3.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 1.3.3"><a tabindex="-1" href="#right-triangle-trig-14" title="Copy heading and permalink for Example 1.3.3" aria-label="Copy heading and permalink for Example 1.3.3">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Subsection: Trigonometric Functions of an Acute Angle"><a tabindex="-1" href="#right-triangle-trig" title="Copy heading and permalink for Subsection: Trigonometric Functions of an Acute Angle" aria-label="Copy heading and permalink for Subsection: Trigonometric Functions of an Acute Angle">🔗</a></div>
+</section>
+<section class="subsection" id="trig-any-angle">
+<h2 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber"></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Trigonometric Functions of Any Angle</span>
+</h2>
+<div class="para" id="trig-any-angle-2">A right triangle only allows angles between <span class="process-math">\(0^\circ\)</span> and <span class="process-math">\(90^\circ\text{.}\)</span> To work with <em class="emphasis">any</em> angle, such as <span class="process-math">\(150^\circ\)</span> or <span class="process-math">\(-\frac{\pi}{4}\text{,}\)</span> we put the angle in standard position and use the coordinates of a point.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-any-angle-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<article class="definition definition-like" id="trig-any-angle-3"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.5</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Trigonometric Functions of Any Angle.</span>
+</h3>
+<div class="para" id="trig-any-angle-3-2">Let <span class="process-math">\(\theta\)</span> be an angle in standard position, let <span class="process-math">\(P(x,y)\)</span> be any point on its terminal side (other than the origin), and let <span class="process-math">\(r = \sqrt{x^2+y^2}\)</span> be the distance from the origin to <span class="process-math">\(P\text{.}\)</span> Then<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-any-angle-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="trig-any-angle-3-3">
+\begin{align*}
+\sin\theta \amp= \frac{y}{r} \amp \csc\theta \amp= \frac{r}{y} \quad (y \neq 0)\\
+\cos\theta \amp= \frac{x}{r} \amp \sec\theta \amp= \frac{r}{x} \quad (x \neq 0)\\
+\tan\theta \amp= \frac{y}{x} \quad (x \neq 0) \amp \cot\theta \amp= \frac{x}{y} \quad (y \neq 0)
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Definition 1.3.5: Trigonometric Functions of Any Angle"><a tabindex="-1" href="#trig-any-angle-3" title="Copy heading and permalink for Definition 1.3.5: Trigonometric Functions of Any Angle" aria-label="Copy heading and permalink for Definition 1.3.5: Trigonometric Functions of Any Angle">🔗</a></div>
+</article>
+<figure class="figure figure-like" id="fig-1-3-any-angle"><div class="image-box" style="width: 50%; margin-left: 25%; margin-right: 25%;"><img src="generated/latex-image/fig-1-3-any-angle-2.svg" role="img" class="contained" alt="A coordinate plane with a terminal side in the first quadrant. The point P with coordinates x and y is on it at distance r from the origin. A dashed vertical segment of length y drops from P to the x-axis, and the horizontal distance is x."></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.7<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>The point <span class="process-math">\(P(x,y)\)</span> on the terminal side, at distance <span class="process-math">\(r\)</span> from the origin<div class="autopermalink" aria-hidden="true" data-description="Figure 1.3.7"><a tabindex="-1" href="#fig-1-3-any-angle" title="Copy heading and permalink for Figure 1.3.7" aria-label="Copy heading and permalink for Figure 1.3.7">🔗</a></div></figcaption>
+</figure>
+<div class="para" id="trig-any-angle-5">This is SOH-CAH-TOA again: in the picture, <span class="process-math">\(x\)</span> is the adjacent side, <span class="process-math">\(y\)</span> is the opposite side, and <span class="process-math">\(r\)</span> is the hypotenuse. What is new is that <span class="process-math">\(x\)</span> and <span class="process-math">\(y\)</span> can be <em class="emphasis">negative</em>, so the trigonometric functions can be negative too. The distance <span class="process-math">\(r\)</span> is always positive.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-any-angle-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<article class="activity project-like" id="trig-any-angle-6"><h3 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.4</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="trig-any-angle-6-1-1">The point <span class="process-math">\(P(-5, 12)\)</span> is on the terminal side of <span class="process-math">\(\theta\text{.}\)</span> Find <span class="process-math">\(\sin\theta\text{,}\)</span> <span class="process-math">\(\cos\theta\text{,}\)</span> and <span class="process-math">\(\tan\theta\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-any-angle-6-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details id="trig-any-angle-6-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para" id="trig-any-angle-6-2-1">Here <span class="process-math">\(x = -5\)</span> and <span class="process-math">\(y = 12\text{,}\)</span> so<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-any-angle-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="trig-any-angle-6-2-2">
+\begin{equation*}
+r = \sqrt{(-5)^2 + 12^2} = \sqrt{25 + 144} = \sqrt{169} = 13.
+\end{equation*}
+</div>
+<div class="displaymath process-math" id="trig-any-angle-6-2-3">
+\begin{equation*}
+\sin\theta = \frac{y}{r} = \frac{12}{13}, \qquad \cos\theta = \frac{x}{r} = -\frac{5}{13}, \qquad \tan\theta = \frac{y}{x} = -\frac{12}{5}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 1.3.4.1"><a tabindex="-1" href="#trig-any-angle-6-2" title="Copy heading and permalink for Solution 1.3.4.1" aria-label="Copy heading and permalink for Solution 1.3.4.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 1.3.4"><a tabindex="-1" href="#trig-any-angle-6" title="Copy heading and permalink for Example 1.3.4" aria-label="Copy heading and permalink for Example 1.3.4">🔗</a></div>
+</article>
+<section class="paragraphs" id="unit-circle"><h3 class="heading"><span class="title">The Unit Circle.</span></h3>
+<div class="para" id="unit-circle-2">We may choose <em class="emphasis">any</em> point on the terminal side, so let’s choose the easiest one: the point with <span class="process-math">\(r = 1\text{.}\)</span> It is on the <dfn class="terminology">unit circle</dfn>, the circle of radius <span class="process-math">\(1\)</span> centered at the origin, whose equation is <span class="process-math">\(x^2 + y^2 = 1\text{.}\)</span> With <span class="process-math">\(r = 1\)</span> the formulas become very simple:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#unit-circle-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="unit-circle-3">
+\begin{equation*}
+\cos\theta = x, \qquad \sin\theta = y, \qquad \tan\theta = \frac{y}{x}
+\end{equation*}
+</div>
+<div class="para" id="unit-circle-4">In words: <em class="emphasis">cosine is the <span class="process-math">\(x\)</span>-coordinate and sine is the <span class="process-math">\(y\)</span>-coordinate</em> of the point on the unit circle.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#unit-circle-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="unit-circle-5">
+<a class="external" href="https://youtu.be/75dMcyCUo2g" target="_blank">Video: Understanding the Unit Circle</a><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#unit-circle-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraphs: The Unit Circle"><a tabindex="-1" href="#unit-circle" title="Copy heading and permalink for Paragraphs: The Unit Circle" aria-label="Copy heading and permalink for Paragraphs: The Unit Circle">🔗</a></div>
+</section>
+<figure class="figure figure-like" id="fig-1-3-unit-circle"><div class="image-box" style="width: 95%; margin-left: 2.5%; margin-right: 2.5%;"><img src="generated/latex-image/fig-1-3-unit-circle-2.svg" role="img" class="contained" alt="The unit circle with sixteen marked points at the multiples of 30 and 45 degrees. Each point is labeled with its angle in degrees, its angle in radians, and its coordinates, which are the cosine and sine of the angle."></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.8<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>The unit circle: each point is <span class="process-math">\((\cos\theta, \sin\theta)\)</span><div class="autopermalink" aria-hidden="true" data-description="Figure 1.3.8"><a tabindex="-1" href="#fig-1-3-unit-circle" title="Copy heading and permalink for Figure 1.3.8" aria-label="Copy heading and permalink for Figure 1.3.8">🔗</a></div></figcaption>
+</figure>
+<div class="para" id="trig-any-angle-9">You do <em class="emphasis">not</em> need to memorize this whole picture. If you know the first quadrant, you can find all the rest with <em class="emphasis">reference angles</em>, which we will see next.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-any-angle-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<article class="activity project-like" id="trig-any-angle-10"><h3 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.5</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="trig-any-angle-10-1-1">The point <span class="process-math">\(P\left(-\dfrac{2\sqrt{2}}{3},\ \dfrac{1}{3}\right)\)</span> is on the unit circle, on the terminal side of <span class="process-math">\(\theta\text{.}\)</span> Find all six trigonometric functions of <span class="process-math">\(\theta\text{.}\)</span> Give exact values and rationalize the denominators.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-any-angle-10-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details id="trig-any-angle-10-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para" id="trig-any-angle-10-2-1">We have <span class="process-math">\(x = -\frac{2\sqrt{2}}{3}\)</span> and <span class="process-math">\(y = \frac{1}{3}\text{.}\)</span> The point is on the unit circle, so <span class="process-math">\(r = 1\text{.}\)</span> (Check: <span class="process-math">\(x^2 + y^2 = \frac{8}{9} + \frac{1}{9} = 1\text{.}\)</span>)<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-any-angle-10-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="trig-any-angle-10-2-2">
+\begin{align*}
+\sin\theta \amp= y = \frac{1}{3}\\
+\cos\theta \amp= x = -\frac{2\sqrt{2}}{3}\\
+\tan\theta \amp= \frac{y}{x} = \frac{1/3}{-2\sqrt{2}/3} = -\frac{1}{2\sqrt{2}} = -\frac{\sqrt{2}}{4}
+\end{align*}
+</div>
+<div class="para" id="trig-any-angle-10-2-3">The other three are the reciprocals:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-any-angle-10-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="trig-any-angle-10-2-4">
+\begin{align*}
+\csc\theta \amp= \frac{1}{y} = 3\\
+\sec\theta \amp= \frac{1}{x} = -\frac{3}{2\sqrt{2}} = -\frac{3\sqrt{2}}{4}\\
+\cot\theta \amp= \frac{x}{y} = \frac{-2\sqrt{2}/3}{1/3} = -2\sqrt{2}
+\end{align*}
+</div>
+<div class="para" id="trig-any-angle-10-2-5">To rationalize <span class="process-math">\(\frac{1}{2\sqrt{2}}\text{,}\)</span> we multiply the top and the bottom by <span class="process-math">\(\sqrt{2}\text{:}\)</span> <span class="process-math">\(\frac{1}{2\sqrt{2}} \cdot \frac{\sqrt{2}}{\sqrt{2}} = \frac{\sqrt{2}}{4}\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-any-angle-10-2-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 1.3.5.1"><a tabindex="-1" href="#trig-any-angle-10-2" title="Copy heading and permalink for Solution 1.3.5.1" aria-label="Copy heading and permalink for Solution 1.3.5.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 1.3.5"><a tabindex="-1" href="#trig-any-angle-10" title="Copy heading and permalink for Example 1.3.5" aria-label="Copy heading and permalink for Example 1.3.5">🔗</a></div>
+</article>
+<article class="activity project-like" id="trig-any-angle-11"><h3 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.6</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="trig-any-angle-11-1-1">The point <span class="process-math">\(P\left(x,\ -\dfrac{4}{7}\right)\)</span> is on the unit circle, and <span class="process-math">\(x \lt 0\text{.}\)</span> Find the exact value of <span class="process-math">\(x\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-any-angle-11-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details id="trig-any-angle-11-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para" id="trig-any-angle-11-2-1">Every point on the unit circle satisfies <span class="process-math">\(x^2 + y^2 = 1\text{.}\)</span> We know <span class="process-math">\(y = -\frac{4}{7}\text{,}\)</span> so<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-any-angle-11-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="trig-any-angle-11-2-2">
+\begin{equation*}
+x^2 + \left(-\frac{4}{7}\right)^2 = 1 \implies x^2 = 1 - \frac{16}{49} = \frac{33}{49} \implies x = \pm\frac{\sqrt{33}}{7}.
+\end{equation*}
+</div>
+<div class="para" id="trig-any-angle-11-2-3">The equation gives two answers, but the problem says <span class="process-math">\(x \lt 0\text{.}\)</span> So we keep only the negative one:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-any-angle-11-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="trig-any-angle-11-2-4">
+\begin{equation*}
+x = -\frac{\sqrt{33}}{7}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 1.3.6.1"><a tabindex="-1" href="#trig-any-angle-11-2" title="Copy heading and permalink for Solution 1.3.6.1" aria-label="Copy heading and permalink for Solution 1.3.6.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 1.3.6"><a tabindex="-1" href="#trig-any-angle-11" title="Copy heading and permalink for Example 1.3.6" aria-label="Copy heading and permalink for Example 1.3.6">🔗</a></div>
+</article>
+<article class="activity project-like" id="trig-any-angle-12"><h3 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.7</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="trig-any-angle-12-1-1">Find each value, if it exists.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-any-angle-12-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="trig-any-angle-12-1-2">
+<li id="trig-any-angle-12-1-2-1">
+<div class="para" id="p-derived-trig-any-angle-12-1-2-1">
+<span class="process-math">\(\sin(\pi)\)</span> and <span class="process-math">\(\cos(\pi)\)</span>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#trig-any-angle-12-1-2-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
+</li>
+<li id="trig-any-angle-12-1-2-2">
+<div class="para" id="p-derived-trig-any-angle-12-1-2-2"><span class="process-math">\(\displaystyle \tan\left(\dfrac{\pi}{2}\right)\)</span></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#trig-any-angle-12-1-2-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
+</li>
+</ol>
+<div class="solutions">
+<details id="trig-any-angle-12-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para" id="trig-any-angle-12-2-1">These angles have their terminal side on an <em class="emphasis">axis</em>, so we just read the point on the unit circle.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-any-angle-12-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="trig-any-angle-12-2-2">
+<li id="trig-any-angle-12-2-2-1">
+<div class="para" id="trig-any-angle-12-2-2-1-1">The angle <span class="process-math">\(\pi\)</span> is half a turn, which takes us to <span class="process-math">\((-1, 0)\text{.}\)</span> So <span class="process-math">\(\sin(\pi) = 0\)</span> and <span class="process-math">\(\cos(\pi) = -1\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-any-angle-12-2-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#trig-any-angle-12-2-2-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
+</li>
+<li id="trig-any-angle-12-2-2-2">
+<div class="para" id="trig-any-angle-12-2-2-2-1">The angle <span class="process-math">\(\frac{\pi}{2}\)</span> takes us to <span class="process-math">\((0,1)\text{.}\)</span> Then <span class="process-math">\(\tan\left(\frac{\pi}{2}\right) = \frac{y}{x} = \frac{1}{0}\text{,}\)</span> and we cannot divide by zero. So <span class="process-math">\(\tan\left(\frac{\pi}{2}\right)\)</span> is <dfn class="terminology">undefined</dfn>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-any-angle-12-2-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#trig-any-angle-12-2-2-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 1.3.7.1"><a tabindex="-1" href="#trig-any-angle-12-2" title="Copy heading and permalink for Solution 1.3.7.1" aria-label="Copy heading and permalink for Solution 1.3.7.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 1.3.7"><a tabindex="-1" href="#trig-any-angle-12" title="Copy heading and permalink for Example 1.3.7" aria-label="Copy heading and permalink for Example 1.3.7">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Subsection: Trigonometric Functions of Any Angle"><a tabindex="-1" href="#trig-any-angle" title="Copy heading and permalink for Subsection: Trigonometric Functions of Any Angle" aria-label="Copy heading and permalink for Subsection: Trigonometric Functions of Any Angle">🔗</a></div>
+</section>
+<section class="subsection" id="reference-angles">
+<h2 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber"></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Finding Exact Values with Reference Angles</span>
+</h2>
+<article class="definition definition-like" id="reference-angles-2"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.6</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Reference Angle.</span>
+</h3>
+<div class="para" id="reference-angles-2-2">Let <span class="process-math">\(\theta\)</span> be an angle in standard position whose terminal side is not on an axis. Its <dfn class="terminology">reference angle</dfn> is the positive acute angle between the terminal side and the <span class="process-math">\(x\)</span>-axis.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#reference-angles-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Definition 1.3.6: Reference Angle"><a tabindex="-1" href="#reference-angles-2" title="Copy heading and permalink for Definition 1.3.6: Reference Angle" aria-label="Copy heading and permalink for Definition 1.3.6: Reference Angle">🔗</a></div>
+</article>
+<div class="para" id="reference-angles-3">
+<dfn class="terminology">Careful:</dfn> we always measure to the <span class="process-math">\(x\)</span>-axis, never to the <span class="process-math">\(y\)</span>-axis.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#reference-angles-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="reference-angles-4">Why is this useful? The points of the unit circle with the same reference angle are mirror images of each other, so their coordinates are the same numbers <em class="emphasis">except for the signs</em>. And the quadrant tells us the signs. A common way to remember them is <dfn class="terminology">“All Students Take Calculus”</dfn>:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#reference-angles-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig-1-3-astc"><div class="image-box" style="width: 70%; margin-left: 15%; margin-right: 15%;"><img src="generated/latex-image/fig-1-3-astc-2.svg" role="img" class="contained" alt="The four quadrants. Quadrant 1, letter A: all functions are positive. Quadrant 2, letter S: only sine and its reciprocal cosecant are positive. Quadrant 3, letter T: only tangent and its reciprocal cotangent are positive. Quadrant 4, letter C: only cosine and its reciprocal secant are positive."></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.9<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>“All Students Take Calculus”: which functions are positive in each quadrant<div class="autopermalink" aria-hidden="true" data-description="Figure 1.3.9"><a tabindex="-1" href="#fig-1-3-astc" title="Copy heading and permalink for Figure 1.3.9" aria-label="Copy heading and permalink for Figure 1.3.9">🔗</a></div></figcaption>
+</figure>
+<article class="algorithm theorem-like" id="reference-angles-6"><h3 class="heading">
+<span class="type">Problem-Solving Strategy</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.7</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">How to Find Trigonometric Functions with a Reference Angle.</span>
+</h3>
+<ol class="decimal" id="reference-angles-6-2">
+<li id="reference-angles-6-2-1">
+<div class="para" id="p-derived-reference-angles-6-2-1">Draw the angle and find its <dfn class="terminology">quadrant</dfn>. If the angle is larger than one full turn, first add or subtract <span class="process-math">\(2\pi\)</span> (or <span class="process-math">\(360^\circ\)</span>) until it is easy to draw.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 1"><a tabindex="-1" href="#reference-angles-6-2-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li id="reference-angles-6-2-2">
+<div class="para" id="p-derived-reference-angles-6-2-2">Find the <dfn class="terminology">reference angle</dfn>.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 2"><a tabindex="-1" href="#reference-angles-6-2-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+<li id="reference-angles-6-2-3">
+<div class="para" id="p-derived-reference-angles-6-2-3">Find the function of the reference angle (from the special triangles).</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 3"><a tabindex="-1" href="#reference-angles-6-2-3" title="Copy heading and permalink for Item 3" aria-label="Copy heading and permalink for Item 3">🔗</a></div>
+</li>
+<li id="reference-angles-6-2-4">
+<div class="para" id="p-derived-reference-angles-6-2-4">Put the correct <dfn class="terminology">sign</dfn>, using “All Students Take Calculus.”</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 4"><a tabindex="-1" href="#reference-angles-6-2-4" title="Copy heading and permalink for Item 4" aria-label="Copy heading and permalink for Item 4">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Problem-Solving Strategy 1.3.7: How to Find Trigonometric Functions with a Reference Angle"><a tabindex="-1" href="#reference-angles-6" title="Copy heading and permalink for Problem-Solving Strategy 1.3.7: How to Find Trigonometric Functions with a Reference Angle" aria-label="Copy heading and permalink for Problem-Solving Strategy 1.3.7: How to Find Trigonometric Functions with a Reference Angle">🔗</a></div>
+</article>
+<article class="activity project-like" id="reference-angles-7"><h3 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.8</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="reference-angles-7-1-1">Find the exact value of <span class="process-math">\(\sec(-150^\circ)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#reference-angles-7-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details id="reference-angles-7-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para" id="reference-angles-7-2-1">Secant is the reciprocal of cosine, so we find <span class="process-math">\(\cos(-150^\circ)\)</span> first. The angle is negative, so we rotate <em class="emphasis">clockwise</em>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#reference-angles-7-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig-1-3-ref-example"><div class="image-box" style="width: 55%; margin-left: 22.5%; margin-right: 22.5%;"><img src="generated/latex-image/fig-1-3-ref-example-2.svg" role="img" class="contained" alt="A coordinate plane with a ray in the third quadrant. A clockwise arc from the positive x-axis to the ray is labeled negative 150 degrees. The acute angle between the ray and the negative x-axis is labeled 30 degrees, the reference angle."></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.10<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>The angle <span class="process-math">\(-150^\circ\)</span> and its reference angle <span class="process-math">\(30^\circ\)</span><div class="autopermalink" aria-hidden="true" data-description="Figure 1.3.10"><a tabindex="-1" href="#fig-1-3-ref-example" title="Copy heading and permalink for Figure 1.3.10" aria-label="Copy heading and permalink for Figure 1.3.10">🔗</a></div></figcaption>
+</figure>
+<ol class="decimal" id="reference-angles-7-2-3">
+<li id="reference-angles-7-2-3-1">
+<div class="para" id="p-derived-reference-angles-7-2-3-1">
+<dfn class="terminology">Quadrant:</dfn> the terminal side is in Quadrant III.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 1"><a tabindex="-1" href="#reference-angles-7-2-3-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li id="reference-angles-7-2-3-2">
+<div class="para" id="p-derived-reference-angles-7-2-3-2">
+<dfn class="terminology">Reference angle:</dfn> a rotation of <span class="process-math">\(180^\circ\)</span> would reach the negative <span class="process-math">\(x\)</span>-axis, and we stopped <span class="process-math">\(30^\circ\)</span> before it. The reference angle is <span class="process-math">\(30^\circ\text{.}\)</span>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 2"><a tabindex="-1" href="#reference-angles-7-2-3-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+<li id="reference-angles-7-2-3-3">
+<div class="para" id="p-derived-reference-angles-7-2-3-3">
+<dfn class="terminology">Value:</dfn> <span class="process-math">\(\cos(30^\circ) = \frac{\sqrt{3}}{2}\text{.}\)</span>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 3"><a tabindex="-1" href="#reference-angles-7-2-3-3" title="Copy heading and permalink for Item 3" aria-label="Copy heading and permalink for Item 3">🔗</a></div>
+</li>
+<li id="reference-angles-7-2-3-4">
+<div class="para" id="p-derived-reference-angles-7-2-3-4">
+<dfn class="terminology">Sign:</dfn> in Quadrant III only tangent (and cotangent) is positive, so cosine is negative.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 4"><a tabindex="-1" href="#reference-angles-7-2-3-4" title="Copy heading and permalink for Item 4" aria-label="Copy heading and permalink for Item 4">🔗</a></div>
+</li>
+</ol>
+<div class="para" id="reference-angles-7-2-4">Therefore <span class="process-math">\(\cos(-150^\circ) = -\frac{\sqrt{3}}{2}\text{,}\)</span> and<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#reference-angles-7-2-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="reference-angles-7-2-5">
+\begin{equation*}
+\sec(-150^\circ) = \frac{1}{\cos(-150^\circ)} = \frac{1}{-\sqrt{3}/2} = -\frac{2}{\sqrt{3}} = -\frac{2\sqrt{3}}{3}.
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 1.3.8.1"><a tabindex="-1" href="#reference-angles-7-2" title="Copy heading and permalink for Solution 1.3.8.1" aria-label="Copy heading and permalink for Solution 1.3.8.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 1.3.8"><a tabindex="-1" href="#reference-angles-7" title="Copy heading and permalink for Example 1.3.8" aria-label="Copy heading and permalink for Example 1.3.8">🔗</a></div>
+</article>
+<article class="activity project-like" id="reference-angles-8"><h3 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.9</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="reference-angles-8-1-1">Find the exact value.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#reference-angles-8-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="reference-angles-8-1-2">
+<li id="reference-angles-8-1-2-1">
+<div class="para" id="p-derived-reference-angles-8-1-2-1"><span class="process-math">\(\displaystyle \tan\left(\dfrac{5\pi}{3}\right)\)</span></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#reference-angles-8-1-2-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
+</li>
+<li id="reference-angles-8-1-2-2">
+<div class="para" id="p-derived-reference-angles-8-1-2-2"><span class="process-math">\(\displaystyle \sin\left(\dfrac{13\pi}{4}\right)\)</span></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#reference-angles-8-1-2-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
+</li>
+</ol>
+<div class="solutions">
+<details id="reference-angles-8-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="reference-angles-8-2-1">
+<li id="reference-angles-8-2-1-1">
+<div class="para" id="reference-angles-8-2-1-1-1">The angle <span class="process-math">\(\frac{5\pi}{3}\)</span> is in Quadrant IV, a little less than a full turn. What is missing to complete the turn is the reference angle: <span class="process-math">\(2\pi - \frac{5\pi}{3} = \frac{\pi}{3}\text{.}\)</span> In Quadrant IV only cosine (and secant) is positive, so tangent is negative:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#reference-angles-8-2-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="reference-angles-8-2-1-1-2">
+\begin{equation*}
+\tan\left(\frac{5\pi}{3}\right) = -\tan\left(\frac{\pi}{3}\right) = -\sqrt{3}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#reference-angles-8-2-1-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
+</li>
+<li id="reference-angles-8-2-1-2">
+<div class="para" id="reference-angles-8-2-1-2-1">The angle <span class="process-math">\(\frac{13\pi}{4}\)</span> is more than one full turn, so we subtract <span class="process-math">\(2\pi = \frac{8\pi}{4}\text{.}\)</span> We get <span class="process-math">\(\frac{13\pi}{4} - \frac{8\pi}{4} = \frac{5\pi}{4}\text{,}\)</span> which has the same terminal side. It is in Quadrant III, with reference angle <span class="process-math">\(\frac{5\pi}{4} - \pi = \frac{\pi}{4}\text{,}\)</span> and sine is negative there:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#reference-angles-8-2-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="reference-angles-8-2-1-2-2">
+\begin{equation*}
+\sin\left(\frac{13\pi}{4}\right) = \sin\left(\frac{5\pi}{4}\right) = -\sin\left(\frac{\pi}{4}\right) = -\frac{\sqrt{2}}{2}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#reference-angles-8-2-1-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 1.3.9.1"><a tabindex="-1" href="#reference-angles-8-2" title="Copy heading and permalink for Solution 1.3.9.1" aria-label="Copy heading and permalink for Solution 1.3.9.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 1.3.9"><a tabindex="-1" href="#reference-angles-8" title="Copy heading and permalink for Example 1.3.9" aria-label="Copy heading and permalink for Example 1.3.9">🔗</a></div>
+</article>
+<div class="para" id="reference-angles-9">
+<dfn class="terminology">Try it yourself:</dfn> drag the point around the unit circle. Watch how the gold side (cosine) and the rose side (sine) change sign from one quadrant to the next, while the reference angle always stays between <span class="process-math">\(0^\circ\)</span> and <span class="process-math">\(90^\circ\text{.}\)</span> Can you predict the signs before you look?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#reference-angles-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig-1-3-unit-circle-explorer"><div class="interactive-iframe-container"><iframe src="external/interactives/unit-circle-explorer.html" id="interactive-unit-circle" style="width:600px; height:450px; display: block; " title="Interactive unit circle with a draggable point. It shows the angle in degrees and radians, the quadrant, the reference angle, and the values of sine, cosine, and tangent, which are exact at the special angles."></iframe></div>
+<div class="interactive-iframe-container__opener"><a href="interactive-unit-circle.html" title="Open in new tab" aria-label="Open in new tab" target="_blank"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe89e;</span></a></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.11<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Interactive: exploring the unit circle and reference angles<div class="autopermalink" aria-hidden="true" data-description="Figure 1.3.11"><a tabindex="-1" href="#fig-1-3-unit-circle-explorer" title="Copy heading and permalink for Figure 1.3.11" aria-label="Copy heading and permalink for Figure 1.3.11">🔗</a></div></figcaption>
+</figure><div class="autopermalink" aria-hidden="true" data-description="Subsection: Finding Exact Values with Reference Angles"><a tabindex="-1" href="#reference-angles" title="Copy heading and permalink for Subsection: Finding Exact Values with Reference Angles" aria-label="Copy heading and permalink for Subsection: Finding Exact Values with Reference Angles">🔗</a></div>
+</section>
+<section class="subsection" id="trig-graphs">
+<h2 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber"></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Graphs of the Trigonometric Functions</span>
+</h2>
+<div class="para" id="trig-graphs-2">
+<a class="external" href="https://youtu.be/8oEjxGjAeQI" target="_blank">Video: Trigonometric Functions and Their Graphs</a><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-graphs-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="trig-graphs-3">So far we have seen sine and cosine as <em class="emphasis">ratios</em>. But every angle gives exactly one point on the unit circle, so sine and cosine are also <em class="emphasis">functions</em>: the input is the angle, and the output is a coordinate of the point. In calculus we usually call the input <span class="process-math">\(x\text{.}\)</span> <dfn class="terminology">Careful:</dfn> in <span class="process-math">\(y = \sin x\text{,}\)</span> the letter <span class="process-math">\(x\)</span> is the <em class="emphasis">angle</em>, not the <span class="process-math">\(x\)</span>-coordinate of the point on the circle.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-graphs-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="trig-graphs-4">
+<dfn class="terminology">Try it yourself:</dfn> press <em class="emphasis">Play</em>, or move the slider, to turn the angle from <span class="process-math">\(0\)</span> to <span class="process-math">\(2\pi\text{.}\)</span> The height of the point on the circle becomes the height of the graph of sine. Then choose cosine, where we follow the <em class="emphasis">horizontal</em> distance, and tangent.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-graphs-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig-1-3-circle-to-graph"><div class="interactive-iframe-container"><iframe src="external/interactives/circle-to-graph.html" id="interactive-circle-to-graph" style="width:600px; height:450px; display: block; " title="Interactive picture with the unit circle on the left and a graph on the right. As the angle turns from 0 to 2 pi, the graph of sine, cosine, or tangent is drawn from the matching length on the circle."></iframe></div>
+<div class="interactive-iframe-container__opener"><a href="interactive-circle-to-graph.html" title="Open in new tab" aria-label="Open in new tab" target="_blank"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe89e;</span></a></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.12<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Interactive: from the unit circle to the graph<div class="autopermalink" aria-hidden="true" data-description="Figure 1.3.12"><a tabindex="-1" href="#fig-1-3-circle-to-graph" title="Copy heading and permalink for Figure 1.3.12" aria-label="Copy heading and permalink for Figure 1.3.12">🔗</a></div></figcaption>
+</figure>
+<div class="para" id="trig-graphs-6">After one full turn we are back at the same point, so the values repeat. A function that repeats is called <dfn class="terminology">periodic</dfn>, and the length of the shortest repeating piece is its <dfn class="terminology">period</dfn>. Sine and cosine have period <span class="process-math">\(2\pi\text{:}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-graphs-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="trig-graphs-7">
+\begin{equation*}
+\sin(x + 2\pi) = \sin x, \qquad \cos(x + 2\pi) = \cos x
+\end{equation*}
+</div>
+<figure class="figure figure-like" id="fig-1-3-sin-cos"><div class="image-box" style="width: 95%; margin-left: 2.5%; margin-right: 2.5%;"><img src="generated/latex-image/fig-1-3-sin-cos-2.svg" role="img" class="contained" alt="Two graphs from negative 2 pi to 2 pi. The sine graph passes through the origin, reaches 1 at pi over 2, crosses zero at pi, reaches negative 1 at 3 pi over 2, and returns to zero at 2 pi. The cosine graph starts at 1 when x is 0, crosses zero at pi over 2, reaches negative 1 at pi, and returns to 1 at 2 pi."></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.13<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>The graphs of <span class="process-math">\(y = \sin x\)</span> and <span class="process-math">\(y = \cos x\text{,}\)</span> with one period highlighted<div class="autopermalink" aria-hidden="true" data-description="Figure 1.3.13"><a tabindex="-1" href="#fig-1-3-sin-cos" title="Copy heading and permalink for Figure 1.3.13" aria-label="Copy heading and permalink for Figure 1.3.13">🔗</a></div></figcaption>
+</figure>
+<div class="para" id="trig-graphs-9">The tangent function is different. Since <span class="process-math">\(\tan x = \frac{\sin x}{\cos x}\text{,}\)</span> it is undefined wherever <span class="process-math">\(\cos x = 0\text{,}\)</span> that is, at <span class="process-math">\(x = \pm\frac{\pi}{2}, \pm\frac{3\pi}{2}, \ldots\)</span> The graph has a <dfn class="terminology">vertical asymptote</dfn> at each of these values. Also, tangent repeats sooner: its period is only <span class="process-math">\(\pi\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-graphs-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig-1-3-tan"><div class="image-box" style="width: 70%; margin-left: 15%; margin-right: 15%;"><img src="generated/latex-image/fig-1-3-tan-2.svg" role="img" class="contained" alt="The tangent graph from negative 3 pi over 2 to 3 pi over 2. It has dashed vertical asymptotes at odd multiples of pi over 2. Between two asymptotes the graph rises from negative infinity to infinity, crossing zero at negative pi, 0, and pi."></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.14<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>The graph of <span class="process-math">\(y = \tan x\text{,}\)</span> with its vertical asymptotes<div class="autopermalink" aria-hidden="true" data-description="Figure 1.3.14"><a tabindex="-1" href="#fig-1-3-tan" title="Copy heading and permalink for Figure 1.3.14" aria-label="Copy heading and permalink for Figure 1.3.14">🔗</a></div></figcaption>
+</figure>
+<figure class="table table-like" id="table-1-3-graphs"><figcaption><span class="type">Table</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.15<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Domain, Range, Period, and Symmetry<div class="autopermalink" aria-hidden="true" data-description="Table 1.3.15: Domain, Range, Period, and Symmetry"><a tabindex="-1" href="#table-1-3-graphs" title="Copy heading and permalink for Table 1.3.15: Domain, Range, Period, and Symmetry" aria-label="Copy heading and permalink for Table 1.3.15: Domain, Range, Period, and Symmetry">🔗</a></div></figcaption><div class="tabular-box natural-width"><table class="tabular">
+<tr>
+<td class="c m b3 r0 l0 t0 lines">Function</td>
+<td class="c m b3 r0 l0 t0 lines">Domain</td>
+<td class="c m b3 r0 l0 t0 lines">Range</td>
+<td class="c m b3 r0 l0 t0 lines">Period</td>
+<td class="c m b3 r0 l0 t0 lines">Symmetry</td>
+</tr>
+<tr>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\sin x\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\((-\infty,\infty)\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\([-1,1]\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(2\pi\)</span></td>
+<td class="c m b0 r0 l0 t0 lines">odd</td>
+</tr>
+<tr>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\cos x\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\((-\infty,\infty)\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\([-1,1]\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(2\pi\)</span></td>
+<td class="c m b0 r0 l0 t0 lines">even</td>
+</tr>
+<tr>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\tan x\)</span></td>
+<td class="c m b0 r0 l0 t0 lines">all <span class="process-math">\(x\)</span> with <span class="process-math">\(\cos x \neq 0\)</span>
+</td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\((-\infty,\infty)\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\pi\)</span></td>
+<td class="c m b0 r0 l0 t0 lines">odd</td>
+</tr>
+<tr>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\csc x\)</span></td>
+<td class="c m b0 r0 l0 t0 lines">all <span class="process-math">\(x\)</span> with <span class="process-math">\(\sin x \neq 0\)</span>
+</td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\((-\infty,-1] \cup [1,\infty)\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(2\pi\)</span></td>
+<td class="c m b0 r0 l0 t0 lines">odd</td>
+</tr>
+<tr>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\sec x\)</span></td>
+<td class="c m b0 r0 l0 t0 lines">all <span class="process-math">\(x\)</span> with <span class="process-math">\(\cos x \neq 0\)</span>
+</td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\((-\infty,-1] \cup [1,\infty)\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(2\pi\)</span></td>
+<td class="c m b0 r0 l0 t0 lines">even</td>
+</tr>
+<tr>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\cot x\)</span></td>
+<td class="c m b0 r0 l0 t0 lines">all <span class="process-math">\(x\)</span> with <span class="process-math">\(\sin x \neq 0\)</span>
+</td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\((-\infty,\infty)\)</span></td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\pi\)</span></td>
+<td class="c m b0 r0 l0 t0 lines">odd</td>
+</tr>
+</table></div>
+</figure>
+<article class="activity project-like" id="trig-graphs-12"><h3 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.10</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="trig-graphs-12-1-1">Use the graph of <span class="process-math">\(f(x) = \sin x\)</span> on the interval <span class="process-math">\([0, 2\pi]\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-graphs-12-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="trig-graphs-12-1-2">
+<li id="trig-graphs-12-1-2-1">
+<div class="para" id="p-derived-trig-graphs-12-1-2-1">Where is <span class="process-math">\(f(x) = 0\text{?}\)</span>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#trig-graphs-12-1-2-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
+</li>
+<li id="trig-graphs-12-1-2-2">
+<div class="para" id="p-derived-trig-graphs-12-1-2-2">Where does <span class="process-math">\(f\)</span> reach its highest value and its lowest value?</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#trig-graphs-12-1-2-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
+</li>
+<li id="trig-graphs-12-1-2-3">
+<div class="para" id="p-derived-trig-graphs-12-1-2-3">On which intervals is <span class="process-math">\(f\)</span> increasing? Decreasing?</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#trig-graphs-12-1-2-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
+</li>
+</ol>
+<div class="solutions">
+<details id="trig-graphs-12-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="trig-graphs-12-2-1">
+<li id="trig-graphs-12-2-1-1">
+<div class="para" id="p-derived-trig-graphs-12-2-1-1">The graph crosses the <span class="process-math">\(x\)</span>-axis at <span class="process-math">\(x = 0\text{,}\)</span> <span class="process-math">\(x = \pi\text{,}\)</span> and <span class="process-math">\(x = 2\pi\text{.}\)</span>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#trig-graphs-12-2-1-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
+</li>
+<li id="trig-graphs-12-2-1-2">
+<div class="para" id="p-derived-trig-graphs-12-2-1-2">The highest value is <span class="process-math">\(1\text{,}\)</span> at <span class="process-math">\(x = \frac{\pi}{2}\text{.}\)</span> The lowest value is <span class="process-math">\(-1\text{,}\)</span> at <span class="process-math">\(x = \frac{3\pi}{2}\text{.}\)</span>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#trig-graphs-12-2-1-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
+</li>
+<li id="trig-graphs-12-2-1-3">
+<div class="para" id="p-derived-trig-graphs-12-2-1-3">It is increasing on <span class="process-math">\(\left(0, \frac{\pi}{2}\right)\)</span> and <span class="process-math">\(\left(\frac{3\pi}{2}, 2\pi\right)\text{,}\)</span> and decreasing on <span class="process-math">\(\left(\frac{\pi}{2}, \frac{3\pi}{2}\right)\text{.}\)</span>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#trig-graphs-12-2-1-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
+</li>
+</ol>
+<div class="para" id="trig-graphs-12-2-2">Now look at the graph of <span class="process-math">\(\cos x\text{.}\)</span> It is <em class="emphasis">positive</em> exactly where sine is increasing, and <em class="emphasis">negative</em> exactly where sine is decreasing. This is not a coincidence: in Chapter 3 we will see that the derivative of <span class="process-math">\(\sin x\)</span> is <span class="process-math">\(\cos x\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-graphs-12-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 1.3.10.1"><a tabindex="-1" href="#trig-graphs-12-2" title="Copy heading and permalink for Solution 1.3.10.1" aria-label="Copy heading and permalink for Solution 1.3.10.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 1.3.10"><a tabindex="-1" href="#trig-graphs-12" title="Copy heading and permalink for Example 1.3.10" aria-label="Copy heading and permalink for Example 1.3.10">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Subsection: Graphs of the Trigonometric Functions"><a tabindex="-1" href="#trig-graphs" title="Copy heading and permalink for Subsection: Graphs of the Trigonometric Functions" aria-label="Copy heading and permalink for Subsection: Graphs of the Trigonometric Functions">🔗</a></div>
+</section>
+<section class="subsection" id="trig-identities">
+<h2 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber"></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Trigonometric Identities</span>
+</h2>
+<div class="para" id="trig-identities-2">An <dfn class="terminology">identity</dfn> is an equation that is true for <em class="emphasis">every</em> value of the variable where both sides are defined. We use identities to rewrite an expression in a simpler form, and this will help us with limits, derivatives, and integrals.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-identities-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="trig-identities-3">
+<a class="external" href="https://youtu.be/Ql7ducUjiG0" target="_blank">Video: Fundamental Trigonometric Identities</a><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-identities-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<article class="definition definition-like" id="trig-identities-4"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.8</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Fundamental Identities.</span>
+</h3>
+<div class="para" id="trig-identities-4-2">
+<dfn class="terminology">Reciprocal identities:</dfn><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-identities-4-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="trig-identities-4-3">
+\begin{equation*}
+\csc\theta = \frac{1}{\sin\theta} \qquad \sec\theta = \frac{1}{\cos\theta} \qquad \cot\theta = \frac{1}{\tan\theta}
+\end{equation*}
+</div>
+<div class="para" id="trig-identities-4-4">
+<dfn class="terminology">Quotient identities:</dfn><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-identities-4-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="trig-identities-4-5">
+\begin{equation*}
+\tan\theta = \frac{\sin\theta}{\cos\theta} \qquad \cot\theta = \frac{\cos\theta}{\sin\theta}
+\end{equation*}
+</div>
+<div class="para" id="trig-identities-4-6">
+<dfn class="terminology">Pythagorean identities:</dfn><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-identities-4-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="trig-identities-4-7">
+\begin{equation*}
+\sin^2\theta + \cos^2\theta = 1 \qquad 1 + \tan^2\theta = \sec^2\theta \qquad 1 + \cot^2\theta = \csc^2\theta
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Definition 1.3.8: Fundamental Identities"><a tabindex="-1" href="#trig-identities-4" title="Copy heading and permalink for Definition 1.3.8: Fundamental Identities" aria-label="Copy heading and permalink for Definition 1.3.8: Fundamental Identities">🔗</a></div>
+</article>
+<div class="para" id="trig-identities-5">The first Pythagorean identity is just the unit circle equation <span class="process-math">\(x^2 + y^2 = 1\)</span> with <span class="process-math">\(x = \cos\theta\)</span> and <span class="process-math">\(y = \sin\theta\text{.}\)</span> If we divide it by <span class="process-math">\(\cos^2\theta\)</span> we get the second one, and if we divide it by <span class="process-math">\(\sin^2\theta\)</span> we get the third one. So you only need to remember the first.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-identities-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="trig-identities-6">
+<dfn class="terminology">Notation:</dfn> <span class="process-math">\(\sin^2\theta\)</span> means <span class="process-math">\((\sin\theta)^2\text{:}\)</span> first find the sine, then square it.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-identities-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<article class="activity project-like" id="trig-identities-7"><h3 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.11</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="trig-identities-7-1-1">Suppose <span class="process-math">\(\sin\theta = \dfrac{2}{3}\)</span> and <span class="process-math">\(\theta\)</span> is in Quadrant II. Find <span class="process-math">\(\cos\theta\)</span> and <span class="process-math">\(\tan\theta\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-identities-7-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details id="trig-identities-7-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para" id="trig-identities-7-2-1">We know the sine and we want the cosine, so we use <span class="process-math">\(\sin^2\theta + \cos^2\theta = 1\text{:}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-identities-7-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="trig-identities-7-2-2">
+\begin{equation*}
+\cos^2\theta = 1 - \left(\frac{2}{3}\right)^2 = 1 - \frac{4}{9} = \frac{5}{9} \implies \cos\theta = \pm\frac{\sqrt{5}}{3}
+\end{equation*}
+</div>
+<div class="para" id="trig-identities-7-2-3">In Quadrant II cosine is negative, so <span class="process-math">\(\cos\theta = -\dfrac{\sqrt{5}}{3}\text{.}\)</span> Then<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-identities-7-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="trig-identities-7-2-4">
+\begin{equation*}
+\tan\theta = \frac{\sin\theta}{\cos\theta} = \frac{2/3}{-\sqrt{5}/3} = -\frac{2}{\sqrt{5}} = -\frac{2\sqrt{5}}{5}.
+\end{equation*}
+</div>
+<div class="para" id="trig-identities-7-2-5">
+<dfn class="terminology">Common mistake:</dfn> forgetting the <span class="process-math">\(\pm\)</span> when taking the square root. The identity does not know the quadrant; <em class="emphasis">you</em> have to choose the sign.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-identities-7-2-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 1.3.11.1"><a tabindex="-1" href="#trig-identities-7-2" title="Copy heading and permalink for Solution 1.3.11.1" aria-label="Copy heading and permalink for Solution 1.3.11.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 1.3.11"><a tabindex="-1" href="#trig-identities-7" title="Copy heading and permalink for Example 1.3.11" aria-label="Copy heading and permalink for Example 1.3.11">🔗</a></div>
+</article>
+<article class="activity project-like" id="trig-identities-8"><h3 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.12</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="trig-identities-8-1-1">Simplify <span class="process-math">\(\dfrac{1 - \cos^2 x}{\sin x \cos x}\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-identities-8-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details id="trig-identities-8-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para" id="trig-identities-8-2-1">The numerator looks like part of the Pythagorean identity: <span class="process-math">\(1 - \cos^2 x = \sin^2 x\text{.}\)</span> So<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-identities-8-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="trig-identities-8-2-2">
+\begin{equation*}
+\frac{1 - \cos^2 x}{\sin x \cos x} = \frac{\sin^2 x}{\sin x \cos x} = \frac{\cancel{\sin x} \cdot \sin x}{\cancel{\sin x} \cdot \cos x} = \frac{\sin x}{\cos x} = \tan x.
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 1.3.12.1"><a tabindex="-1" href="#trig-identities-8-2" title="Copy heading and permalink for Solution 1.3.12.1" aria-label="Copy heading and permalink for Solution 1.3.12.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 1.3.12"><a tabindex="-1" href="#trig-identities-8" title="Copy heading and permalink for Example 1.3.12" aria-label="Copy heading and permalink for Example 1.3.12">🔗</a></div>
+</article>
+<div class="para" id="trig-identities-9">The next identities are used less often, but we will need some of them later in the course. You should know that they exist and how to use them.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-identities-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="trig-identities-10">
+<a class="external" href="https://youtu.be/a70-dYvDJZY" target="_blank">Video: More Trigonometric Identities</a><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-identities-10" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<article class="definition definition-like" id="trig-identities-11"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.9</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">More Identities.</span>
+</h3>
+<div class="para" id="trig-identities-11-2">
+<dfn class="terminology">Sum and difference:</dfn><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-identities-11-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="trig-identities-11-3">
+\begin{align*}
+\sin(x \pm y) \amp= \sin x \cos y \pm \cos x \sin y\\
+\cos(x \pm y) \amp= \cos x \cos y \mp \sin x \sin y
+\end{align*}
+</div>
+<div class="para" id="trig-identities-11-4">
+<dfn class="terminology">Double angle:</dfn><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-identities-11-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="trig-identities-11-5">
+\begin{align*}
+\sin(2\theta) \amp= 2\sin\theta\cos\theta\\
+\cos(2\theta) \amp= \cos^2\theta - \sin^2\theta = 1 - 2\sin^2\theta = 2\cos^2\theta - 1
+\end{align*}
+</div>
+<div class="para" id="trig-identities-11-6">
+<dfn class="terminology">Power reducing:</dfn><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-identities-11-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="trig-identities-11-7">
+\begin{equation*}
+\sin^2\theta = \frac{1 - \cos(2\theta)}{2} \qquad \cos^2\theta = \frac{1 + \cos(2\theta)}{2}
+\end{equation*}
+</div>
+<div class="para" id="trig-identities-11-8">
+<dfn class="terminology">Half angle</dfn> (the sign depends on the quadrant of <span class="process-math">\(\frac{\theta}{2}\)</span>):<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-identities-11-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="trig-identities-11-9">
+\begin{equation*}
+\sin\frac{\theta}{2} = \pm\sqrt{\frac{1 - \cos\theta}{2}} \qquad \cos\frac{\theta}{2} = \pm\sqrt{\frac{1 + \cos\theta}{2}}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Definition 1.3.9: More Identities"><a tabindex="-1" href="#trig-identities-11" title="Copy heading and permalink for Definition 1.3.9: More Identities" aria-label="Copy heading and permalink for Definition 1.3.9: More Identities">🔗</a></div>
+</article>
+<div class="para" id="trig-identities-12">
+<dfn class="terminology">Careful:</dfn> <span class="process-math">\(\sin(x+y)\)</span> is <em class="emphasis">not</em> <span class="process-math">\(\sin x + \sin y\text{,}\)</span> and <span class="process-math">\(\sin(2\theta)\)</span> is <em class="emphasis">not</em> <span class="process-math">\(2\sin\theta\text{.}\)</span> For example, <span class="process-math">\(\sin\left(2 \cdot \frac{\pi}{2}\right) = \sin(\pi) = 0\text{,}\)</span> but <span class="process-math">\(2\sin\left(\frac{\pi}{2}\right) = 2\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-identities-12" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<article class="activity project-like" id="trig-identities-13"><h3 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.13</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="trig-identities-13-1-1">
+<li id="trig-identities-13-1-1-1">
+<div class="para" id="p-derived-trig-identities-13-1-1-1">Find the exact value of <span class="process-math">\(\cos(75^\circ)\text{.}\)</span>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#trig-identities-13-1-1-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
+</li>
+<li id="trig-identities-13-1-1-2">
+<div class="para" id="p-derived-trig-identities-13-1-1-2">If <span class="process-math">\(\sin\theta = \dfrac{2}{3}\)</span> and <span class="process-math">\(\theta\)</span> is in Quadrant II, find <span class="process-math">\(\sin(2\theta)\text{.}\)</span>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#trig-identities-13-1-1-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
+</li>
+</ol>
+<div class="solutions">
+<details id="trig-identities-13-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="trig-identities-13-2-1">
+<li id="trig-identities-13-2-1-1">
+<div class="para" id="trig-identities-13-2-1-1-1">We write <span class="process-math">\(75^\circ\)</span> as a sum of special angles, <span class="process-math">\(75^\circ = 45^\circ + 30^\circ\text{:}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-identities-13-2-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="trig-identities-13-2-1-1-2">
+\begin{align*}
+\cos(45^\circ + 30^\circ) \amp= \cos 45^\circ \cos 30^\circ - \sin 45^\circ \sin 30^\circ\\
+\amp= \frac{\sqrt{2}}{2} \cdot \frac{\sqrt{3}}{2} - \frac{\sqrt{2}}{2} \cdot \frac{1}{2} = \frac{\sqrt{6} - \sqrt{2}}{4}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#trig-identities-13-2-1-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
+</li>
+<li id="trig-identities-13-2-1-2">
+<div class="para" id="trig-identities-13-2-1-2-1">We already found <span class="process-math">\(\cos\theta = -\frac{\sqrt{5}}{3}\)</span> for this angle. So<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-identities-13-2-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="trig-identities-13-2-1-2-2">
+\begin{equation*}
+\sin(2\theta) = 2\sin\theta\cos\theta = 2 \cdot \frac{2}{3} \cdot \left(-\frac{\sqrt{5}}{3}\right) = -\frac{4\sqrt{5}}{9}.
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#trig-identities-13-2-1-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 1.3.13.1"><a tabindex="-1" href="#trig-identities-13-2" title="Copy heading and permalink for Solution 1.3.13.1" aria-label="Copy heading and permalink for Solution 1.3.13.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 1.3.13"><a tabindex="-1" href="#trig-identities-13" title="Copy heading and permalink for Example 1.3.13" aria-label="Copy heading and permalink for Example 1.3.13">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Subsection: Trigonometric Identities"><a tabindex="-1" href="#trig-identities" title="Copy heading and permalink for Subsection: Trigonometric Identities" aria-label="Copy heading and permalink for Subsection: Trigonometric Identities">🔗</a></div>
+</section>
+<section class="subsection" id="trig-equations">
+<h2 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber"></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Solving Trigonometric Equations</span>
+</h2>
+<div class="para" id="trig-equations-2">
+<a class="external" href="https://youtu.be/aq4b24jcZOc" target="_blank">Video: Solving Trigonometric Equations</a><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-equations-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="trig-equations-3">An identity is true for all angles. A <dfn class="terminology">trigonometric equation</dfn> is true only for <em class="emphasis">some</em> angles, and we want to find them. We use the same reference angles as before, but now we work backwards: we know the value and we look for the angle.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-equations-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<article class="algorithm theorem-like" id="trig-equations-4"><h3 class="heading">
+<span class="type">Problem-Solving Strategy</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.10</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">How to Solve a Trigonometric Equation on <span class="process-math">\([0, 2\pi)\)</span>.</span>
+</h3>
+<ol class="decimal" id="trig-equations-4-2">
+<li id="trig-equations-4-2-1">
+<div class="para" id="p-derived-trig-equations-4-2-1">Use algebra (and identities, if needed) to get equations like <span class="process-math">\(\sin x = k\)</span> or <span class="process-math">\(\cos x = k\text{.}\)</span>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 1"><a tabindex="-1" href="#trig-equations-4-2-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li id="trig-equations-4-2-2">
+<div class="para" id="p-derived-trig-equations-4-2-2">Find the <dfn class="terminology">reference angle</dfn> from the special angles.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 2"><a tabindex="-1" href="#trig-equations-4-2-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+<li id="trig-equations-4-2-3">
+<div class="para" id="p-derived-trig-equations-4-2-3">Use the <dfn class="terminology">sign</dfn> of <span class="process-math">\(k\)</span> to decide the quadrants, and write the angle in each one.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 3"><a tabindex="-1" href="#trig-equations-4-2-3" title="Copy heading and permalink for Item 3" aria-label="Copy heading and permalink for Item 3">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Problem-Solving Strategy 1.3.10: How to Solve a Trigonometric Equation on [0, 2\pi)"><a tabindex="-1" href="#trig-equations-4" title="Copy heading and permalink for Problem-Solving Strategy 1.3.10: How to Solve a Trigonometric Equation on [0, 2\pi)" aria-label="Copy heading and permalink for Problem-Solving Strategy 1.3.10: How to Solve a Trigonometric Equation on [0, 2\pi)">🔗</a></div>
+</article>
+<article class="activity project-like" id="trig-equations-5"><h3 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.14</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="trig-equations-5-1-1">Find all solutions of <span class="process-math">\(2\cos x + 1 = 0\)</span> on the interval <span class="process-math">\([0, 2\pi)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-equations-5-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details id="trig-equations-5-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para" id="trig-equations-5-2-1">First isolate the cosine: <span class="process-math">\(\cos x = -\frac{1}{2}\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-equations-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="trig-equations-5-2-2">The reference angle is <span class="process-math">\(\frac{\pi}{3}\text{,}\)</span> because <span class="process-math">\(\cos\left(\frac{\pi}{3}\right) = \frac{1}{2}\text{.}\)</span> Cosine is <em class="emphasis">negative</em> in Quadrants II and III, so there are two solutions:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-equations-5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="trig-equations-5-2-3">
+\begin{equation*}
+\text{Quadrant II: } x = \pi - \frac{\pi}{3} = \frac{2\pi}{3} \qquad \text{Quadrant III: } x = \pi + \frac{\pi}{3} = \frac{4\pi}{3}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 1.3.14.1"><a tabindex="-1" href="#trig-equations-5-2" title="Copy heading and permalink for Solution 1.3.14.1" aria-label="Copy heading and permalink for Solution 1.3.14.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 1.3.14"><a tabindex="-1" href="#trig-equations-5" title="Copy heading and permalink for Example 1.3.14" aria-label="Copy heading and permalink for Example 1.3.14">🔗</a></div>
+</article>
+<article class="activity project-like" id="trig-equations-6"><h3 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.15</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="trig-equations-6-1-1">Find all solutions of <span class="process-math">\(\sin(2x) = \sin x\)</span> on the interval <span class="process-math">\([0, 2\pi)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-equations-6-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details id="trig-equations-6-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para" id="trig-equations-6-2-1">One side has the angle <span class="process-math">\(2x\)</span> and the other has <span class="process-math">\(x\text{.}\)</span> The double angle identity gives us the same angle everywhere. Then we move everything to one side and factor:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-equations-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="trig-equations-6-2-2">
+\begin{align*}
+2\sin x\cos x \amp= \sin x\\
+2\sin x\cos x - \sin x \amp= 0\\
+\sin x\,(2\cos x - 1) \amp= 0
+\end{align*}
+</div>
+<div class="para" id="trig-equations-6-2-3">So one of the two factors must be zero:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-equations-6-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<ul class="disc" id="trig-equations-6-2-4">
+<li id="trig-equations-6-2-4-1">
+<div class="para" id="p-derived-trig-equations-6-2-4-1">
+<span class="process-math">\(\sin x = 0\)</span> gives <span class="process-math">\(x = 0\)</span> and <span class="process-math">\(x = \pi\text{.}\)</span>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#trig-equations-6-2-4-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="trig-equations-6-2-4-2">
+<div class="para" id="p-derived-trig-equations-6-2-4-2">
+<span class="process-math">\(\cos x = \frac{1}{2}\)</span> gives <span class="process-math">\(x = \frac{\pi}{3}\)</span> (Quadrant I) and <span class="process-math">\(x = 2\pi - \frac{\pi}{3} = \frac{5\pi}{3}\)</span> (Quadrant IV).</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#trig-equations-6-2-4-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+</ul>
+<div class="displaymath process-math" id="trig-equations-6-2-5">
+\begin{equation*}
+x = 0,\ \frac{\pi}{3},\ \pi,\ \frac{5\pi}{3}
+\end{equation*}
+</div>
+<div class="para" id="trig-equations-6-2-6">
+<dfn class="terminology">Common mistake:</dfn> dividing both sides by <span class="process-math">\(\sin x\)</span> at the beginning. When <span class="process-math">\(\sin x = 0\)</span> that is dividing by zero, and we would lose the solutions <span class="process-math">\(x = 0\)</span> and <span class="process-math">\(x = \pi\text{.}\)</span> Factor instead of dividing.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-equations-6-2-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 1.3.15.1"><a tabindex="-1" href="#trig-equations-6-2" title="Copy heading and permalink for Solution 1.3.15.1" aria-label="Copy heading and permalink for Solution 1.3.15.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 1.3.15"><a tabindex="-1" href="#trig-equations-6" title="Copy heading and permalink for Example 1.3.15" aria-label="Copy heading and permalink for Example 1.3.15">🔗</a></div>
+</article>
+<div class="para" id="trig-equations-7">We will use all of this very soon. In Chapter 2 we will study the limit of <span class="process-math">\(\frac{\sin x}{x}\)</span> as <span class="process-math">\(x\)</span> approaches <span class="process-math">\(0\text{,}\)</span> in Chapter 3 we will find the derivatives of the six trigonometric functions, and in Chapter 4 we will solve trigonometric equations to find maximum and minimum values.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#trig-equations-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Subsection: Solving Trigonometric Equations"><a tabindex="-1" href="#trig-equations" title="Copy heading and permalink for Subsection: Solving Trigonometric Equations" aria-label="Copy heading and permalink for Subsection: Solving Trigonometric Equations">🔗</a></div>
+</section><div class="autopermalink" aria-hidden="true" data-description="Section 1.3: Trigonometric Functions"><a tabindex="-1" href="#section-1-3" title="Copy heading and permalink for Section 1.3: Trigonometric Functions" aria-label="Copy heading and permalink for Section 1.3: Trigonometric Functions">🔗</a></div>
+</section>
+</div>
+<div id="ptx-content-footer" class="ptx-content-footer">
+<a class="previous-button button" href="section-1-2.html" title="Previous"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">Prev</span></a><a class="top-button button" href="#" title="Top"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Top</span></a><a class="next-button button" href="section-1-4.html" title="Next"><span class="name">Next</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a>
+</div></main>
+</div>
+<div id="ptx-page-footer" class="ptx-page-footer">
+<a class="pretext-link" href="https://pretextbook.org" title="PreTeXt"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" height="100%" viewBox="338 3000 8772 6866" role="img"><title>PreTeXt logo</title><g style="stroke-width:.025in; stroke:currentColor; fill:none"><polyline points="472,3590 472,9732 " style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round; "></polyline><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,9448 A 4660 4660  0  0  1  8598  9259"></path><path style="stroke-width:174;stroke-linecap:butt;" d="M 4488,9685 A 4228 4228  0  0  0   472  9732"></path><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,3590 A 4241 4241  0  0  1  8598  3496"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,3496  A 4241 4241  0  0  1  4724  3590"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,9259  A 4507 4507  0  0  1  4724  9448"></path><polyline points="5385,4299 4062,8125" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8598,3496 8598,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="850,3496 850,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="4960,9685 4488,9685" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="3070,4582 1889,6141 3070,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="6418,4582 7600,6141 6418,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8976,3590 8976,9732" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><path style="stroke-width:174;stroke-linecap:butt;" d="M 4960,9685 A 4228 4228  0  0  1  8976  9732"></path></g></svg></div></a><a class="runestone-link" href="https://runestone.academy" title="Runestone Academy"><img class="logo" alt="Runestone Academy logo" src="data:image/png;base64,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"></a><a class="mathjax-link" href="https://www.mathjax.org" title="MathJax"><img class="logo" alt="MathJax logo" src="data:image/png;base64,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"></a>
+</div>
+</body>
+</html>

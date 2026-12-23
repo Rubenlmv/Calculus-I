@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit circle and reference angles</title>
+<!--
+  Interactive for Calculus I, Section 1.3 (Trigonometric Functions: unit circle, reference angles, signs).
+  Self-contained: no libraries, no network. Embedded with
+  <interactive iframe="interactives/unit-circle-explorer.html"> in section1-3.ptx.
+  Colors match the site theme and the TikZ figures: cosine = gold (x), sine = rose (y), reference angle = teal.
+-->
+<style>
+  :root {
+    --bg: #ffffff; --panel: #f7f9fc; --ink: #071b35; --muted: #42536b;
+    --line: #d7e0eb; --axis: #9aa8ba;
+    --ref: #187E87; --sin: #B63F4C; --cos: #B76D16; --gold: #ffda00;
+    --btn: #071b35; --btn-ink: #ffffff; --chip: #eef2f7;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b1422; --panel: #13213a; --ink: #e6ebf2; --muted: #a9b6c8;
+    --line: #24375a; --axis: #4b5d7a;
+    --ref: #4fc3cc; --sin: #f07c8a; --cos: #f0b45a;
+    --btn: #ffda00; --btn-ink: #071b35; --chip: #16253d;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+    font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .wrap { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); height: 100%; min-height: 0; }
+  .stage { position: relative; min-width: 0; min-height: 0; }
+  svg { width: 100%; height: 100%; display: block; touch-action: none; user-select: none; cursor: pointer; }
+  .panel { background: var(--panel); border-left: 1px solid var(--line); padding: 10px 14px;
+    display: flex; flex-direction: column; gap: 8px; overflow-y: auto; font-size: 14px; }
+  .label { font-family: ui-monospace, "IBM Plex Mono", Menlo, Consolas, monospace;
+    font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .val { font-family: Georgia, "Times New Roman", serif; font-size: 18px; font-weight: 700;
+    background: var(--chip); border: 1px solid var(--line); border-radius: 8px; padding: 2px 10px; margin-top: 2px; }
+  .fns { display: grid; gap: 4px; margin-top: 2px; font-family: Georgia, "Times New Roman", serif; font-size: 16px; }
+  .fns div { background: var(--chip); border: 1px solid var(--line); border-radius: 8px; padding: 2px 10px;
+    display: flex; justify-content: space-between; align-items: center; gap: 6px; min-height: 32px; }
+  .fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .8em; line-height: 1.15; }
+  .fr span:first-child { border-bottom: 1.3px solid currentColor; padding: 0 2px; }
+  .ref { color: var(--ref); } .sin { color: var(--sin); } .cos { color: var(--cos); }
+  .note { font-size: 12.5px; color: var(--muted); }
+  button { font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; width: 100%;
+    border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; background: transparent; color: var(--ink); }
+  button[aria-pressed="true"] { background: var(--btn); color: var(--btn-ink); border-color: var(--btn); }
+  button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .handle:focus { outline: none; }
+  .handle:focus-visible .ring { stroke-width: .05; }
+  .hint { position: absolute; left: 10px; top: 8px; font-size: 12px; color: var(--muted);
+    background: color-mix(in srgb, var(--bg) 85%, transparent); padding: 2px 8px; border-radius: 6px; }
+  @media (max-width: 560px) {
+    .wrap { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+    .panel { border-left: 0; border-top: 1px solid var(--line); padding: 5px 8px; gap: 4px; font-size: 12px; }
+    .label { font-size: 9px; letter-spacing: .04em; }
+    .two { display: grid; grid-template-columns: 1.2fr 1fr; gap: 6px; }
+    .val { font-size: 13px; padding: 1px 6px; margin-top: 0; }
+    .fns { grid-template-columns: repeat(3, 1fr); font-size: 12px; margin-top: 0; }
+    .fns div { padding: 0 6px; min-height: 28px; }
+    .fnlabel, .note, .hint { display: none; }
+    button { padding: 2px 8px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stage">
+    <svg id="svg" viewBox="-1.45 -1.42 2.9 2.84" role="application"
+         aria-label="Unit circle. Drag the point around the circle, or focus it and use the arrow keys.">
+      <g id="quads" font-size=".09" fill="var(--muted)" text-anchor="middle"></g>
+      <line x1="-1.35" y1="0" x2="1.35" y2="0" stroke="var(--axis)" stroke-width=".01"/>
+      <line x1="0" y1="-1.35" x2="0" y2="1.35" stroke="var(--axis)" stroke-width=".01"/>
+      <text x="1.38" y=".04" font-size=".1" font-style="italic" fill="var(--muted)">x</text>
+      <text x=".05" y="-1.32" font-size=".1" font-style="italic" fill="var(--muted)">y</text>
+      <circle r="1" fill="none" stroke="var(--axis)" stroke-width=".018"/>
+      <g id="ticks" fill="var(--axis)"></g>
+      <path id="refw" fill="var(--ref)" opacity=".22"/>
+      <path id="refa" fill="none" stroke="var(--ref)" stroke-width=".02"/>
+      <path id="arc" fill="none" stroke="var(--ink)" stroke-width=".014"/>
+      <line id="ray" x1="0" y1="0" stroke="var(--ink)" stroke-width=".022"/>
+      <line id="cosl" x1="0" y1="0" y2="0" stroke="var(--cos)" stroke-width=".04" stroke-linecap="round"/>
+      <line id="sinl" y1="0" stroke="var(--sin)" stroke-width=".04" stroke-linecap="round"/>
+      <text id="cost" font-size=".1" font-weight="700" fill="var(--cos)" text-anchor="middle">cos θ</text>
+      <text id="sint" font-size=".1" font-weight="700" fill="var(--sin)">sin θ</text>
+      <g id="handle" class="handle" tabindex="0" role="slider" aria-label="Angle" aria-valuemin="0" aria-valuemax="359" style="cursor: grab">
+        <circle r=".14" fill="transparent"/>
+        <circle class="ring" r=".075" fill="none" stroke="var(--gold)" stroke-width=".022"/>
+        <circle r=".045" fill="var(--ink)"/>
+      </g>
+    </svg>
+    <div class="hint" id="hint">Drag the point around the circle</div>
+  </div>
+
+  <div class="panel">
+    <div class="two">
+      <div><div class="label">Angle θ</div><div class="val" id="ang"></div></div>
+      <div><div class="label ref">Reference angle</div><div class="val ref" id="ref"></div></div>
+    </div>
+    <div>
+      <div class="label fnlabel">Values</div>
+      <div class="fns">
+        <div class="cos"><span>cos θ</span><b id="vc"></b></div>
+        <div class="sin"><span>sin θ</span><b id="vs"></b></div>
+        <div><span>tan θ</span><b id="vt"></b></div>
+      </div>
+    </div>
+    <div aria-live="polite" id="quad"></div>
+    <div class="note" id="note"></div>
+    <button id="snap" aria-pressed="true">Special angles only</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  // Dark mode: follow the PreTeXt page that embeds us (same origin), else the OS.
+  function syncTheme() {
+    let dark = false;
+    try { dark = window.parent.document.documentElement.classList.contains('dark-mode'); }
+    catch (e) { dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches; }
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  }
+  syncTheme();
+  try {
+    new MutationObserver(syncTheme).observe(window.parent.document.documentElement,
+      { attributes: true, attributeFilter: ['class'] });
+  } catch (e) {}
+
+  const $ = id => document.getElementById(id);
+  const set = (el, a) => { for (const k in a) el.setAttribute(k, a[k]); };
+  const SPECIAL = [0, 30, 45, 60, 90, 120, 135, 150, 180, 210, 225, 240, 270, 300, 315, 330];
+  let deg = 150, snap = true;
+
+  const fr = (n, d) => `<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+  const gcd = (a, b) => b ? gcd(b, a % b) : a;
+  function radians(d) {                       // d (whole degrees) as an exact multiple of pi
+    if (d === 0) return '0';
+    const s = d < 0 ? '−' : ''; d = Math.abs(d);
+    const g = gcd(d, 180), n = d / g, m = 180 / g, top = (n === 1 ? '' : n) + 'π';
+    return s + (m === 1 ? top : fr(top, m));
+  }
+  const dec = v => (Math.abs(v) < 5e-4 ? 0 : v).toFixed(3).replace('-', '−');
+  // exact sine, cosine, tangent of an acute special angle (or 0, 90)
+  const S = { 0: '0', 30: fr(1, 2), 45: fr('√2', 2), 60: fr('√3', 2), 90: '1' };
+  const T = { 0: '0', 30: fr('√3', 3), 45: '1', 60: '√3' };
+  const signed = (txt, neg) => (neg && txt !== '0' ? '−' : '') + txt;
+
+  $('ticks').innerHTML = SPECIAL.map(d => {
+    const t = d * Math.PI / 180; return `<circle cx="${Math.cos(t)}" cy="${-Math.sin(t)}" r=".018"/>`; }).join('');
+  $('quads').innerHTML = [['I: All', 1, -1], ['II: Sine', -1, -1], ['III: Tangent', -1, 1], ['IV: Cosine', 1, 1]]
+    .map(([s, x, y], i) => `<text id="q${i + 1}" x="${x * 1.08}" y="${y * 1.22}">${s}</text>`).join('');
+
+  function arcPath(r, a, b, wedge) {          // angles in degrees, counterclockwise from a to b
+    const p = d => [r * Math.cos(d * Math.PI / 180), -r * Math.sin(d * Math.PI / 180)].map(v => v.toFixed(4)).join(' ');
+    const big = Math.abs(b - a) > 180 ? 1 : 0;
+    return (wedge ? 'M 0 0 L ' : 'M ') + p(a) + ` A ${r} ${r} 0 ${big} ${b > a ? 0 : 1} ` + p(b) + (wedge ? ' Z' : '');
+  }
+
+  function draw() {
+    const t = deg * Math.PI / 180, c = Math.cos(t), s = Math.sin(t);
+    const axis = deg % 90 === 0, q = axis ? 0 : Math.floor(deg / 90) + 1;
+    const near = deg <= 90 ? 0 : deg <= 270 ? 180 : 360;         // nearest part of the x-axis
+    const ref = Math.abs(deg - near), special = SPECIAL.includes(deg);
+
+    set($('ray'), { x2: c, y2: -s });
+    set($('cosl'), { x2: c }); set($('sinl'), { x1: c, x2: c, y2: -s });
+    $('cosl').style.display = Math.abs(c) < 1e-9 ? 'none' : ''; $('sinl').style.display = Math.abs(s) < 1e-9 ? 'none' : '';
+    $('cost').style.display = Math.abs(c) < .2 ? 'none' : ''; $('sint').style.display = Math.abs(s) < .2 ? 'none' : '';
+    set($('cost'), { x: c / 2, y: s >= 0 ? .13 : -.06 });
+    set($('sint'), { x: c + (c >= 0 ? .05 : -.05), y: -s / 2 + .03, 'text-anchor': c >= 0 ? 'start' : 'end' });
+    set($('arc'), { d: deg ? arcPath(.16, 0, deg) : '' });
+    set($('refw'), { d: axis ? '' : arcPath(.34, near, deg, true) });
+    set($('refa'), { d: axis ? '' : arcPath(.34, near, deg) });
+    set($('handle'), { transform: `translate(${c} ${-s})`, 'aria-valuenow': deg, 'aria-valuetext': deg + ' degrees' });
+    for (let i = 1; i <= 4; i++) set($('q' + i), { 'font-weight': i === q ? 700 : 400, fill: i === q ? 'var(--ink)' : 'var(--muted)' });
+
+    $('ang').innerHTML = `${deg}° = ${radians(deg)}`;
+    $('ref').innerHTML = axis ? 'none' : `${ref}° = ${radians(ref)}`;
+    if (special) {
+      const a = axis ? (deg % 180 ? 90 : 0) : ref;
+      $('vc').innerHTML = signed(S[90 - a], c < 0); $('vs').innerHTML = signed(S[a], s < 0);
+      $('vt').innerHTML = a === 90 ? 'undefined' : signed(T[a], c * s < 0);
+    } else {
+      $('vc').textContent = '≈ ' + dec(c); $('vs').textContent = '≈ ' + dec(s); $('vt').textContent = '≈ ' + dec(s / c);
+    }
+    $('quad').innerHTML = axis ? 'The terminal side is <b>on an axis</b>.' :
+      `<b>Quadrant ${['I', 'II', 'III', 'IV'][q - 1]}:</b> ` +
+      ['all functions are positive.', 'only sine (and cosecant) are positive.', 'only tangent (and cotangent) are positive.', 'only cosine (and secant) are positive.'][q - 1];
+    $('note').innerHTML = deg === 0 ? 'Same terminal side as 360°, a full turn.' :
+      `Same terminal side as the negative angle −${360 - deg}°.`;
+  }
+
+  function setDeg(d) {
+    d = ((d % 360) + 360) % 360;
+    if (snap) d = SPECIAL.reduce((b, k) => { const dist = v => Math.min(Math.abs(v - d), 360 - Math.abs(v - d)); return dist(k) < dist(b) ? k : b; });
+    deg = Math.round(d) % 360; draw();
+  }
+  const svg = $('svg');
+  function fromEvent(e) {
+    const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+    const v = p.matrixTransform(svg.getScreenCTM().inverse());
+    setDeg(Math.atan2(-v.y, v.x) * 180 / Math.PI); $('hint').style.display = 'none';
+  }
+  let dragging = false;
+  svg.addEventListener('pointerdown', e => { dragging = true; svg.setPointerCapture(e.pointerId); fromEvent(e); $('handle').focus({ preventScroll: true }); e.preventDefault(); });
+  svg.addEventListener('pointermove', e => { if (dragging) fromEvent(e); });
+  svg.addEventListener('pointerup', () => { dragging = false; });
+  svg.addEventListener('pointercancel', () => { dragging = false; });
+  $('handle').addEventListener('keydown', e => {
+    const dir = ['ArrowRight', 'ArrowUp'].includes(e.key) ? 1 : ['ArrowLeft', 'ArrowDown'].includes(e.key) ? -1 : 0;
+    if (!dir) return;
+    if (snap) { const n = SPECIAL.length; deg = SPECIAL[(SPECIAL.indexOf(deg) + dir + n) % n]; draw(); }
+    else setDeg(deg + dir * (e.shiftKey ? 10 : 1));
+    $('hint').style.display = 'none'; e.preventDefault();
+  });
+  $('snap').addEventListener('click', () => {
+    snap = !snap; $('snap').setAttribute('aria-pressed', snap);
+    $('snap').textContent = snap ? 'Special angles only' : 'Any angle (click for special angles)';
+    setDeg(deg);
+  });
+  draw();
+})();
+</script>
+</body>
+</html>

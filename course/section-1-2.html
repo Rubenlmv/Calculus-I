@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: denver                         *-->
+<!--*  Palette:                              *-->
+<!--******************************************-->
+<head xmlns:og="http://ogp.me/ns#" xmlns:book="https://ogp.me/ns/book#">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Basic Classes of Functions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="_static/pretext/fonts/material-symbols-outlined.css">
+<link href="_static/pretext/css/theme.css" rel="stylesheet" type="text/css">
+<style>
+@counter-style ptx-marker-1 { system: extends lower-alpha; prefix: ''; suffix: '. '; }
+@counter-style ptx-marker-2 { system: extends decimal; prefix: ''; suffix: '. '; }
+</style>
+<link rel="stylesheet" type="text/css" href="external/css/custom.css">
+<script type="module">import { startMathJax } from './_static/pretext/js/dist/mathjax_startup.js';
+startMathJax({
+hasWebworkReps: false,
+hasSage: false,
+isReact: false,
+htmlPresentation: false,
+lang: "en-US",
+});
+</script><script defer data-pretext-mathjax="true" onerror="this.dataset.loadFailed = 'true';" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><meta name="Keywords" content="Authored in PreTeXt">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:type" content="book">
+<meta name="twitter:title" content="Calculus I">
+<meta property="og:title" content="Calculus I">
+<meta property="book:title" content="Calculus I">
+<meta name="twitter:description" content="MATH 1850">
+<meta property="og:description" content="MATH 1850">
+<meta name="twitter:card" content="summary">
+<script src="_static/pretext/js/jquery.min.js"></script><script src="_static/pretext/js/dist/pretext-core.js?v=2.59"></script><script src="_static/pretext/js/dist/pretext-read-aloud.js?v=2.59"></script><!--** eBookConfig configures Runestone components to run      **-->
+<!--** locally in the reader's browser                         **-->
+<!--** No external communication:                              **-->
+<!--**     log level is 0, Runestone Services are disabled     **-->
+<script type="text/javascript">
+eBookConfig = {};
+eBookConfig.useRunestoneServices = false;
+eBookConfig.host = 'http://127.0.0.1:8000';
+eBookConfig.course = 'PTX_Course_Title_Here';
+eBookConfig.basecourse = 'PTX_Base_Course';
+eBookConfig.isLoggedIn = false;
+eBookConfig.email = '';
+eBookConfig.logLevel = 0;
+eBookConfig.username = '';
+eBookConfig.enableScratchAC = false;
+eBookConfig.runestone_version = '8.4.8';
+</script>
+<!--*** Runestone Services ***-->
+<script src="_static/prefix-runtime.192da8b8aa8af17e.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.e435badf01969432.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.7bf230f34dbe9689.css">
+<script src="_static/pretext/js/dist/lti_iframe_resizer.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="lunr-pretext-search-index.js" async=""></script><script src="_static/pretext/js/dist/pretext_search.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
+</script>
+</head>
+<body class="pretext book ignore-math">
+<a class="assistive" href="#ptx-content">Skip to main content</a><header id="ptx-masthead" class="ptx-masthead" role="banner"><div class="ptx-banner"><div class="title-container">
+<div class="heading ptx-banner-heading"><a href="root-1-2.html"><span class="title">Calculus I</span> <span class="subtitle">MATH 1850</span></a></div>
+<p class="byline">Instructor: Ruben Mamani</p>
+</div></div></header><nav id="ptx-navbar" class="ptx-navbar navbar"><div class="ptx-navbar-contents">
+<button id="ptx-toc-toggle" type="button" aria-controls="ptx-sidebar" class="toc-toggle button" title="Contents"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5d2;</span><span class="name">Contents</span></button><div class="ptx-search-box">
+<div class="ptx-search-widget"><button id="ptx-search-button" type="button" class="ptx-search-button button" title="Search Book"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe8b6;</span><span class="name">Search Book</span></button></div>
+<dialog id="ptx-search-dialog" class="ptx-dialog ptx-search-dialog"><div class="ptx-search-dialog-controls">
+<input aria-label="Search term" id="ptx-search-terms" class="ptx-search-terms" type="text" name="terms" placeholder="Search terms"><button aria-label="Close" id="ptx-search-close" class="ptx-search-close"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cd;</span></button>
+</div>
+<div id="ptx-search-status" class="ptx-search-status" aria-live="polite" aria-atomic="true"></div>
+<h2 class="heading ptx-search-results-heading">Search Results: </h2>
+<div id="ptx-search-empty" class="ptx-search-empty"><span>No results.</span></div>
+<ol id="ptx-search-results" class="ptx-search-results"></ol></dialog>
+</div>
+<span class="nav-other-controls"><button id="ptx-embed-button" class="ptx-embed-button button" title="Embed this page"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe86f;</span><span class="name">Embed</span></button><dialog class="ptx-dialog ptx-embed-popup" id="ptx-embed-popup"><div class="ptx-embed-popup-controls">
+<p>Copy the code below to embed this page in your own website or LMS page.</p>
+<button class="ptx-embed-close-button button" id="ptx-embed-close-button" title="Close"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cd;</span></button>
+</div>
+<div class="ptx-embed-code-container">
+<textarea class="ptx-embed-code-textbox" id="ptx-embed-code-textbox" readonly aria-label="Embed"><iframe src="https://example.com/embed" width="100%" height="1000"></iframe></textarea><button autofocus="autofocus" class="ptx-embed-copy-button button" id="ptx-embed-copy-button" title="Copy"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe14d;</span><span class="name">Copy</span></button>
+</div></dialog><button id="ptx-read-aloud-button" class="ptx-read-aloud-button button" title="Read aloud" aria-expanded="false"><span class="icon material-symbols-outlined" aria-hidden="true">&#xf1bc;</span><span class="name">Read aloud</span></button><div id="ptx-read-aloud-player" class="ptx-read-aloud-player" hidden="hidden" role="group" aria-label="Read aloud">
+<button id="ptx-read-aloud-prev" class="button" title="Previous sentence"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe045;</span></button><button id="ptx-read-aloud-toggle" class="ptx-read-aloud-toggle button" title="Play"><span class="ptx-read-aloud-icon-play"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe037;</span></span><span class="ptx-read-aloud-icon-pause"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe034;</span></span></button><button id="ptx-read-aloud-next" class="button" title="Next sentence"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe044;</span></button><a id="ptx-read-aloud-continue" class="ptx-read-aloud-continue button" hidden="hidden">Continue<span class="icon material-symbols-outlined" aria-hidden="true">&#xe037;</span></a><button id="ptx-read-aloud-settings-button" class="ptx-read-aloud-settings-button button" title="Reading settings"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe429;</span></button>
+</div>
+<dialog class="ptx-dialog ptx-read-aloud-settings-popup" id="ptx-read-aloud-settings-popup"><div class="ptx-readability-options-popup-controls">
+<h2 class="heading">Read aloud settings</h2>
+<button class="ptx-read-aloud-settings-close-button button" id="ptx-read-aloud-settings-close-button" title="Close"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cd;</span></button>
+</div>
+<div class="ptx-readability-options-group">
+<label for="ptx-read-aloud-voice"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe91f;</span><span>Voice</span></label><select id="ptx-read-aloud-voice"></select><label class="ptx-readability-slider-label" for="ptx-read-aloud-rate"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe9e4;</span><span>Reading speed</span><output id="ptx-read-aloud-rate-value" for="ptx-read-aloud-rate">1×</output></label><input type="range" id="ptx-read-aloud-rate" min="0.5" max="2" step="0.1" value="1"><label for="ptx-read-aloud-asides"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5d7;</span><span>Collapsed content</span></label><select id="ptx-read-aloud-asides"><option value="skip">Announce, do not read</option>
+<option value="read">Read automatically</option></select><label for="ptx-read-aloud-autoscroll"><input type="checkbox" id="ptx-read-aloud-autoscroll" checked><span>Follow along (auto-scroll)</span></label><label for="ptx-read-aloud-autocontinue"><input type="checkbox" id="ptx-read-aloud-autocontinue"><span>Continue to the next page automatically</span></label>
+</div></dialog><button id="ptx-readability-options-button" class="ptx-readability-options-button button" title="Readability settings"><span class="icon material-symbols-outlined" aria-hidden="true">&#xf6f1;</span><span class="name">Readability settings</span></button><dialog class="ptx-dialog ptx-readability-options-popup" id="ptx-readability-options-popup"><div class="ptx-readability-options-popup-controls">
+<h2 class="heading">Readability settings</h2>
+<button class="ptx-readability-options-close-button button" id="ptx-readability-options-close-button" title="Close"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cd;</span></button>
+</div>
+<div class="ptx-readability-options-group">
+<label class="ptx-readability-slider-label" for="ptx-readability-line-height"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe240;</span><span>Line height</span><output id="ptx-readability-line-height-value" for="ptx-readability-line-height">1.35</output></label><input type="range" id="ptx-readability-line-height" min="1.10" max="3" step="0.05" value="1.35">
+</div>
+<div class="ptx-readability-options-group">
+<label class="ptx-readability-slider-label" for="ptx-readability-font-size"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe245;</span><span>Content font size</span><output id="ptx-readability-font-size-value" for="ptx-readability-font-size">100%</output></label><input type="range" id="ptx-readability-font-size" min="0.8" max="1.5" step="0.05" value="1">
+</div>
+<fieldset class="ptx-readability-options-group ptx-readability-options-group-theme">
+<legend>Theme</legend>
+<label for="ptx-readability-theme-system"><input type="radio" name="ptx-readability-theme" id="ptx-readability-theme-system" value="system"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe1ab;</span><span>System</span></label><label for="ptx-readability-theme-light"><input type="radio" name="ptx-readability-theme" id="ptx-readability-theme-light" value="light"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe518;</span><span>Light</span></label><label for="ptx-readability-theme-dark"><input type="radio" name="ptx-readability-theme" id="ptx-readability-theme-dark" value="dark"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe51c;</span><span>Dark</span></label>
+</fieldset>
+<fieldset class="ptx-readability-options-group">
+<legend>Assistive technologies</legend>
+<label for="ptx-readability-accessible-permalinks"><input type="checkbox" id="ptx-readability-accessible-permalinks"><span>🔗</span><span>Expose permalinks</span></label>
+</fieldset>
+<div class="ptx-readability-options-group"><button type="button" class="ptx-readability-reset-button button" id="ptx-readability-reset-button"><span class="icon material-symbols-outlined" aria-hidden="true">&#xf053;</span><span class="name">Reset All</span></button></div></dialog></span><span class="treebuttons"><a class="previous-button button" href="section-1-1.html" title="Previous"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">Prev</span></a><a class="up-button button" href="chapter-1.html" title="Up"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Up</span></a><a class="next-button button" href="section-1-3.html" title="Next"><span class="name">Next</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a></span>
+</div></nav><div id="latex-macros" class="hidden-content process-math" style="display:none"><span class="process-math">\(\require{cancel}\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\lt}{&lt;}
+\newcommand{\gt}{&gt;}
+\newcommand{\amp}{&amp;}
+\definecolor{fillinmathshade}{gray}{0.9}
+\newcommand{\fillinmath}[1]{\mathchoice{\colorbox{fillinmathshade}{$\displaystyle     \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\textstyle        \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptstyle      \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptscriptstyle\phantom{\,#1\,}$}}}
+\)</span></div>
+<div class="ptx-page">
+<div id="ptx-sidebar" role="complementary" class="ptx-sidebar"><nav id="ptx-toc" tabindex="-1" aria-label="Contents" class="ptx-toc depth2 focused" data-preexpanded-levels="0" data-max-levels="2"><ul class="structural toc-item-list contains-active">
+<li class="toc-item toc-frontmatter">
+<div class="toc-title-box"><a href="frontmatter.html" class="internal"><span class="title">Front Matter</span></a></div>
+<ul id="ptx-toc-group-frontmatter" class="structural toc-item-list"><li class="toc-item toc-preface"><div class="toc-title-box"><a href="welcome.html" class="internal"><span class="title">Welcome</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="course-documents.html" class="internal"><span class="title">Course Documents</span></a></div>
+<ul id="ptx-toc-group-course-documents" class="structural toc-item-list"><li class="toc-item toc-section">
+<div class="toc-title-box"><a href="syllabus.html" class="internal"><span class="title">Syllabus</span></a></div>
+<ul id="ptx-toc-group-syllabus" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="syllabus.html#sec-course-info" class="internal"><span class="title">Course Information</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="syllabus.html#sec-learning-outcomes" class="internal"><span class="title">Course Overview and Learning Outcomes</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="syllabus.html#sec-expectations" class="internal"><span class="title">Course Expectations</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="syllabus.html#sec-assessments" class="internal"><span class="title">Assessments and Grades</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="syllabus.html#sec-participation" class="internal"><span class="title">Participation and Activities</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="syllabus.html#sec-homework" class="internal"><span class="title">Knewton Alta Homework</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="syllabus.html#sec-quizzes" class="internal"><span class="title">Quizzes</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="syllabus.html#sec-tests" class="internal"><span class="title">Tests and Final Exam</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="syllabus.html#sec-ai-policy" class="internal"><span class="title">AI Tool Usage</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="syllabus.html#sec-university-policies" class="internal"><span class="title">University Policies</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="syllabus.html#sec-schedule" class="internal"><span class="title">Course Schedule</span></a></div></li>
+</ul>
+</li></ul>
+</li>
+<li class="toc-item toc-chapter contains-active">
+<div class="toc-title-box"><a href="chapter-1.html" class="internal"><span class="codenumber">1</span> <span class="title">Functions</span></a></div>
+<ul class="structural toc-item-list contains-active" id="ptx-toc-group-chapter-1">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="chapter-1-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="section-1-1.html" class="internal"><span class="codenumber">1.1</span> <span class="title">Review of Functions</span></a></div>
+<ul id="ptx-toc-group-section-1-1" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-1.html#intervals" class="internal"><span class="title">Intervals</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-1.html#functions" class="internal"><span class="title">Functions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-1.html#finding-domain" class="internal"><span class="title">Finding the Domain from a Formula</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-1.html#domain-range-graph" class="internal"><span class="title">Domain and Range from a Graph</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-1.html#reading-graphs" class="internal"><span class="title">Reading a Graph: Intercepts, Increasing and Decreasing, Symmetry</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-1.html#graph-practice" class="internal"><span class="title">Practice: Putting It All Together</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-1.html#evaluating-functions" class="internal"><span class="title">Evaluating Functions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-1.html#operations" class="internal"><span class="title">Operations on Functions: Addition, Subtraction, Multiplication, and Division</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-1.html#composition" class="internal"><span class="title">Composition of Functions</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section contains-active">
+<div class="toc-title-box"><a href="section-1-2.html" class="internal"><span class="codenumber">1.2</span> <span class="title">Basic Classes of Functions</span></a></div>
+<ul class="structural toc-item-list active" id="ptx-toc-group-section-1-2">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-2.html#polynomial-functions" class="internal"><span class="title">Polynomial Functions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-2.html#polynomial-zeros" class="internal"><span class="title">Zeros of a Polynomial</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-2.html#end-behavior" class="internal"><span class="title">End Behavior: The Leading Coefficient Test</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-2.html#power-functions" class="internal"><span class="title">Power Functions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-2.html#root-functions" class="internal"><span class="title">Root Functions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-2.html#piecewise-functions" class="internal"><span class="title">Piecewise Functions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-2.html#classes-summary" class="internal"><span class="title">Summary</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-2.html#check-1-2" class="internal"><span class="title">Check Your Understanding</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="section-1-3.html" class="internal"><span class="codenumber">1.3</span> <span class="title">Trigonometric Functions</span></a></div>
+<ul id="ptx-toc-group-section-1-3" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-3.html#angles-radians" class="internal"><span class="title">Angles: Degrees and Radians</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-3.html#right-triangle-trig" class="internal"><span class="title">Trigonometric Functions of an Acute Angle</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-3.html#trig-any-angle" class="internal"><span class="title">Trigonometric Functions of Any Angle</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-3.html#reference-angles" class="internal"><span class="title">Finding Exact Values with Reference Angles</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-3.html#trig-graphs" class="internal"><span class="title">Graphs of the Trigonometric Functions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-3.html#trig-identities" class="internal"><span class="title">Trigonometric Identities</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-3.html#trig-equations" class="internal"><span class="title">Solving Trigonometric Equations</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="section-1-4.html" class="internal"><span class="codenumber">1.4</span> <span class="title">Inverse Functions</span></a></div>
+<ul id="ptx-toc-group-section-1-4" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-4.html#one-to-one" class="internal"><span class="title">One-to-One Functions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-4.html#inverse-functions" class="internal"><span class="title">The Inverse of a Function</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-4.html#finding-inverse" class="internal"><span class="title">Finding the Inverse of a Function Algebraically</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-4.html#graphing-inverse" class="internal"><span class="title">Graphing Inverse Functions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-4.html#restricting-domain" class="internal"><span class="title">Restricting the Domain</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-4.html#inverse-trig" class="internal"><span class="title">Inverse Trigonometric Functions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-4.html#evaluating-inverse-trig" class="internal"><span class="title">Evaluating Inverse Trigonometric Functions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-1-4.html#check-1-4" class="internal"><span class="title">Check Your Understanding</span></a></div></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="activities.html" class="internal"><span class="title">In-Class Activities</span></a></div>
+<ul id="ptx-toc-group-activities" class="structural toc-item-list"><li class="toc-item toc-worksheet"><div class="toc-title-box"><a href="worksheets.html" class="internal"><span class="codenumber">3.1</span> <span class="title">Worksheets</span></a></div></li></ul>
+</li>
+</ul></nav></div>
+<main class="ptx-main"><div id="ptx-content" class="ptx-content">
+<section class="section" id="section-1-2">
+<h1 class="heading hide-type">
+<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.2</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Basic Classes of Functions</span>
+</h1>
+<section class="introduction" id="section-1-2-2">
+<div class="para" id="section-1-2-2-1">
+<dfn class="terminology">Learning goals:</dfn> Recognize polynomial, power, root, and piecewise functions; find the degree, leading coefficient, and zeros of a polynomial; describe the end behavior of its graph; write roots and fractions as powers of <span class="process-math">\(x\text{;}\)</span> and evaluate and graph piecewise functions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#section-1-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="section-1-2-2-2">The same few families of functions appear again and again in calculus. If you can recognize the family, you already know a lot: the shape of the graph, the domain, and later which rule to use for the derivative. In this section we meet the basic families.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#section-1-2-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div></section>
+<section class="subsection" id="polynomial-functions">
+<h2 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber"></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Polynomial Functions</span>
+</h2>
+<article class="definition definition-like" id="polynomial-functions-2"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.2.1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Polynomial Function.</span>
+</h3>
+<div class="para" id="polynomial-functions-2-2">A <dfn class="terminology">polynomial function</dfn> is any function that can be written in the form<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#polynomial-functions-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="polynomial-functions-2-3">
+\begin{equation*}
+f(x) = a_n x^n + a_{n-1} x^{n-1} + \cdots + a_1 x + a_0
+\end{equation*}
+</div>
+<div class="para" id="polynomial-functions-2-4">where <span class="process-math">\(n \geq 0\)</span> is an integer, <span class="process-math">\(a_n, a_{n-1}, \ldots, a_0\)</span> are constants, and <span class="process-math">\(a_n \neq 0\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#polynomial-functions-2-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<ul class="disc" id="polynomial-functions-2-5">
+<li id="polynomial-functions-2-5-1">
+<div class="para" id="p-derived-polynomial-functions-2-5-1">
+<span class="process-math">\(n\text{,}\)</span> the largest exponent, is the <dfn class="terminology">degree</dfn>.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#polynomial-functions-2-5-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="polynomial-functions-2-5-2">
+<div class="para" id="p-derived-polynomial-functions-2-5-2">
+<span class="process-math">\(a_n\text{,}\)</span> the number that multiplies <span class="process-math">\(x^n\text{,}\)</span> is the <dfn class="terminology">leading coefficient</dfn>.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#polynomial-functions-2-5-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="polynomial-functions-2-5-3">
+<div class="para" id="p-derived-polynomial-functions-2-5-3">The <dfn class="terminology">domain</dfn> of every polynomial is <span class="process-math">\((-\infty, \infty)\text{.}\)</span>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#polynomial-functions-2-5-3" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+</ul>
+<div class="autopermalink" aria-hidden="true" data-description="Definition 1.2.1: Polynomial Function"><a tabindex="-1" href="#polynomial-functions-2" title="Copy heading and permalink for Definition 1.2.1: Polynomial Function" aria-label="Copy heading and permalink for Definition 1.2.1: Polynomial Function">🔗</a></div>
+</article>
+<div class="para" id="polynomial-functions-3">The function <span class="process-math">\(f(x) = 0\)</span> is also a polynomial. It is called the <dfn class="terminology">zero function</dfn>. Polynomials of small degree have special names:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#polynomial-functions-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="table table-like" id="table-1-2-degrees"><figcaption><span class="type">Table</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.2.1<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Polynomials of Small Degree<div class="autopermalink" aria-hidden="true" data-description="Table 1.2.1: Polynomials of Small Degree"><a tabindex="-1" href="#table-1-2-degrees" title="Copy heading and permalink for Table 1.2.1: Polynomials of Small Degree" aria-label="Copy heading and permalink for Table 1.2.1: Polynomials of Small Degree">🔗</a></div></figcaption><div class="tabular-box natural-width"><table class="tabular">
+<tr>
+<td class="c m b2 r0 l0 t0 lines">Degree</td>
+<td class="c m b2 r0 l0 t0 lines">Name</td>
+<td class="c m b2 r0 l0 t0 lines">Example</td>
+</tr>
+<tr>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(0\)</span></td>
+<td class="c m b0 r0 l0 t0 lines">constant function</td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(f(x) = 4\)</span></td>
+</tr>
+<tr>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(1\)</span></td>
+<td class="c m b0 r0 l0 t0 lines">linear function</td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(f(x) = -2x + 8\)</span></td>
+</tr>
+<tr>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(2\)</span></td>
+<td class="c m b0 r0 l0 t0 lines">quadratic function</td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(f(x) = 3x^2 + 9x - 1\)</span></td>
+</tr>
+<tr>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(3\)</span></td>
+<td class="c m b0 r0 l0 t0 lines">cubic function</td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(f(x) = x^3 + 11\)</span></td>
+</tr>
+</table></div>
+</figure>
+<figure class="figure figure-like" id="fig-1-2-four"><div class="image-box" style="width: 100%; margin-left: 0%; margin-right: 0%;"><img src="generated/latex-image/fig-1-2-four-2.svg" role="img" class="contained" alt="Four graphs side by side. Constant: the horizontal line y = 2. Linear: a line of slope 2. Quadratic: a parabola opening up. Cubic: an S-shaped curve that rises, falls, and rises again."></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.2.2<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Typical graphs of polynomials of degree 0, 1, 2, and 3<div class="autopermalink" aria-hidden="true" data-description="Figure 1.2.2"><a tabindex="-1" href="#fig-1-2-four" title="Copy heading and permalink for Figure 1.2.2" aria-label="Copy heading and permalink for Figure 1.2.2">🔗</a></div></figcaption>
+</figure>
+<article class="activity project-like" id="polynomial-functions-6"><h3 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.2.1</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="polynomial-functions-6-1-1">Is each function a polynomial? If it is, find its degree and leading coefficient.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#polynomial-functions-6-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="polynomial-functions-6-1-2">
+<li id="polynomial-functions-6-1-2-1">
+<div class="para" id="p-derived-polynomial-functions-6-1-2-1"><span class="process-math">\(\displaystyle f(x) = 7 - 2x + 5x^4\)</span></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#polynomial-functions-6-1-2-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
+</li>
+<li id="polynomial-functions-6-1-2-2">
+<div class="para" id="p-derived-polynomial-functions-6-1-2-2"><span class="process-math">\(\displaystyle g(x) = \dfrac{1}{x} + 4\)</span></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#polynomial-functions-6-1-2-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
+</li>
+<li id="polynomial-functions-6-1-2-3">
+<div class="para" id="p-derived-polynomial-functions-6-1-2-3"><span class="process-math">\(\displaystyle h(x) = (2x - 1)(x + 3)\)</span></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#polynomial-functions-6-1-2-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
+</li>
+<li id="polynomial-functions-6-1-2-4">
+<div class="para" id="p-derived-polynomial-functions-6-1-2-4"><span class="process-math">\(\displaystyle k(x) = x^2 - 3\sqrt{x}\)</span></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item d"><a tabindex="-1" href="#polynomial-functions-6-1-2-4" title="Copy heading and permalink for Item d" aria-label="Copy heading and permalink for Item d">🔗</a></div>
+</li>
+</ol>
+<div class="solutions">
+<details id="polynomial-functions-6-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="polynomial-functions-6-2-1">
+<li id="polynomial-functions-6-2-1-1">
+<div class="para" id="polynomial-functions-6-2-1-1-1">Yes. The largest exponent is <span class="process-math">\(4\text{,}\)</span> so the degree is <span class="process-math">\(4\)</span> and the leading coefficient is <span class="process-math">\(5\text{.}\)</span> <dfn class="terminology">Careful:</dfn> the leading term is the one with the <em class="emphasis">largest exponent</em>. It does not have to be written first.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#polynomial-functions-6-2-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#polynomial-functions-6-2-1-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
+</li>
+<li id="polynomial-functions-6-2-1-2">
+<div class="para" id="polynomial-functions-6-2-1-2-1">No. <span class="process-math">\(\frac{1}{x} = x^{-1}\)</span> has a negative exponent.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#polynomial-functions-6-2-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#polynomial-functions-6-2-1-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
+</li>
+<li id="polynomial-functions-6-2-1-3">
+<div class="para" id="polynomial-functions-6-2-1-3-1">Yes. Multiply it out: <span class="process-math">\((2x-1)(x+3) = 2x^2 + 6x - x - 3 = 2x^2 + 5x - 3\text{.}\)</span> The degree is <span class="process-math">\(2\)</span> and the leading coefficient is <span class="process-math">\(2\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#polynomial-functions-6-2-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#polynomial-functions-6-2-1-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
+</li>
+<li id="polynomial-functions-6-2-1-4">
+<div class="para" id="polynomial-functions-6-2-1-4-1">No. <span class="process-math">\(\sqrt{x} = x^{1/2}\text{,}\)</span> and the exponents in a polynomial must be whole numbers <span class="process-math">\(0, 1, 2, 3, \ldots\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#polynomial-functions-6-2-1-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item d"><a tabindex="-1" href="#polynomial-functions-6-2-1-4" title="Copy heading and permalink for Item d" aria-label="Copy heading and permalink for Item d">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 1.2.1.1"><a tabindex="-1" href="#polynomial-functions-6-2" title="Copy heading and permalink for Solution 1.2.1.1" aria-label="Copy heading and permalink for Solution 1.2.1.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 1.2.1"><a tabindex="-1" href="#polynomial-functions-6" title="Copy heading and permalink for Example 1.2.1" aria-label="Copy heading and permalink for Example 1.2.1">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Subsection: Polynomial Functions"><a tabindex="-1" href="#polynomial-functions" title="Copy heading and permalink for Subsection: Polynomial Functions" aria-label="Copy heading and permalink for Subsection: Polynomial Functions">🔗</a></div>
+</section>
+<section class="subsection" id="polynomial-zeros">
+<h2 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber"></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Zeros of a Polynomial</span>
+</h2>
+<div class="para" id="polynomial-zeros-2">A number <span class="process-math">\(c\)</span> is a <dfn class="terminology">zero</dfn> (or <dfn class="terminology">root</dfn>) of <span class="process-math">\(f\)</span> if <span class="process-math">\(f(c) = 0\text{.}\)</span> On the graph, the real zeros are the places where the curve meets the <span class="process-math">\(x\)</span>-axis, because there the height <span class="process-math">\(y\)</span> is <span class="process-math">\(0\text{.}\)</span> To find them, solve <span class="process-math">\(f(x) = 0\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#polynomial-zeros-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<ul class="disc" id="polynomial-zeros-3">
+<li id="polynomial-zeros-3-1">
+<div class="para" id="polynomial-zeros-3-1-1">For a linear function <span class="process-math">\(f(x) = mx + b\)</span> with <span class="process-math">\(m \neq 0\text{,}\)</span> the only zero is <span class="process-math">\(x = -\frac{b}{m}\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#polynomial-zeros-3-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#polynomial-zeros-3-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="polynomial-zeros-3-2">
+<div class="para" id="polynomial-zeros-3-2-1">For a quadratic, try to factor. If it does not factor easily, use the quadratic formula.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#polynomial-zeros-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#polynomial-zeros-3-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="polynomial-zeros-3-3">
+<div class="para" id="polynomial-zeros-3-3-1">For a higher degree, begin by taking out a common factor.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#polynomial-zeros-3-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#polynomial-zeros-3-3" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+</ul>
+<div class="para" id="polynomial-zeros-4">
+<a class="external" href="https://www.youtube.com/watch?v=2ebWSFDGgjM" target="_blank">Video: Find the Intercepts of a Polynomial Function</a><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#polynomial-zeros-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<article class="activity project-like" id="polynomial-zeros-5"><h3 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.2.2</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="polynomial-zeros-5-1-1">Find all the zeros of <span class="process-math">\(f(x) = -3x^2 + 6x + 45\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#polynomial-zeros-5-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details id="polynomial-zeros-5-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para" id="polynomial-zeros-5-2-1">Set the function equal to zero, take out the common factor <span class="process-math">\(-3\text{,}\)</span> and factor:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#polynomial-zeros-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="polynomial-zeros-5-2-2">
+\begin{align*}
+-3x^2 + 6x + 45 \amp = 0\\
+-3(x^2 - 2x - 15) \amp = 0\\
+-3(x - 5)(x + 3) \amp = 0
+\end{align*}
+</div>
+<div class="para" id="polynomial-zeros-5-2-3">A product is zero only when one of its factors is zero. The number <span class="process-math">\(-3\)</span> is never zero, so <span class="process-math">\(x - 5 = 0\)</span> or <span class="process-math">\(x + 3 = 0\text{.}\)</span> The zeros are<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#polynomial-zeros-5-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="polynomial-zeros-5-2-4">
+\begin{equation*}
+x = 5 \quad \text{and} \quad x = -3
+\end{equation*}
+</div>
+<div class="para" id="polynomial-zeros-5-2-5">
+<dfn class="terminology">Check:</dfn> <span class="process-math">\(f(5) = -75 + 30 + 45 = 0\)</span> and <span class="process-math">\(f(-3) = -27 - 18 + 45 = 0\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#polynomial-zeros-5-2-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 1.2.2.1"><a tabindex="-1" href="#polynomial-zeros-5-2" title="Copy heading and permalink for Solution 1.2.2.1" aria-label="Copy heading and permalink for Solution 1.2.2.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 1.2.2"><a tabindex="-1" href="#polynomial-zeros-5" title="Copy heading and permalink for Example 1.2.2" aria-label="Copy heading and permalink for Example 1.2.2">🔗</a></div>
+</article>
+<article class="activity project-like" id="polynomial-zeros-6"><h3 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.2.3</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="polynomial-zeros-6-1-1">Find all the zeros of <span class="process-math">\(f(x) = x^3 - 4x\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#polynomial-zeros-6-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details id="polynomial-zeros-6-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para" id="polynomial-zeros-6-2-1">Take out the common factor <span class="process-math">\(x\text{,}\)</span> and then factor the difference of squares:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#polynomial-zeros-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="polynomial-zeros-6-2-2">
+\begin{equation*}
+x^3 - 4x = x(x^2 - 4) = x(x - 2)(x + 2) = 0
+\end{equation*}
+</div>
+<div class="para" id="polynomial-zeros-6-2-3">The zeros are <span class="process-math">\(x = 0\text{,}\)</span> <span class="process-math">\(x = 2\text{,}\)</span> and <span class="process-math">\(x = -2\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#polynomial-zeros-6-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="polynomial-zeros-6-2-4">
+<dfn class="terminology">Careful:</dfn> do not divide both sides by <span class="process-math">\(x\text{.}\)</span> You would lose the zero <span class="process-math">\(x = 0\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#polynomial-zeros-6-2-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig-1-2-zeros"><div class="image-box" style="width: 45%; margin-left: 27.5%; margin-right: 27.5%;"><img src="generated/latex-image/fig-1-2-zeros-2.svg" role="img" class="contained" alt="Graph of x cubed minus 4x on a grid. The curve crosses the x-axis at three marked points: (-2, 0), (0, 0), and (2, 0)."></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.2.3<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>The graph of <span class="process-math">\(f(x) = x^3 - 4x\)</span> crosses the <span class="process-math">\(x\)</span>-axis at its three zeros<div class="autopermalink" aria-hidden="true" data-description="Figure 1.2.3"><a tabindex="-1" href="#fig-1-2-zeros" title="Copy heading and permalink for Figure 1.2.3" aria-label="Copy heading and permalink for Figure 1.2.3">🔗</a></div></figcaption>
+</figure><div class="autopermalink" aria-hidden="true" data-description="Solution 1.2.3.1"><a tabindex="-1" href="#polynomial-zeros-6-2" title="Copy heading and permalink for Solution 1.2.3.1" aria-label="Copy heading and permalink for Solution 1.2.3.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 1.2.3"><a tabindex="-1" href="#polynomial-zeros-6" title="Copy heading and permalink for Example 1.2.3" aria-label="Copy heading and permalink for Example 1.2.3">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Subsection: Zeros of a Polynomial"><a tabindex="-1" href="#polynomial-zeros" title="Copy heading and permalink for Subsection: Zeros of a Polynomial" aria-label="Copy heading and permalink for Subsection: Zeros of a Polynomial">🔗</a></div>
+</section>
+<section class="subsection" id="end-behavior">
+<h2 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber"></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">End Behavior: The Leading Coefficient Test</span>
+</h2>
+<div class="para" id="end-behavior-2">The <dfn class="terminology">end behavior</dfn> of a graph tells us what happens far to the left (<span class="process-math">\(x \to -\infty\)</span>) and far to the right (<span class="process-math">\(x \to \infty\)</span>). For a polynomial there are only <em class="emphasis">four</em> possibilities, and they depend only on the <dfn class="terminology">leading term</dfn> <span class="process-math">\(a_n x^n\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#end-behavior-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig-1-2-ends"><div class="image-box" style="width: 90%; margin-left: 5%; margin-right: 5%;"><img src="generated/latex-image/fig-1-2-ends-2.svg" role="img" class="contained" alt="Four sketches in a two by two table. Even degree, positive leading coefficient: both ends go up. Even degree, negative: both ends go down. Odd degree, positive: the left end goes down and the right end goes up. Odd degree, negative: the left end goes up and the right end goes down. The middle of each curve is dotted, because it depends on the other terms."></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.2.4<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>The four possible end behaviors of a polynomial of degree at least 1. The dotted part depends on the other terms.<div class="autopermalink" aria-hidden="true" data-description="Figure 1.2.4"><a tabindex="-1" href="#fig-1-2-ends" title="Copy heading and permalink for Figure 1.2.4" aria-label="Copy heading and permalink for Figure 1.2.4">🔗</a></div></figcaption>
+</figure>
+<article class="assemblage assemblage-like" id="leading-coefficient-test"><h3 class="heading"><span class="title">Leading Coefficient Test.</span></h3>
+<div class="para logical" id="leading-coefficient-test-2">
+<div class="para">Look only at the leading term <span class="process-math">\(a_n x^n\text{,}\)</span> with <span class="process-math">\(n \geq 1\text{:}\)</span>
+</div>
+<ul class="disc" id="leading-coefficient-test-2-3">
+<li id="leading-coefficient-test-2-3-1">
+<div class="para" id="leading-coefficient-test-2-3-1-1">
+<dfn class="terminology">Even degree:</dfn> both ends go the <em class="emphasis">same</em> way, up if <span class="process-math">\(a_n \gt 0\)</span> and down if <span class="process-math">\(a_n \lt 0\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#leading-coefficient-test-2-3-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#leading-coefficient-test-2-3-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="leading-coefficient-test-2-3-2">
+<div class="para" id="leading-coefficient-test-2-3-2-1">
+<dfn class="terminology">Odd degree:</dfn> the ends go in <em class="emphasis">opposite</em> ways. If <span class="process-math">\(a_n \gt 0\text{,}\)</span> the graph falls to the left and rises to the right. If <span class="process-math">\(a_n \lt 0\text{,}\)</span> it rises to the left and falls to the right.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#leading-coefficient-test-2-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#leading-coefficient-test-2-3-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+</ul>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#leading-coefficient-test-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Assemblage: Leading Coefficient Test"><a tabindex="-1" href="#leading-coefficient-test" title="Copy heading and permalink for Assemblage: Leading Coefficient Test" aria-label="Copy heading and permalink for Assemblage: Leading Coefficient Test">🔗</a></div>
+</article>
+<div class="para" id="end-behavior-5">
+<dfn class="terminology">How to remember it:</dfn> think of <span class="process-math">\(x^2\)</span> and <span class="process-math">\(x^3\text{.}\)</span> An even degree behaves like <span class="process-math">\(x^2\text{,}\)</span> and an odd degree behaves like <span class="process-math">\(x^3\text{.}\)</span> A negative leading coefficient reflects the graph about the <span class="process-math">\(x\)</span>-axis.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#end-behavior-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="end-behavior-6">Why does only the leading term matter? When <span class="process-math">\(x\)</span> is very large, the highest power is much larger than all the others. For example, if <span class="process-math">\(x = 100\text{,}\)</span> then <span class="process-math">\(x^3 = 1{,}000{,}000\)</span> but <span class="process-math">\(4x\)</span> is only <span class="process-math">\(400\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#end-behavior-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="end-behavior-7">
+<dfn class="terminology">Try it yourself:</dfn> choose a degree and a sign, and then move the <dfn class="terminology">Zoom out</dfn> slider. Near the origin the polynomial has its own shape, but from far away it looks just like its leading term (the dashed curve). Then open the <dfn class="terminology">Practice</dfn> tab and predict the ends before you see the graph.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#end-behavior-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig-1-2-ends-interactive"><div class="interactive-iframe-container"><iframe src="external/interactives/polynomial-ends.html" id="interactive-polynomial-ends" style="width:600px; height:450px; display: block; " title="Two tabs. In Explore, the student chooses the degree from 1 to 5 and the sign of the leading coefficient, and zooms out until the graph of the polynomial matches the dashed graph of its leading term. In Practice, a polynomial is given and the student predicts whether each end goes up or down, with feedback and the graph."></iframe></div>
+<div class="interactive-iframe-container__opener"><a href="interactive-polynomial-ends.html" title="Open in new tab" aria-label="Open in new tab" target="_blank"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe89e;</span></a></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.2.5<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Interactive: the end behavior of a polynomial<div class="autopermalink" aria-hidden="true" data-description="Figure 1.2.5"><a tabindex="-1" href="#fig-1-2-ends-interactive" title="Copy heading and permalink for Figure 1.2.5" aria-label="Copy heading and permalink for Figure 1.2.5">🔗</a></div></figcaption>
+</figure>
+<article class="activity project-like" id="end-behavior-9"><h3 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.2.4</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="end-behavior-9-1-1">Describe the end behavior of each polynomial.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#end-behavior-9-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="end-behavior-9-1-2">
+<li id="end-behavior-9-1-2-1">
+<div class="para" id="p-derived-end-behavior-9-1-2-1"><span class="process-math">\(\displaystyle f(x) = -2x^3 + 5x^2 - 1\)</span></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#end-behavior-9-1-2-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
+</li>
+<li id="end-behavior-9-1-2-2">
+<div class="para" id="p-derived-end-behavior-9-1-2-2"><span class="process-math">\(\displaystyle g(x) = 4x - x^2 + 3x^6\)</span></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#end-behavior-9-1-2-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
+</li>
+<li id="end-behavior-9-1-2-3">
+<div class="para" id="p-derived-end-behavior-9-1-2-3"><span class="process-math">\(\displaystyle h(x) = (1 - x)(x + 2)^2\)</span></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#end-behavior-9-1-2-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
+</li>
+</ol>
+<div class="solutions">
+<details id="end-behavior-9-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="end-behavior-9-2-1">
+<li id="end-behavior-9-2-1-1">
+<div class="para" id="end-behavior-9-2-1-1-1">The leading term is <span class="process-math">\(-2x^3\text{:}\)</span> odd degree, negative coefficient. The graph <em class="emphasis">rises to the left</em> and <em class="emphasis">falls to the right</em>. In symbols, <span class="process-math">\(f(x) \to \infty\)</span> as <span class="process-math">\(x \to -\infty\text{,}\)</span> and <span class="process-math">\(f(x) \to -\infty\)</span> as <span class="process-math">\(x \to \infty\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#end-behavior-9-2-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#end-behavior-9-2-1-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
+</li>
+<li id="end-behavior-9-2-1-2">
+<div class="para" id="end-behavior-9-2-1-2-1">The leading term is <span class="process-math">\(3x^6\text{,}\)</span> even though it is written last: even degree, positive coefficient. <em class="emphasis">Both ends rise</em>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#end-behavior-9-2-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#end-behavior-9-2-1-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
+</li>
+<li id="end-behavior-9-2-1-3">
+<div class="para" id="end-behavior-9-2-1-3-1">We don’t need to multiply everything. Multiply only the highest power from each factor: <span class="process-math">\((-x)(x)^2 = -x^3\text{.}\)</span> This is odd degree with a negative coefficient, so the graph <em class="emphasis">rises to the left</em> and <em class="emphasis">falls to the right</em>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#end-behavior-9-2-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#end-behavior-9-2-1-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 1.2.4.1"><a tabindex="-1" href="#end-behavior-9-2" title="Copy heading and permalink for Solution 1.2.4.1" aria-label="Copy heading and permalink for Solution 1.2.4.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 1.2.4"><a tabindex="-1" href="#end-behavior-9" title="Copy heading and permalink for Example 1.2.4" aria-label="Copy heading and permalink for Example 1.2.4">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Subsection: End Behavior: The Leading Coefficient Test"><a tabindex="-1" href="#end-behavior" title="Copy heading and permalink for Subsection: End Behavior: The Leading Coefficient Test" aria-label="Copy heading and permalink for Subsection: End Behavior: The Leading Coefficient Test">🔗</a></div>
+</section>
+<section class="subsection" id="power-functions">
+<h2 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber"></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Power Functions</span>
+</h2>
+<article class="definition definition-like" id="power-functions-2"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.2.2</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Power Function.</span>
+</h3>
+<div class="para" id="power-functions-2-2">A <dfn class="terminology">power function</dfn> is any function of the form<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#power-functions-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="power-functions-2-3">
+\begin{equation*}
+f(x) = a x^b
+\end{equation*}
+</div>
+<div class="para" id="power-functions-2-4">where <span class="process-math">\(a\)</span> and <span class="process-math">\(b\)</span> are real numbers.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#power-functions-2-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Definition 1.2.2: Power Function"><a tabindex="-1" href="#power-functions-2" title="Copy heading and permalink for Definition 1.2.2: Power Function" aria-label="Copy heading and permalink for Definition 1.2.2: Power Function">🔗</a></div>
+</article>
+<div class="para" id="power-functions-3">For example, <span class="process-math">\(f(x) = 3x^2\text{,}\)</span> <span class="process-math">\(f(x) = 4x^{3/2}\text{,}\)</span> and <span class="process-math">\(f(x) = -2x^{\sqrt{5}}\)</span> are power functions. The exponent can be any real number, so a power function is not always a polynomial. The exponent also decides the shape and the domain: for example, <span class="process-math">\(x^{-1} = \frac{1}{x}\)</span> is not defined at <span class="process-math">\(x = 0\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#power-functions-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig-1-2-powers"><div class="image-box" style="width: 100%; margin-left: 0%; margin-right: 0%;"><img src="generated/latex-image/fig-1-2-powers-2.svg" role="img" class="contained" alt="Three panels. Even powers: x squared and x to the fourth, both U-shaped and passing through (1, 1) and (-1, 1). Odd powers: x cubed and x to the fifth, both passing through (1, 1) and (-1, -1). Negative power: 1 over x, in two pieces, approaching the axes and undefined at 0."></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.2.6<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Graphs of some power functions<div class="autopermalink" aria-hidden="true" data-description="Figure 1.2.6"><a tabindex="-1" href="#fig-1-2-powers" title="Copy heading and permalink for Figure 1.2.6" aria-label="Copy heading and permalink for Figure 1.2.6">🔗</a></div></figcaption>
+</figure>
+<div class="para" id="power-functions-5">Many functions that do not <em class="emphasis">look</em> like powers can be written as powers, using <span class="process-math">\(\sqrt[n]{x^m} = x^{m/n}\)</span> and <span class="process-math">\(\frac{1}{x^n} = x^{-n}\text{.}\)</span> We will do this all the time in Chapter 3 before taking derivatives, so it is worth practicing now.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#power-functions-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<article class="activity project-like" id="power-functions-6"><h3 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.2.5</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="power-functions-6-1-1">Write each function in the form <span class="process-math">\(ax^b\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#power-functions-6-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="power-functions-6-1-2">
+<li id="power-functions-6-1-2-1">
+<div class="para" id="p-derived-power-functions-6-1-2-1"><span class="process-math">\(\displaystyle \sqrt{x}\)</span></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#power-functions-6-1-2-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
+</li>
+<li id="power-functions-6-1-2-2">
+<div class="para" id="p-derived-power-functions-6-1-2-2"><span class="process-math">\(\displaystyle \dfrac{7}{x^3}\)</span></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#power-functions-6-1-2-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
+</li>
+<li id="power-functions-6-1-2-3">
+<div class="para" id="p-derived-power-functions-6-1-2-3"><span class="process-math">\(\displaystyle \sqrt[3]{x^2}\)</span></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#power-functions-6-1-2-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
+</li>
+<li id="power-functions-6-1-2-4">
+<div class="para" id="p-derived-power-functions-6-1-2-4"><span class="process-math">\(\displaystyle \dfrac{5}{\sqrt{x}}\)</span></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item d"><a tabindex="-1" href="#power-functions-6-1-2-4" title="Copy heading and permalink for Item d" aria-label="Copy heading and permalink for Item d">🔗</a></div>
+</li>
+</ol>
+<div class="solutions">
+<details id="power-functions-6-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="power-functions-6-2-1">
+<li id="power-functions-6-2-1-1">
+<div class="para" id="power-functions-6-2-1-1-1">
+<span class="process-math">\(\displaystyle \sqrt{x} = x^{1/2}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#power-functions-6-2-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#power-functions-6-2-1-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
+</li>
+<li id="power-functions-6-2-1-2">
+<div class="para" id="power-functions-6-2-1-2-1">
+<span class="process-math">\(\dfrac{7}{x^3} = 7x^{-3}\text{.}\)</span> Only the <span class="process-math">\(x\)</span> gets the negative exponent; the <span class="process-math">\(7\)</span> stays as it is.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#power-functions-6-2-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#power-functions-6-2-1-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
+</li>
+<li id="power-functions-6-2-1-3">
+<div class="para" id="power-functions-6-2-1-3-1">
+<span class="process-math">\(\sqrt[3]{x^2} = x^{2/3}\text{.}\)</span> The index of the root goes in the denominator.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#power-functions-6-2-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#power-functions-6-2-1-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
+</li>
+<li id="power-functions-6-2-1-4">
+<div class="para" id="power-functions-6-2-1-4-1">
+<span class="process-math">\(\displaystyle \dfrac{5}{\sqrt{x}} = \dfrac{5}{x^{1/2}} = 5x^{-1/2}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#power-functions-6-2-1-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item d"><a tabindex="-1" href="#power-functions-6-2-1-4" title="Copy heading and permalink for Item d" aria-label="Copy heading and permalink for Item d">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 1.2.5.1"><a tabindex="-1" href="#power-functions-6-2" title="Copy heading and permalink for Solution 1.2.5.1" aria-label="Copy heading and permalink for Solution 1.2.5.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 1.2.5"><a tabindex="-1" href="#power-functions-6" title="Copy heading and permalink for Example 1.2.5" aria-label="Copy heading and permalink for Example 1.2.5">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Subsection: Power Functions"><a tabindex="-1" href="#power-functions" title="Copy heading and permalink for Subsection: Power Functions" aria-label="Copy heading and permalink for Subsection: Power Functions">🔗</a></div>
+</section>
+<section class="subsection" id="root-functions">
+<h2 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber"></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Root Functions</span>
+</h2>
+<article class="definition definition-like" id="root-functions-2"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.2.3</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Root Function.</span>
+</h3>
+<div class="para" id="root-functions-2-2">A <dfn class="terminology">root function</dfn> is any function of the form<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#root-functions-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="root-functions-2-3">
+\begin{equation*}
+f(x) = \sqrt[n]{x} = x^{1/n}
+\end{equation*}
+</div>
+<div class="para" id="root-functions-2-4">where <span class="process-math">\(n \geq 2\)</span> is an integer.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#root-functions-2-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Definition 1.2.3: Root Function"><a tabindex="-1" href="#root-functions-2" title="Copy heading and permalink for Definition 1.2.3: Root Function" aria-label="Copy heading and permalink for Definition 1.2.3: Root Function">🔗</a></div>
+</article>
+<div class="para" id="root-functions-3">For example, <span class="process-math">\(\sqrt{x}\text{,}\)</span> <span class="process-math">\(\sqrt[7]{x}\text{,}\)</span> and <span class="process-math">\(\sqrt[139]{x}\)</span> are root functions. The important question is whether <span class="process-math">\(n\)</span> is even or odd:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#root-functions-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<ul class="disc" id="root-functions-4">
+<li id="root-functions-4-1">
+<div class="para" id="root-functions-4-1-1">If <span class="process-math">\(n\)</span> is <dfn class="terminology">even</dfn>, we cannot take the root of a negative number. The domain is <span class="process-math">\([0, \infty)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#root-functions-4-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#root-functions-4-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="root-functions-4-2">
+<div class="para" id="root-functions-4-2-1">If <span class="process-math">\(n\)</span> is <dfn class="terminology">odd</dfn>, every number has a root. The domain is <span class="process-math">\((-\infty, \infty)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#root-functions-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#root-functions-4-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+</ul>
+<figure class="figure figure-like" id="fig-1-2-roots"><div class="image-box" style="width: 100%; margin-left: 0%; margin-right: 0%;"><img src="generated/latex-image/fig-1-2-roots-2.svg" role="img" class="contained" alt="Two panels. The square root of x starts at a filled dot at the origin and rises slowly to the right; there is no graph for negative x. The cube root of x passes through (-8, -2), the origin, and (8, 2), so it is defined for every real number."></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.2.7<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>An even root and an odd root<div class="autopermalink" aria-hidden="true" data-description="Figure 1.2.7"><a tabindex="-1" href="#fig-1-2-roots" title="Copy heading and permalink for Figure 1.2.7" aria-label="Copy heading and permalink for Figure 1.2.7">🔗</a></div></figcaption>
+</figure>
+<article class="activity project-like" id="root-functions-6"><h3 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.2.6</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="root-functions-6-1-1">Find the domain of each function.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#root-functions-6-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="root-functions-6-1-2">
+<li id="root-functions-6-1-2-1">
+<div class="para" id="p-derived-root-functions-6-1-2-1"><span class="process-math">\(\displaystyle f(x) = \sqrt[4]{x - 3}\)</span></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#root-functions-6-1-2-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
+</li>
+<li id="root-functions-6-1-2-2">
+<div class="para" id="p-derived-root-functions-6-1-2-2"><span class="process-math">\(\displaystyle g(x) = \sqrt[3]{x - 3}\)</span></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#root-functions-6-1-2-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
+</li>
+<li id="root-functions-6-1-2-3">
+<div class="para" id="p-derived-root-functions-6-1-2-3"><span class="process-math">\(\displaystyle h(x) = \sqrt{8 - 3x}\)</span></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#root-functions-6-1-2-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
+</li>
+</ol>
+<div class="solutions">
+<details id="root-functions-6-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="root-functions-6-2-1">
+<li id="root-functions-6-2-1-1">
+<div class="para" id="root-functions-6-2-1-1-1">The root is even, so we need <span class="process-math">\(x - 3 \geq 0\text{,}\)</span> that is, <span class="process-math">\(x \geq 3\text{.}\)</span> The domain is <span class="process-math">\([3, \infty)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#root-functions-6-2-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#root-functions-6-2-1-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
+</li>
+<li id="root-functions-6-2-1-2">
+<div class="para" id="root-functions-6-2-1-2-1">The root is odd, so there is no restriction. The domain is <span class="process-math">\((-\infty, \infty)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#root-functions-6-2-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#root-functions-6-2-1-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
+</li>
+<li id="root-functions-6-2-1-3">
+<div class="para" id="root-functions-6-2-1-3-1">The root is even, so we need <span class="process-math">\(8 - 3x \geq 0\text{.}\)</span> Then <span class="process-math">\(8 \geq 3x\text{,}\)</span> so <span class="process-math">\(x \leq \frac{8}{3}\text{.}\)</span> The domain is <span class="process-math">\(\left(-\infty, \frac{8}{3}\right]\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#root-functions-6-2-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#root-functions-6-2-1-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 1.2.6.1"><a tabindex="-1" href="#root-functions-6-2" title="Copy heading and permalink for Solution 1.2.6.1" aria-label="Copy heading and permalink for Solution 1.2.6.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 1.2.6"><a tabindex="-1" href="#root-functions-6" title="Copy heading and permalink for Example 1.2.6" aria-label="Copy heading and permalink for Example 1.2.6">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Subsection: Root Functions"><a tabindex="-1" href="#root-functions" title="Copy heading and permalink for Subsection: Root Functions" aria-label="Copy heading and permalink for Subsection: Root Functions">🔗</a></div>
+</section>
+<section class="subsection" id="piecewise-functions">
+<h2 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber"></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Piecewise Functions</span>
+</h2>
+<article class="definition definition-like" id="piecewise-functions-2"><h3 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.2.4</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Piecewise Defined Function.</span>
+</h3>
+<div class="para" id="piecewise-functions-2-2">A <dfn class="terminology">piecewise defined function</dfn> is a function that is defined differently on different intervals. That is, different “pieces” of the domain have different rules.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#piecewise-functions-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Definition 1.2.4: Piecewise Defined Function"><a tabindex="-1" href="#piecewise-functions-2" title="Copy heading and permalink for Definition 1.2.4: Piecewise Defined Function" aria-label="Copy heading and permalink for Definition 1.2.4: Piecewise Defined Function">🔗</a></div>
+</article>
+<div class="para" id="piecewise-functions-3">For example,<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#piecewise-functions-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="piecewise-functions-4">
+\begin{equation*}
+f(x) = \begin{cases} x^2 + 1 &amp; \text{if } x \lt 0 \\ x - 1 &amp; \text{if } x \geq 0 \end{cases}
+\end{equation*}
+</div>
+<div class="para" id="piecewise-functions-5">To evaluate a piecewise function, first decide <em class="emphasis">which piece</em> the input belongs to, and then use only that piece’s rule.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#piecewise-functions-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig-1-2-piecewise"><div class="image-box" style="width: 50%; margin-left: 25%; margin-right: 25%;"><img src="generated/latex-image/fig-1-2-piecewise-2.svg" role="img" class="contained" alt="Graph on a grid from -5 to 5. For x less than 0 the graph is the left half of the parabola x squared plus 1, ending at an open circle at (0, 1). For x greater than or equal to 0 the graph is the line x minus 1, starting at a filled circle at (0, -1) and rising to the right."></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.2.8<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Graph of the piecewise function <span class="process-math">\(f\)</span><div class="autopermalink" aria-hidden="true" data-description="Figure 1.2.8"><a tabindex="-1" href="#fig-1-2-piecewise" title="Copy heading and permalink for Figure 1.2.8" aria-label="Copy heading and permalink for Figure 1.2.8">🔗</a></div></figcaption>
+</figure>
+<div class="para" id="piecewise-functions-7">Look closely at <span class="process-math">\(x = 0\text{.}\)</span> The open circle at <span class="process-math">\((0,1)\)</span> shows that the first piece stops <em class="emphasis">just before</em> <span class="process-math">\(0\text{,}\)</span> and the filled circle at <span class="process-math">\((0,-1)\)</span> shows that the second piece starts <em class="emphasis">at</em> <span class="process-math">\(0\text{.}\)</span> So <span class="process-math">\(f(0) = -1\text{,}\)</span> not <span class="process-math">\(1\text{.}\)</span> This jump in the graph is the kind of behavior we will study with <em class="emphasis">limits</em> in Chapter 2.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#piecewise-functions-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<article class="activity project-like" id="piecewise-functions-8"><h3 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.2.7</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="piecewise-functions-8-1-1">For the piecewise function <span class="process-math">\(f\)</span> above, evaluate <span class="process-math">\(f(-1)\text{,}\)</span> <span class="process-math">\(f(0)\text{,}\)</span> and <span class="process-math">\(f(2)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#piecewise-functions-8-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details id="piecewise-functions-8-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<ul class="disc" id="piecewise-functions-8-2-1">
+<li id="piecewise-functions-8-2-1-1">
+<div class="para" id="piecewise-functions-8-2-1-1-1">
+<span class="process-math">\(-1 \lt 0\text{,}\)</span> so use the first piece: <span class="process-math">\(f(-1) = (-1)^2 + 1 = 2\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#piecewise-functions-8-2-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#piecewise-functions-8-2-1-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="piecewise-functions-8-2-1-2">
+<div class="para" id="piecewise-functions-8-2-1-2-1">
+<span class="process-math">\(0 \geq 0\text{,}\)</span> so use the <em class="emphasis">second</em> piece: <span class="process-math">\(f(0) = 0 - 1 = -1\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#piecewise-functions-8-2-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#piecewise-functions-8-2-1-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="piecewise-functions-8-2-1-3">
+<div class="para" id="piecewise-functions-8-2-1-3-1">
+<span class="process-math">\(2 \geq 0\text{,}\)</span> so use the second piece: <span class="process-math">\(f(2) = 2 - 1 = 1\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#piecewise-functions-8-2-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#piecewise-functions-8-2-1-3" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+</ul>
+<div class="para" id="piecewise-functions-8-2-2">You can check each answer on the graph: the points <span class="process-math">\((-1,2)\text{,}\)</span> <span class="process-math">\((0,-1)\text{,}\)</span> and <span class="process-math">\((2,1)\)</span> are all on it.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#piecewise-functions-8-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 1.2.7.1"><a tabindex="-1" href="#piecewise-functions-8-2" title="Copy heading and permalink for Solution 1.2.7.1" aria-label="Copy heading and permalink for Solution 1.2.7.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 1.2.7"><a tabindex="-1" href="#piecewise-functions-8" title="Copy heading and permalink for Example 1.2.7" aria-label="Copy heading and permalink for Example 1.2.7">🔗</a></div>
+</article>
+<div class="para" id="piecewise-functions-9">
+<dfn class="terminology">Try it yourself:</dfn> choose a function and drag the input <span class="process-math">\(x\)</span> along the axis. The rule that applies lights up, and only that rule gives the output. Turn on <dfn class="terminology">Show the unused parts</dfn> to see that each piece is cut from a complete graph.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#piecewise-functions-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig-1-2-piecewise-interactive"><div class="interactive-iframe-container"><iframe src="external/interactives/piecewise-explorer.html" id="interactive-piecewise-explorer" style="width:600px; height:450px; display: block; " title="A choice of piecewise functions with a draggable input x. The rule whose condition is true is highlighted, the substitution is shown step by step, and the point moves along the graph with its open and filled circles. The unused part of each formula can be shown as a dashed curve."></iframe></div>
+<div class="interactive-iframe-container__opener"><a href="interactive-piecewise-explorer.html" title="Open in new tab" aria-label="Open in new tab" target="_blank"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe89e;</span></a></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.2.9<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Interactive: which piece does the input belong to?<div class="autopermalink" aria-hidden="true" data-description="Figure 1.2.9"><a tabindex="-1" href="#fig-1-2-piecewise-interactive" title="Copy heading and permalink for Figure 1.2.9" aria-label="Copy heading and permalink for Figure 1.2.9">🔗</a></div></figcaption>
+</figure>
+<article class="activity project-like" id="piecewise-functions-11"><h3 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.2.8</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="piecewise-functions-11-1-1">Let <span class="process-math">\(f(x) = \begin{cases} -2x - 2 &amp; \text{if } x \lt -1 \\ (x+1)^2 + 4 &amp; \text{if } x \geq -1 \end{cases}\text{.}\)</span> Evaluate <span class="process-math">\(f(4)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#piecewise-functions-11-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details id="piecewise-functions-11-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para" id="piecewise-functions-11-2-1">Since <span class="process-math">\(4 \geq -1\text{,}\)</span> we use the second formula, <span class="process-math">\((x+1)^2 + 4\text{:}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#piecewise-functions-11-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="piecewise-functions-11-2-2">
+\begin{equation*}
+f(4) = (4+1)^2 + 4 = 25 + 4 = 29
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 1.2.8.1"><a tabindex="-1" href="#piecewise-functions-11-2" title="Copy heading and permalink for Solution 1.2.8.1" aria-label="Copy heading and permalink for Solution 1.2.8.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 1.2.8"><a tabindex="-1" href="#piecewise-functions-11" title="Copy heading and permalink for Example 1.2.8" aria-label="Copy heading and permalink for Example 1.2.8">🔗</a></div>
+</article>
+<article class="activity project-like" id="piecewise-functions-12"><h3 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.2.9</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="piecewise-functions-12-1-1">Let <span class="process-math">\(f(x) = \begin{cases} -x - 4 &amp; \text{if } x \leq 2 \\ 2x + 3 &amp; \text{if } x \gt 2 \end{cases}\text{.}\)</span> Evaluate <span class="process-math">\(f(2)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#piecewise-functions-12-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details id="piecewise-functions-12-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para" id="piecewise-functions-12-2-1">The input <span class="process-math">\(2\)</span> is exactly where the rule changes, so we look at the inequality signs. The number <span class="process-math">\(2\)</span> satisfies <span class="process-math">\(x \leq 2\text{,}\)</span> so we use the first formula, <span class="process-math">\(-x - 4\text{:}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#piecewise-functions-12-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="piecewise-functions-12-2-2">
+\begin{equation*}
+f(2) = -2 - 4 = -6
+\end{equation*}
+</div>
+<div class="para" id="piecewise-functions-12-2-3">
+<dfn class="terminology">Careful:</dfn> do not use both formulas. A function gives exactly <em class="emphasis">one</em> output for each input.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#piecewise-functions-12-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 1.2.9.1"><a tabindex="-1" href="#piecewise-functions-12-2" title="Copy heading and permalink for Solution 1.2.9.1" aria-label="Copy heading and permalink for Solution 1.2.9.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 1.2.9"><a tabindex="-1" href="#piecewise-functions-12" title="Copy heading and permalink for Example 1.2.9" aria-label="Copy heading and permalink for Example 1.2.9">🔗</a></div>
+</article>
+<article class="algorithm theorem-like" id="piecewise-functions-13"><h3 class="heading">
+<span class="type">Problem-Solving Strategy</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.2.5</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">How to Graph a Piecewise Function.</span>
+</h3>
+<ol class="decimal" id="piecewise-functions-13-2">
+<li id="piecewise-functions-13-2-1">
+<div class="para" id="p-derived-piecewise-functions-13-2-1">Find the <span class="process-math">\(x\)</span> values where the rule changes.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 1"><a tabindex="-1" href="#piecewise-functions-13-2-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li id="piecewise-functions-13-2-2">
+<div class="para" id="p-derived-piecewise-functions-13-2-2">Graph each formula, but keep <em class="emphasis">only</em> the part where its condition is true.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 2"><a tabindex="-1" href="#piecewise-functions-13-2-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+<li id="piecewise-functions-13-2-3">
+<div class="para" id="p-derived-piecewise-functions-13-2-3">Mark the ends: a <dfn class="terminology">filled dot</dfn> if the endpoint is included (<span class="process-math">\(\leq\)</span> or <span class="process-math">\(\geq\)</span>) and an <dfn class="terminology">open dot</dfn> if it is not (<span class="process-math">\(\lt\)</span> or <span class="process-math">\(\gt\)</span>).</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 3"><a tabindex="-1" href="#piecewise-functions-13-2-3" title="Copy heading and permalink for Item 3" aria-label="Copy heading and permalink for Item 3">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Problem-Solving Strategy 1.2.5: How to Graph a Piecewise Function"><a tabindex="-1" href="#piecewise-functions-13" title="Copy heading and permalink for Problem-Solving Strategy 1.2.5: How to Graph a Piecewise Function" aria-label="Copy heading and permalink for Problem-Solving Strategy 1.2.5: How to Graph a Piecewise Function">🔗</a></div>
+</article>
+<article class="activity project-like" id="piecewise-functions-14"><h3 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.2.10</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="piecewise-functions-14-1-1">Graph <span class="process-math">\(f(x) = \begin{cases} -2 &amp; \text{if } x \lt 3 \\ x - 1 &amp; \text{if } x \geq 3 \end{cases}\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#piecewise-functions-14-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details id="piecewise-functions-14-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para" id="piecewise-functions-14-2-1">The rule changes at <span class="process-math">\(x = 3\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#piecewise-functions-14-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<ul class="disc" id="piecewise-functions-14-2-2">
+<li id="piecewise-functions-14-2-2-1">
+<div class="para" id="piecewise-functions-14-2-2-1-1">On <span class="process-math">\((-\infty, 3)\)</span> the graph is the horizontal line <span class="process-math">\(y = -2\text{.}\)</span> It stops at an open dot at <span class="process-math">\((3,-2)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#piecewise-functions-14-2-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#piecewise-functions-14-2-2-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="piecewise-functions-14-2-2-2">
+<div class="para" id="piecewise-functions-14-2-2-2-1">On <span class="process-math">\([3, \infty)\)</span> the graph is the line <span class="process-math">\(y = x - 1\text{.}\)</span> It starts at a filled dot at <span class="process-math">\((3, 2)\text{,}\)</span> because <span class="process-math">\(3 - 1 = 2\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#piecewise-functions-14-2-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#piecewise-functions-14-2-2-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+</ul>
+<figure class="figure figure-like" id="fig-1-2-pw-graph-1"><div class="image-box" style="width: 50%; margin-left: 25%; margin-right: 25%;"><img src="generated/latex-image/fig-1-2-pw-graph-1-2.svg" role="img" class="contained" alt="Grid from -7 to 7. A horizontal ray at height -2 comes from the left and stops at an open circle at (3, -2). A line of slope 1 starts at a filled circle at (3, 2) and rises to the right."></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.2.10<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>The graph of <span class="process-math">\(f\text{:}\)</span> one horizontal piece and one line<div class="autopermalink" aria-hidden="true" data-description="Figure 1.2.10"><a tabindex="-1" href="#fig-1-2-pw-graph-1" title="Copy heading and permalink for Figure 1.2.10" aria-label="Copy heading and permalink for Figure 1.2.10">🔗</a></div></figcaption>
+</figure><div class="autopermalink" aria-hidden="true" data-description="Solution 1.2.10.1"><a tabindex="-1" href="#piecewise-functions-14-2" title="Copy heading and permalink for Solution 1.2.10.1" aria-label="Copy heading and permalink for Solution 1.2.10.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 1.2.10"><a tabindex="-1" href="#piecewise-functions-14" title="Copy heading and permalink for Example 1.2.10" aria-label="Copy heading and permalink for Example 1.2.10">🔗</a></div>
+</article>
+<article class="activity project-like" id="piecewise-functions-15"><h3 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.2.11</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h3>
+<div class="para" id="piecewise-functions-15-1-1">Graph <span class="process-math">\(f(x) = \begin{cases} -x - 1 &amp; \text{if } x \lt -4 \\ x + 1 &amp; \text{if } x \geq -4 \end{cases}\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#piecewise-functions-15-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details id="piecewise-functions-15-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para" id="piecewise-functions-15-2-1">The rule changes at <span class="process-math">\(x = -4\text{.}\)</span> To draw each line, find its value at <span class="process-math">\(-4\)</span> and one more point.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#piecewise-functions-15-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<ul class="disc" id="piecewise-functions-15-2-2">
+<li id="piecewise-functions-15-2-2-1">
+<div class="para" id="piecewise-functions-15-2-2-1-1">On <span class="process-math">\((-\infty, -4)\)</span> the graph is the line <span class="process-math">\(y = -x - 1\text{.}\)</span> At <span class="process-math">\(x = -4\)</span> it would be at height <span class="process-math">\(-(-4) - 1 = 3\text{,}\)</span> so it ends at an open dot at <span class="process-math">\((-4, 3)\text{.}\)</span> It also goes through <span class="process-math">\((-6, 5)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#piecewise-functions-15-2-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#piecewise-functions-15-2-2-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="piecewise-functions-15-2-2-2">
+<div class="para" id="piecewise-functions-15-2-2-2-1">On <span class="process-math">\([-4, \infty)\)</span> the graph is the line <span class="process-math">\(y = x + 1\text{.}\)</span> It starts at a filled dot at <span class="process-math">\((-4, -3)\)</span> and goes through <span class="process-math">\((0, 1)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#piecewise-functions-15-2-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#piecewise-functions-15-2-2-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+</ul>
+<figure class="figure figure-like" id="fig-1-2-pw-graph-2"><div class="image-box" style="width: 50%; margin-left: 25%; margin-right: 25%;"><img src="generated/latex-image/fig-1-2-pw-graph-2-2.svg" role="img" class="contained" alt="Grid from -7 to 7. A line of slope -1 comes down from the upper left and stops at an open circle at (-4, 3). A line of slope 1 starts at a filled circle at (-4, -3) and rises to the right through (0, 1)."></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.2.11<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>The graph of <span class="process-math">\(f\text{:}\)</span> two lines, with a jump at <span class="process-math">\(x = -4\)</span><div class="autopermalink" aria-hidden="true" data-description="Figure 1.2.11"><a tabindex="-1" href="#fig-1-2-pw-graph-2" title="Copy heading and permalink for Figure 1.2.11" aria-label="Copy heading and permalink for Figure 1.2.11">🔗</a></div></figcaption>
+</figure><div class="autopermalink" aria-hidden="true" data-description="Solution 1.2.11.1"><a tabindex="-1" href="#piecewise-functions-15-2" title="Copy heading and permalink for Solution 1.2.11.1" aria-label="Copy heading and permalink for Solution 1.2.11.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 1.2.11"><a tabindex="-1" href="#piecewise-functions-15" title="Copy heading and permalink for Example 1.2.11" aria-label="Copy heading and permalink for Example 1.2.11">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Subsection: Piecewise Functions"><a tabindex="-1" href="#piecewise-functions" title="Copy heading and permalink for Subsection: Piecewise Functions" aria-label="Copy heading and permalink for Subsection: Piecewise Functions">🔗</a></div>
+</section>
+<section class="subsection" id="classes-summary">
+<h2 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber"></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Summary</span>
+</h2>
+<div class="para" id="classes-summary-2">The table also includes <dfn class="terminology">rational functions</dfn>, the quotients of polynomials whose domains we found in <a href="section-1-1.html#finding-domain" class="internal" title="Subsection: Finding the Domain from a Formula">Finding the Domain from a Formula</a> (Section 1.1).<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#classes-summary-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="table table-like" id="table-1-2-summary"><figcaption><span class="type">Table</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.2.12<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Basic Classes of Functions<div class="autopermalink" aria-hidden="true" data-description="Table 1.2.12: Basic Classes of Functions"><a tabindex="-1" href="#table-1-2-summary" title="Copy heading and permalink for Table 1.2.12: Basic Classes of Functions" aria-label="Copy heading and permalink for Table 1.2.12: Basic Classes of Functions">🔗</a></div></figcaption><div class="tabular-box natural-width"><table class="tabular">
+<tr>
+<td class="c m b2 r0 l0 t0 lines">Class</td>
+<td class="c m b2 r0 l0 t0 lines">Example</td>
+<td class="c m b2 r0 l0 t0 lines">Domain</td>
+</tr>
+<tr>
+<td class="c m b0 r0 l0 t0 lines">Polynomial</td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(x^3 - 4x\)</span></td>
+<td class="c m b0 r0 l0 t0 lines">all real numbers</td>
+</tr>
+<tr>
+<td class="c m b0 r0 l0 t0 lines">Rational</td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\dfrac{x+5}{x^2 - x - 6}\)</span></td>
+<td class="c m b0 r0 l0 t0 lines">denominator <span class="process-math">\(\neq 0\)</span>
+</td>
+</tr>
+<tr>
+<td class="c m b0 r0 l0 t0 lines">Power</td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(4x^{3/2}\)</span></td>
+<td class="c m b0 r0 l0 t0 lines">depends on the exponent</td>
+</tr>
+<tr>
+<td class="c m b0 r0 l0 t0 lines">Even root</td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\sqrt{x}\)</span></td>
+<td class="c m b0 r0 l0 t0 lines">expression under the root <span class="process-math">\(\geq 0\)</span>
+</td>
+</tr>
+<tr>
+<td class="c m b0 r0 l0 t0 lines">Odd root</td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\sqrt[3]{x}\)</span></td>
+<td class="c m b0 r0 l0 t0 lines">all real numbers</td>
+</tr>
+<tr>
+<td class="c m b0 r0 l0 t0 lines">Piecewise</td>
+<td class="c m b0 r0 l0 t0 lines"><span class="process-math">\(\begin{cases} -2 &amp; x \lt 3 \\ x-1 &amp; x \geq 3 \end{cases}\)</span></td>
+<td class="c m b0 r0 l0 t0 lines">read it from the conditions</td>
+</tr>
+</table></div>
+</figure>
+<div class="para" id="classes-summary-4">The next sections add the other families we need: trigonometric functions in Section 1.3, inverse functions in Section 1.4, and exponential and logarithmic functions in Section 1.5. In Chapter 2 we will come back to piecewise functions to study limits and continuity.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#classes-summary-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Subsection: Summary"><a tabindex="-1" href="#classes-summary" title="Copy heading and permalink for Subsection: Summary" aria-label="Copy heading and permalink for Subsection: Summary">🔗</a></div>
+</section>
+<section class="subsection" id="check-1-2">
+<h2 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber"></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Check Your Understanding</span>
+</h2>
+<div class="para" id="check-1-2-2">Try these six problems, one for each part of this section. Write fractions with a slash, such as <span class="process-math">\(5/2\text{.}\)</span> If an answer is not right, read the message: it tells you what to look at. Use <dfn class="terminology">New numbers</dfn> to practice the same kind of problem as many times as you want. This practice is only for you, and nothing is recorded.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#check-1-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig-1-2-practice"><div class="interactive-iframe-container"><iframe src="external/interactives/practice-1-2.html" id="interactive-practice-1-2" style="width:600px; height:600px; display: block; " title="Six practice problems with new numbers each time: degree and leading coefficient, zeros of a polynomial, end behavior, writing powers, domain of a root function, and piecewise functions. Each problem has hints, feedback on common mistakes, and a full solution."></iframe></div>
+<div class="interactive-iframe-container__opener"><a href="interactive-practice-1-2.html" title="Open in new tab" aria-label="Open in new tab" target="_blank"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe89e;</span></a></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.2.13<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Practice problems for this section<div class="autopermalink" aria-hidden="true" data-description="Figure 1.2.13"><a tabindex="-1" href="#fig-1-2-practice" title="Copy heading and permalink for Figure 1.2.13" aria-label="Copy heading and permalink for Figure 1.2.13">🔗</a></div></figcaption>
+</figure><div class="autopermalink" aria-hidden="true" data-description="Subsection: Check Your Understanding"><a tabindex="-1" href="#check-1-2" title="Copy heading and permalink for Subsection: Check Your Understanding" aria-label="Copy heading and permalink for Subsection: Check Your Understanding">🔗</a></div>
+</section><div class="autopermalink" aria-hidden="true" data-description="Section 1.2: Basic Classes of Functions"><a tabindex="-1" href="#section-1-2" title="Copy heading and permalink for Section 1.2: Basic Classes of Functions" aria-label="Copy heading and permalink for Section 1.2: Basic Classes of Functions">🔗</a></div>
+</section>
+</div>
+<div id="ptx-content-footer" class="ptx-content-footer">
+<a class="previous-button button" href="section-1-1.html" title="Previous"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">Prev</span></a><a class="top-button button" href="#" title="Top"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Top</span></a><a class="next-button button" href="section-1-3.html" title="Next"><span class="name">Next</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a>
+</div></main>
+</div>
+<div id="ptx-page-footer" class="ptx-page-footer">
+<a class="pretext-link" href="https://pretextbook.org" title="PreTeXt"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" height="100%" viewBox="338 3000 8772 6866" role="img"><title>PreTeXt logo</title><g style="stroke-width:.025in; stroke:currentColor; fill:none"><polyline points="472,3590 472,9732 " style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round; "></polyline><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,9448 A 4660 4660  0  0  1  8598  9259"></path><path style="stroke-width:174;stroke-linecap:butt;" d="M 4488,9685 A 4228 4228  0  0  0   472  9732"></path><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,3590 A 4241 4241  0  0  1  8598  3496"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,3496  A 4241 4241  0  0  1  4724  3590"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,9259  A 4507 4507  0  0  1  4724  9448"></path><polyline points="5385,4299 4062,8125" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8598,3496 8598,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="850,3496 850,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="4960,9685 4488,9685" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="3070,4582 1889,6141 3070,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="6418,4582 7600,6141 6418,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8976,3590 8976,9732" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><path style="stroke-width:174;stroke-linecap:butt;" d="M 4960,9685 A 4228 4228  0  0  1  8976  9732"></path></g></svg></div></a><a class="runestone-link" href="https://runestone.academy" title="Runestone Academy"><img class="logo" alt="Runestone Academy logo" src="data:image/png;base64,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"></a><a class="mathjax-link" href="https://www.mathjax.org" title="MathJax"><img class="logo" alt="MathJax logo" src="data:image/png;base64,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"></a>
+</div>
+</body>
+</html>

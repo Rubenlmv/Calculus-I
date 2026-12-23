@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check your understanding: Section 1.4</title>
+<!--
+  Practice problems for Calculus I, Section 1.4 (Inverse Functions).
+  The page, buttons, and answer reading are in practice-engine.js; this file has only the seven problems.
+  Embedded with <interactive iframe="interactives/practice-1-4.html"> in section1-4.ptx.
+-->
+<script src="practice-engine.js"></script>
+</head>
+<body>
+<script>
+const { X, n, M, frac, paren, root, pow, poly, int, pick, nz, shuffle } = Practice;
+const same = (a, b) => a === b || Math.abs(a - b) < 1e-9, F = `<i>f</i>(${X})`, FI = '<i>f</i><sup>−1</sup>', INF = '∞', TH = '<i>θ</i>';
+const plus = v => v < 0 ? ` − ${Math.abs(v)}` : v > 0 ? ` + ${v}` : '';      // " + 3", " − 3", or nothing
+const choices = (list, good) => { const O = shuffle(list); return { O, right: O.findIndex(o => o.t === good), options: O.map(o => M(o.h)) }; };
+
+// 1. Not a function / a function / a one-to-one function, from the graph
+function graphKind() {
+  const h = int(-2, 2), k = int(-2, 2), s = pick([1, -1]), seq = (a, b, f) => Array.from({ length: 161 }, (_, i) => f(a + (b - a) * i / 160));
+  const G = [
+    ['one', 'A line that is not horizontal or vertical', () => { const m = s * pick([.5, 1, 2]); return [seq(-6, 6, x => [x, m * x + k])]; }],
+    ['one', 'A curve that always goes in the same vertical direction, like x cubed', () => [seq(-4, 4, t => [t + h, s * t * t * t / 4 + k])]],
+    ['one', 'Half of a sideways parabola, like the square root of x, beginning at a filled dot', () => [seq(0, 3.4, t => [t * t + h, s * 1.3 * t + k])], () => [h, k]],
+    ['fun', 'A parabola that opens up or down', () => [seq(-5, 5, t => [t + h, s * t * t / 2 + k])], null, () => k + s * 2],
+    ['fun', 'A V shape, like the absolute value of x', () => [seq(-8, 8, t => [t + h, s * Math.abs(t) + k])], null, () => k + s * 2],
+    ['fun', 'A curve with one hill and one valley, like x cubed minus 3x', () => [seq(-3, 3, t => [t * 1.3, s * (t * t * t - 3 * t)])], null, () => 0],
+    ['no', 'A parabola that opens to the left or to the right', () => [seq(-4, 4, t => [s * t * t / 2 + h, t + k])], null, () => h + s * 2],
+    ['no', 'A circle', () => { const r = pick([2, 2.5]); return [seq(0, 2 * Math.PI, t => [r * Math.cos(t) + h, r * Math.sin(t) + k])]; }, null, () => h]
+  ];
+  const kind = pick(['one', 'one', 'fun', 'fun', 'no']), g = pick(G.filter(t => t[0] === kind)), P = g[2](), dot = g[3] ? g[3]() : null, at = g[4] ? g[4]() : null;
+  let grid = ''; for (let i = -5; i <= 5; i++) grid += `M${i} -5V5M-5 ${i}H5`;
+  const svg = line => `<svg viewBox="-5.2 -5.2 10.4 10.4" width="215" height="215" role="img" aria-label="Graph. ${g[1]}.${line ? ' A dashed test line crosses it more than once.' : ''}"><path d="${grid}" stroke="var(--line)" stroke-width=".03"/><path d="M-5 0H5M0 -5V5" stroke="var(--muted)" stroke-width=".06"/>
+    ${P.map(q => `<path d="M${q.map(p => p[0].toFixed(3) + ' ' + (-p[1]).toFixed(3)).join('L')}" fill="none" stroke="var(--f)" stroke-width=".16"/>`).join('')}${dot ? `<circle cx="${dot[0]}" cy="${-dot[1]}" r=".2" fill="var(--f)"/>` : ''}
+    ${line ? `<path d="${kind === 'no' ? `M${at} -5V5` : `M-5 ${-at}H5`}" stroke="var(--g)" stroke-width=".1" stroke-dasharray=".3 .2"/>` : ''}</svg>`;
+  const opts = ['no', 'fun', 'one'], right = opts.indexOf(kind);
+  return {
+    data: { kind, P, at }, key: [right], q: `Which description fits this graph?${svg(false)}`,
+    inputs: [{ label: 'This graph is', kind: 'choice', options: ['not a function', 'a function, but not one-to-one', 'a one-to-one function'] }],
+    test([i]) {
+      if (i === right) return null;
+      if (kind === 'no') return 'Begin with the <b>vertical</b> line test. Can you find a vertical line that crosses the graph more than once?';
+      if (opts[i] === 'no') return 'To decide if a graph is a function, use <b>vertical</b> lines. Does any vertical line cross this graph more than once?';
+      if (kind === 'fun') return 'It is a function. But now try <b>horizontal</b> lines: can you find one that crosses the graph more than once?';
+      return 'It is a function. Now try <b>horizontal</b> lines at different heights. Does any of them cross the graph more than once?';
+    },
+    hints: ['There are two tests. <b>Vertical</b> lines tell you if the graph is a function. <b>Horizontal</b> lines tell you if a function is one-to-one.', 'Do the vertical line test first. If the graph passes, do the horizontal line test.'],
+    sol: (kind === 'one' ? '<p>No vertical line crosses the graph more than once, so it is a function. No horizontal line crosses it more than once either, so it is <b>one-to-one</b>.</p>'
+      : kind === 'fun' ? '<p>It passes the vertical line test, so it is a function. But the dashed horizontal line crosses it more than once: different inputs have the same output. It is <b>not one-to-one</b>.</p>'
+      : '<p>The dashed vertical line crosses the graph twice, so one input has two outputs. It is <b>not a function</b>.</p>') + (kind === 'one' ? '' : svg(true))
+  };
+}
+
+// 2. f(a) and f^{-1}(a) from a table; a is both an input and an output
+function table() {
+  let xs, ys, a, fa, fi;
+  do {
+    xs = shuffle([-4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6]).slice(0, 5).sort((p, q) => p - q);
+    ys = shuffle([...xs.slice(0, 3), ...shuffle([-4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6].filter(v => !xs.includes(v))).slice(0, 2)]);
+    const both = xs.filter(v => ys.includes(v)); a = pick(both); fa = ys[xs.indexOf(a)]; fi = xs[ys.indexOf(a)];
+  } while (fa === fi || fa === a || fi === a);
+  return {
+    data: { xs, ys, a }, key: [fa, fi],
+    q: `The one-to-one function ${M('<i>f</i>')} is given by the table. Find ${M(`<i>f</i>(${n(a)})`)} and ${M(`${FI}(${n(a)})`)}.<table class="tb m"><tr><th>${X}</th>${xs.map(v => `<td>${n(v)}</td>`).join('')}</tr><tr><th>${F}</th>${ys.map(v => `<td>${n(v)}</td>`).join('')}</tr></table>`,
+    inputs: [{ label: M(`<i>f</i>(${n(a)}) =`), kind: 'num' }, { label: M(`${FI}(${n(a)}) =`), kind: 'num' }],
+    test([u, v]) {
+      const A = same(u, fa), B = same(v, fi);
+      if (A && B) return null;
+      if (same(u, fi) && same(v, fa)) return `You have the two answers switched. In ${M(`<i>f</i>(${n(a)})`)}, the number ${n(a)} is an <b>input</b>, so look for it in the top row.`;
+      if (fa && fa !== 1 && same(v, 1 / fa)) return `${A ? `Your ${M(`<i>f</i>(${n(a)})`)} is right. But the` : 'The'} −1 in ${M(FI)} is <b>not an exponent</b>, so do not take the reciprocal. Ask: which input gives the output ${n(a)}?`;
+      if (A) return `Your ${M(`<i>f</i>(${n(a)})`)} is right. For the inverse, ${n(a)} is an <b>output</b> of ${M('<i>f</i>')}. Look for it in the bottom row and read the number above it.`;
+      if (B) return `Your ${M(`${FI}(${n(a)})`)} is right. For ${M(`<i>f</i>(${n(a)})`)}, look for ${n(a)} in the top row and read the number below it.`;
+      return `Look for ${n(a)} in the top row to find ${M(`<i>f</i>(${n(a)})`)}, and in the bottom row to find ${M(`${FI}(${n(a)})`)}.`;
+    },
+    hints: ['The top row has the inputs of <i>f</i> and the bottom row has its outputs.', `${M(`${FI}(${n(a)})`)} asks: <b>which input</b> gives the output ${n(a)}?`],
+    sol: `<p>In the top row, the input ${n(a)} has the output ${n(fa)} below it: ${M(`<i>f</i>(${n(a)}) = <b>${n(fa)}</b>`)}.</p><p>In the bottom row, the output ${n(a)} comes from the input ${n(fi)}: ${M(`<i>f</i>(${n(fi)}) = ${n(a)}`)}, so ${M(`${FI}(${n(a)}) = <b>${n(fi)}</b>`)}.</p>`
+  };
+}
+
+// 3. Find the inverse algebraically
+function findInverse() {
+  const kind = pick(['lin', 'cube', 'rat']); let a, b, f, L, val, inv, msg, hints, sol;
+  const Y = '<i>y</i>', S = ex => `<p>Write ${M(`${Y} = ${ex}`)} and switch the letters: ${M(`${X} = ${ex.split(X).join(Y)}`)}.</p>`;
+  if (kind === 'lin') {
+    a = int(2, 9); b = nz(9); f = poly([[a, 1], [b, 0]]); val = x => a * x + b; inv = x => (x - b) / a;
+    L = [{ t: 'good', h: frac(X + plus(-b), a) }, { t: 'sign', h: frac(X + plus(b), a) }, { t: 'order', h: `${frac(X, a)}${plus(-b)}` }, { t: 'recip', h: frac(1, f) }];
+    hints = ['Switch ' + M(X) + ' and ' + M(Y) + `, and then solve for ${M(Y)}.`, `You need to solve ${M(`${X} = ${a}${Y}${plus(b)}`)}. First move the ${Math.abs(b)}, and then divide.`];
+    sol = `${S(f)}<p>${M(`${a}${Y} = ${X}${plus(-b)}`)}, so ${M(`${FI}(${X}) = ${frac(X + plus(-b), a)}`)}.</p>`;
+  } else if (kind === 'cube') {
+    b = nz(9); f = pow(X, 3) + plus(b); val = x => x ** 3 + b; inv = x => Math.cbrt(x - b);
+    L = [{ t: 'good', h: root(3, X + plus(-b)) }, { t: 'sign', h: root(3, X + plus(b)) }, { t: 'order', h: root(3, X) + plus(-b) }, { t: 'recip', h: frac(1, f) }];
+    hints = ['Switch ' + M(X) + ' and ' + M(Y) + `, and then solve for ${M(Y)}.`, `You need to solve ${M(`${X} = ${pow(Y, 3)}${plus(b)}`)}. First move the ${Math.abs(b)}, and then take the cube root.`];
+    sol = `${S(f)}<p>${M(`${pow(Y, 3)} = ${X}${plus(-b)}`)}, so ${M(`${FI}(${X}) = ${root(3, X + plus(-b))}`)}.</p>`;
+  } else {
+    do { a = nz(7); b = nz(7); } while (a === b);
+    f = frac(X + plus(a), X + plus(b)); val = x => (x + a) / (x + b); inv = x => (a - b * x) / (x - 1);
+    const lead = s => (s < 0 ? '−' : '') + (Math.abs(b) === 1 ? '' : Math.abs(b)) + X;
+    L = [{ t: 'good', h: frac(lead(-b) + plus(a), `${X} − 1`) }, { t: 'move', h: frac(lead(b) + plus(a), `${X} − 1`) }, { t: 'collect', h: frac(lead(-b) + plus(a), `${X} + 1`) }, { t: 'recip', h: frac(X + plus(b), X + plus(a)) }];
+    const bx = `${b < 0 ? ' − ' : ' + '}${Math.abs(b) === 1 ? '' : Math.abs(b)}${X}`;
+    hints = [`Switch the letters, multiply both sides by the denominator ${M(`${Y}${plus(b)}`)}, and distribute.`, `You get ${M(`${X}${Y}${bx} = ${Y}${plus(a)}`)}. Collect the terms with ${M(Y)} on one side and factor out ${M(Y)}.`];
+    sol = `${S(f)}<p>Multiply by the denominator: ${M(`${X}${Y}${bx} = ${Y}${plus(a)}`)}.</p><p>Collect the ${M(Y)} terms and factor: ${M(`${Y}(${X} − 1) = ${lead(-b)}${plus(a)}`)}.</p><p>So ${M(`${FI}(${X}) = ${frac(lead(-b) + plus(a), `${X} − 1`)}`)}.</p>`;
+  }
+  const { O, right, options } = choices(L, 'good');
+  // two easy inputs for a number check (the second one if the denominator is 0)
+  const x0 = kind === 'rat' ? [0, 1, 2, 3].find(x => x + b !== 0 && val(x) !== 1) : 1;
+  return {
+    data: { kind, a, b }, key: [right], tags: O.map(o => o.t), q: `Find the inverse. ${M(`<span class="big">${F} = ${f}</span>`)}`,
+    inputs: [{ label: M(`${FI}(${X}) =`), kind: 'choice', options }],
+    test([i]) {
+      const t = O[i].t;
+      if (t === 'good') return null;
+      if (t === 'recip') return `That is the reciprocal, ${M(frac(1, F))}. The −1 in ${M(FI)} is <b>not an exponent</b>. Switch ${M(X)} and ${M(Y)} and solve for ${M(Y)}.`;
+      if (t === 'sign') return `Very close. To undo ${b < 0 ? `subtracting ${-b}` : `adding ${b}`}, do you add or subtract?`;
+      if (t === 'order') return `You have the right steps, but in the wrong <b>order</b>. The last thing that ${M('<i>f</i>')} did was ${b < 0 ? `subtract ${-b}` : `add ${b}`}, so that must be undone <b>first</b>.`;
+      if (t === 'move') return `Very close. Check the sign of the term with ${M(X)} after you move it to the other side.`;
+      return `Very close. When you collect the terms with ${M(Y)}, the ${M(Y)} on the right side moves to the left. What is its sign there?`;
+    },
+    hints, sol: sol + (x0 === undefined ? '' : `<p>Check with a number: ${M(`<i>f</i>(${x0}) = ${fr(val(x0))}`)}, and the inverse of ${M(fr(val(x0)))} is ${x0}.</p>`)
+  };
+}
+// a number as an integer or a simple fraction
+function fr(v) { for (let d = 1; d <= 60; d++) if (Math.abs(v * d - Math.round(v * d)) < 1e-9) { const p = Math.round(v * d); return d === 1 ? n(p) : (p < 0 ? '−' : '') + frac(Math.abs(p), d); } return n(v); }
+
+// 4. Restricted parabola: choose the sign of the root, and the domain of the inverse
+function restrict() {
+  let h, k; do { h = nz(6); k = pick([0, 0, nz(6)]); } while (h === k);
+  const s = pick([1, -1]), sq = root(2, X + plus(-k)), f = `${pow(`(${X}${plus(-h)})`, 2)}${plus(k)}`, dom = `${X} ${s > 0 ? '≥' : '≤'} ${n(h)}`;
+  const A = choices([{ t: 'good', h: `${s > 0 ? '' : '−'}${sq}${plus(h)}` }, { t: 'other', h: `${s > 0 ? '−' : ''}${sq}${plus(h)}` }, { t: 'pm', h: `±${sq}${plus(h)}` }, { t: 'h', h: `${s > 0 ? '' : '−'}${sq}${plus(-h)}` }], 'good');
+  const fD = s > 0 ? `[${n(h)}, ${INF})` : `(−${INF}, ${n(h)}]`, D = choices([{ t: 'good', h: `[${n(k)}, ${INF})` }, { t: 'f', h: fD }, { t: 'all', h: `(−${INF}, ${INF})` }], 'good');
+  return {
+    data: { h, k, s }, key: [A.right, D.right], tags: [A.O.map(o => o.t), D.O.map(o => o.t)], q: `Find the inverse and its domain. ${M(`<span class="big">${F} = ${f}, &nbsp;${dom}</span>`)}`,
+    inputs: [{ label: M(`${FI}(${X}) =`), kind: 'choice', options: A.options }, { label: `The domain of ${M(FI)} is`, kind: 'choice', options: D.options }],
+    test([i, j]) {
+      const t = A.O[i].t, d = D.O[j].t;
+      if (t === 'good' && d === 'good') return null;
+      if (t === 'pm') return `A function has only <b>one</b> output for each input, so ± cannot stay in the answer. The condition ${M(dom)} tells you which sign to choose.`;
+      if (t === 'other') return `Check the sign of the root. The outputs of ${M(FI)} are the inputs of ${M('<i>f</i>')}, so they must satisfy ${M(`<i>y</i> ${s > 0 ? '≥' : '≤'} ${n(h)}`)}.`;
+      if (t === 'h') return `The sign of the root is right. Now check how you moved the ${Math.abs(h)} to the other side.`;
+      return d === 'f' ? `The formula is right. But that is the domain of ${M('<i>f</i>')}, which is the <b>range</b> of ${M(FI)}. The domain of ${M(FI)} is the range of ${M('<i>f</i>')}.` : `The formula is right. Now look at the root: can ${M(X + plus(-k))} be negative?`;
+    },
+    hints: [`Switch the letters: ${M(`${X} = ${f.replace(X, '<i>y</i>')}`)}. Then solve for ${M('<i>y</i>')}. You will get a ±.`, `The outputs ${M('<i>y</i>')} of the inverse are the inputs of ${M('<i>f</i>')}, so ${M(`<i>y</i> ${s > 0 ? '≥' : '≤'} ${n(h)}`)}. This tells you which sign to keep.`],
+    sol: `<p>Switch and solve: ${M(`${X} = ${f.replace(X, '<i>y</i>')}`)} gives ${M(`<i>y</i>${plus(-h)} = ±${sq}`)}.</p><p>The outputs of ${M(FI)} are the inputs of ${M('<i>f</i>')}, so ${M(`<i>y</i> ${s > 0 ? '≥' : '≤'} ${n(h)}`)} and we keep the ${s > 0 ? 'positive' : 'negative'} root: ${M(`${FI}(${X}) = ${A.O[A.right].h}`)}.</p><p>The outputs of ${M('<i>f</i>')} are ${n(k)} or larger, so the domain of ${M(FI)} is ${M(D.O[D.right].h)}.</p>`
+  };
+}
+
+// ---------- exact trigonometry: angles are k·π/12 ----------
+const T = { sin: a => Math.sin(a), cos: a => Math.cos(a), tan: a => Math.tan(a), cot: a => Math.cos(a) / Math.sin(a), sec: a => 1 / Math.cos(a), csc: a => 1 / Math.sin(a) };
+const pi2 = frac('π', 2), I = {
+  sin: [-6, 6, () => true, paren(`−${pi2}, ${pi2}`, "[", "]")], cos: [0, 12, () => true, '[0, π]'], tan: [-5, 5, () => true, paren(`−${pi2}, ${pi2}`)],
+  cot: [1, 11, () => true, '(0, π)'], sec: [0, 12, k => k !== 6, `[0, π], ${TH} ≠ ${pi2}`], csc: [-6, 6, k => k !== 0, paren(`−${pi2}, ${pi2}`, "[", "]") + `, ${TH} ≠ 0`]
+};
+const NAME = { sin: 'sine', cos: 'cosine', tan: 'tangent', cot: 'cotangent', sec: 'secant', csc: 'cosecant' }, FLIP = { sec: 'cos', csc: 'sin', cot: 'tan' };
+const r2 = root(2, 2), r3 = root(2, 3), EX = [[0, '0'], [.5, frac(1, 2)], [Math.SQRT2 / 2, frac(r2, 2)], [Math.sqrt(3) / 2, frac(r3, 2)], [1, '1'], [Math.sqrt(3) / 3, frac(r3, 3)], [Math.sqrt(3), r3], [2 * Math.sqrt(3) / 3, frac(`2${r3}`, 3)], [Math.SQRT2, r2], [2, '2']];
+const near = (a, b) => Math.abs(a - b) < 1e-7, value = v => { const e = EX.find(e => near(e[0], Math.abs(v))); return e ? (v < -1e-9 ? '−' : '') + e[1] : null; };
+const special = k => k % 2 === 0 || k % 3 === 0, ang = k => k * Math.PI / 12;
+const deg = k => { if (!k) return '0'; const g = Practice.gcd(k, 12), p = Math.abs(k / g), q = 12 / g, t = (p === 1 ? '' : p) + 'π'; return (k < 0 ? '−' : '') + (q === 1 ? t : frac(t, q)); };
+const inI = (f, k) => k >= I[f][0] && k <= I[f][1] && I[f][2](k), princ = f => { const o = []; for (let k = I[f][0]; k <= I[f][1]; k++) if (special(k) && I[f][2](k) && value(T[f](ang(k))) !== null) o.push(k); return o; };
+const inv = f => `${f}<sup>−1</sup>`;
+
+function trigFeedback(f, v, a, k) {                      // a: the student's angle; k: the correct one; v: the value
+  if (a === Infinity) return `It is defined: ${M(value(v))} is a possible value of ${NAME[f]}. Look for the angle.`;
+  const w = T[f](a), rng = M(I[f][3]);
+  if (Math.abs(w) < 1e6 && near(w, v)) return `That angle has the right ${NAME[f]}, but it is not in the interval of ${M(inv(f))}: ${rng}. Find the angle <b>in that interval</b>.`;
+  if (Math.abs(w) < 1e6 && near(w, -v)) return `The reference angle is right, but this angle gives the opposite sign. The angle must be in ${rng}, and its ${NAME[f]} must be ${v < 0 ? 'negative' : 'positive'}.`;
+  const other = { sin: 'cos', cos: 'sin', sec: 'csc', csc: 'sec' }[f] || { tan: 'cot', cot: 'tan' }[f];
+  if (near(Math.abs(T[other](a)), Math.abs(v))) return `You found an angle from its <b>${NAME[other]}</b>. Here you need its <b>${NAME[f]}</b>.`;
+  return null;
+}
+
+// 5. Evaluate an inverse trigonometric function
+function evalTrig() {
+  const no = Math.random() < .12, f = no ? pick(['sin', 'cos', 'sec', 'csc']) : pick(['sin', 'sin', 'cos', 'cos', 'tan', 'tan', 'cot', 'sec', 'csc']);
+  const label = u => ({ label: M(`${inv(f)}${paren(u)} =`), kind: 'angle' }), note = 'Give an exact answer in radians. If there is no answer, type <b>undefined</b>.';
+  if (no) {
+    const big = f === 'sin' || f === 'cos', u = pick([1, -1]) * (big ? pick([2, 3, 1.5]) : .5), t = (u < 0 ? '−' : '') + (Math.abs(u) === 1.5 ? frac(3, 2) : Math.abs(u) === .5 ? frac(1, 2) : Math.abs(u));
+    return {
+      data: { f, u, k: null }, key: [Infinity], q: `Evaluate. ${note} ${M(`<span class="big">${inv(f)}${paren(t)}</span>`)}`, inputs: [label(t)],
+      test: ([a]) => a === Infinity ? null : `Check your answer: what is the ${NAME[f]} of that angle? What are the possible values of ${NAME[f]}?`,
+      hints: [`Rewrite it: which angle ${M(TH)} has ${M(`${f} ${TH} = ${t}`)}?`, big ? `${NAME[f][0].toUpperCase() + NAME[f].slice(1)} is always between −1 and 1.` : `Take the reciprocal: ${M(`${FLIP[f]} ${TH} = ${n(1 / u)}`)}. Is that possible?`],
+      sol: `<p>We would need ${M(`${f} ${TH} = ${t}`)}${big ? '' : `, that is, ${M(`${FLIP[f]} ${TH} = ${n(1 / u)}`)}`}. But ${big ? NAME[f] : NAME[FLIP[f]]} is always between −1 and 1, so the expression is <b>undefined</b>.</p>`
+    };
+  }
+  const k = pick(princ(f)), v = T[f](ang(k)), t = value(v), g = FLIP[f], rec = g && Math.abs(v) > 1e-9 ? value(1 / v) : null;
+  const hints = [`Call the answer ${M(TH)}. Then ${M(`${f} ${TH} = ${t}`)}, and ${M(TH)} must be in ${M(I[f][3])}.`];
+  if (g) hints.push(rec ? `The unit circle does not show ${NAME[f]} directly. Take the reciprocal: ${M(`${g} ${TH} = ${rec}`)}.` : `${M(`cot ${TH} = ${frac(`cos ${TH}`, `sin ${TH}`)}`)}, so you need ${M(`cos ${TH} = 0`)}.`);
+  else hints.push(near(v, 0) || near(Math.abs(v), 1) && f !== 'tan' ? 'This angle is on one of the axes of the unit circle.' : `The reference angle is ${M(deg(Math.min(Math.abs(k), 12 - Math.abs(k))))}. In the interval, where is ${NAME[f]} ${v < 0 ? 'negative' : 'positive'}?`);
+  return {
+    data: { f, u: v, k }, key: [ang(k)], q: `Evaluate. ${note} ${M(`<span class="big">${inv(f)}${paren(t)}</span>`)}`, inputs: [label(t)],
+    test: ([a]) => same(a, ang(k)) ? null : trigFeedback(f, v, a, k) || `Ask: which angle in ${M(I[f][3])} has ${NAME[f]} equal to ${M(t)}?`,
+    hints, sol: `<p>We need ${M(`${f} ${TH} = ${t}`)} with ${M(TH)} in ${M(I[f][3])}.</p>${rec ? `<p>Take the reciprocal: ${M(`${g} ${TH} = ${rec}`)}.</p>` : ''}<p>From the unit circle, ${M(`${TH} = <b>${deg(k)}</b>`)}.</p>`
+  };
+}
+
+// 6. An inverse applied to its own function, usually with an angle outside the interval
+function undo() {
+  const f = pick(['sin', 'sin', 'cos', 'cos', 'tan', 'tan', 'cot']), out = Math.random() < .85; let k0, v;
+  do { k0 = int(-12, 24); v = T[f](ang(k0)); } while (!special(k0) || Math.abs(v) > 1e6 || value(v) === null || inI(f, k0) === out);
+  const k = princ(f).find(j => near(T[f](ang(j)), v)), t = value(v), e = M(`${f}${paren(deg(k0))}`);
+  return {
+    data: { f, k0, k }, key: [ang(k)], q: `Evaluate. Give an exact answer in radians. ${M(`<span class="big">${inv(f)}${paren(`${f}${paren(deg(k0))}`)}</span>`)}`,
+    inputs: [{ label: 'Answer:', kind: 'angle' }],
+    test([a]) {
+      if (same(a, ang(k))) return null;
+      if (same(a, ang(k0))) return `${M(inv(f))} undoes ${NAME[f]} only for angles in ${M(I[f][3])}. Is ${M(deg(k0))} in that interval?`;
+      return trigFeedback(f, v, a, k) || `Start inside: find ${e} first. Then find the angle in ${M(I[f][3])} with that ${NAME[f]}.`;
+    },
+    hints: [`Start inside. What is ${e}?`, `${M(`${f}${paren(deg(k0))} = ${t}`)}. Now which angle in ${M(I[f][3])} has this ${NAME[f]}?`],
+    sol: `<p>Inside first: ${M(`${f}${paren(deg(k0))} = ${t}`)}.</p><p>Now find the angle in ${M(I[f][3])} with ${NAME[f]} ${M(t)}. It is ${M(`<b>${deg(k)}</b>`)}.</p><p>${inI(f, k0) ? `Here ${M(deg(k0))} is already in the interval, so the inverse gives it back.` : `The answer is not ${M(deg(k0))}, because that angle is not in the interval.`}</p>`
+  };
+}
+
+// 7. A trigonometric function of an inverse one, with a right triangle
+function triangle() {
+  let [p, q, r] = pick([[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25]]); if (Math.random() < .5) [p, q] = [q, p];
+  const g = pick(['sin', 'cos', 'tan']), o = pick(['sin', 'cos', 'tan'].filter(f => f !== g)), neg = Math.random() < .3;
+  const R = { sin: [p, r], cos: [q, r], tan: [p, q] }, y = neg && g !== 'cos' ? -1 : 1, x = neg && g === 'cos' ? -1 : 1, sg = { sin: y, cos: x, tan: x * y };
+  const u = (neg ? '−' : '') + frac(...R[g]), ans = sg[o] * R[o][0] / R[o][1], txt = (sg[o] < 0 ? '−' : '') + frac(...R[o]), Q = !neg ? 'I' : g === 'cos' ? 'II' : 'IV';
+  const side = { sin: ['opposite', 'hypotenuse', q, 'adjacent'], cos: ['adjacent', 'hypotenuse', p, 'opposite'], tan: ['opposite', 'adjacent', r, 'hypotenuse'] };
+  const miss = side[g][2], calc = g === 'tan' ? `${root(2, `${p}<sup>2</sup> + ${q}<sup>2</sup>`)} = ${r}` : `${root(2, `${r}<sup>2</sup> − ${R[g][0]}<sup>2</sup>`)} = ${miss}`;
+  const w = 150, ht = 95, pic = `<svg viewBox="-12 -14 200 134" width="200" height="134" role="img" aria-label="Right triangle with angle theta: opposite side ${p}, adjacent side ${q}, hypotenuse ${r}."><path d="M0 ${ht}H${w}V0Z" fill="var(--chip)" stroke="var(--f)" stroke-width="2"/><path d="M${w - 10} ${ht}v-10h10" fill="none" stroke="var(--muted)"/><path d="M28 ${ht}A28 28 0 0 0 23.7 ${ht - 15}" fill="none" stroke="var(--g)" stroke-width="1.5"/><g fill="var(--ink)" font-size="15"><text x="34" y="${ht - 6}" font-style="italic" fill="var(--g)">θ</text><text x="${w / 2}" y="${ht + 17}" text-anchor="middle">${q}</text><text x="${w + 7}" y="${ht / 2 + 5}">${p}</text><text x="${w / 2 - 8}" y="${ht / 2 - 8}" text-anchor="end">${r}</text></g></svg>`;
+  return {
+    data: { g, o, u: (neg ? -1 : 1) * R[g][0] / R[g][1] }, key: [ans], q: `Find the exact value, without a calculator. ${M(`<span class="big">${o}${paren(`${inv(g)}${paren(u)}`)}</span>`)}`,
+    inputs: [{ label: 'Answer:', kind: 'num' }],
+    test([v]) {
+      if (same(v, ans)) return null;
+      if (same(v, -ans)) return `The number is right, but check the <b>sign</b>. The angle from ${M(inv(g))} is in Quadrant ${Q}. Is ${NAME[o]} positive or negative there?`;
+      if (Math.abs(v - ans) < .006) return 'Your answer is rounded. Write it as an exact <b>fraction</b>.';
+      if (same(Math.abs(v), 1 / Math.abs(ans))) return `Your fraction is upside down. ${NAME[o][0].toUpperCase() + NAME[o].slice(1)} is ${side[o][0]} over ${side[o][1]}.`;
+      if (same(Math.abs(v), R[g][0] / R[g][1])) return `That is the ${NAME[g]} of the angle, which was given. The question asks for its <b>${NAME[o]}</b>.`;
+      const third = ['sin', 'cos', 'tan'].find(f => f !== g && f !== o);
+      if (same(Math.abs(v), R[third][0] / R[third][1])) return `That is the <b>${NAME[third]}</b> of the angle. The question asks for its <b>${NAME[o]}</b>: ${side[o][0]} over ${side[o][1]}.`;
+      return `Call the inside angle ${M(TH)}. Draw a right triangle with ${NAME[g]} ${M(frac(...R[g]))}, find the missing side, and then read the ${NAME[o]}.`;
+    },
+    hints: [`Call the inside angle ${M(TH)}, so ${M(`${g} ${TH} = ${u}`)}. Draw a right triangle with ${side[g][0]} side ${R[g][0]} and ${side[g][1]}${side[g][1] === 'adjacent' ? ' side' : ''} ${R[g][1]}.`, `The missing side is ${M(calc)}.${neg ? ` The value is negative, so ${M(TH)} is in Quadrant ${Q}. Use this for the sign.` : ''}`],
+    sol: `<p>Let ${M(`${g} ${TH} = ${u}`)}. The missing side (${side[g][3]}) is ${M(calc)}.</p>${pic}${neg ? `<p>The triangle gives the numbers. For the sign, ${M(TH)} is in Quadrant ${Q}, where ${NAME[o]} is ${sg[o] < 0 ? 'negative' : 'positive'}.</p>` : ''}<p>${M(`${o} ${TH} = <b>${txt}</b>`)} (${side[o][0]} over ${side[o][1]}).</p>`
+  };
+}
+
+const PROBLEMS = [
+  { title: 'One-to-one functions', review: 'one-to-one', make: graphKind },
+  { title: 'Reading the inverse from a table', review: 'inverse-functions', make: table },
+  { title: 'Finding the inverse', review: 'finding-inverse', make: findInverse },
+  { title: 'Restricting the domain', review: 'restricting-domain', make: restrict },
+  { title: 'Inverse trigonometric functions', review: 'evaluating-inverse-trig', make: evalTrig },
+  { title: 'An inverse applied to its own function', review: 'fig-1-4-inverse-trig-interactive', make: undo },
+  { title: 'Using a right triangle', review: 'fig-1-4-triangles', make: triangle }
+];
+Practice.start({ page: '../../section-1-4.html', problems: PROBLEMS });
+</script>
+</body>
+</html>
