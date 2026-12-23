@@ -1,0 +1,727 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="section-1-2">
+    <title>Basic Classes of Functions</title>
+
+    <!-- ========================================================
+         INTRODUCTION
+         ======================================================== -->
+
+    <introduction>
+        <p>
+            <term>Learning goals:</term> Recognize polynomial, power, root, and piecewise functions; find the degree, leading coefficient, and zeros of a polynomial; describe the end behavior of its graph; write roots and fractions as powers of <m>x</m>; and evaluate and graph piecewise functions.
+        </p>
+
+        <p>
+            The same few families of functions appear again and again in calculus. If you can recognize the family, you already know a lot: the shape of the graph, the domain, and later which rule to use for the derivative. In this section we meet the basic families.
+        </p>
+    </introduction>
+
+    <!-- ========================================================
+         POLYNOMIALS
+         ======================================================== -->
+
+    <subsection xml:id="polynomial-functions">
+        <title>Polynomial Functions</title>
+
+        <definition>
+            <title>Polynomial Function</title>
+            <p>
+                A <term>polynomial function</term> is any function that can be written in the form
+            </p>
+            <md>f(x) = a_n x^n + a_{n-1} x^{n-1} + \cdots + a_1 x + a_0</md>
+            <p>
+                where <m>n \geq 0</m> is an integer, <m>a_n, a_{n-1}, \ldots, a_0</m> are constants, and <m>a_n \neq 0</m>.
+            </p>
+            <ul>
+                <li><m>n</m>, the largest exponent, is the <term>degree</term>.</li>
+                <li><m>a_n</m>, the number that multiplies <m>x^n</m>, is the <term>leading coefficient</term>.</li>
+                <li>The <term>domain</term> of every polynomial is <m>(-\infty, \infty)</m>.</li>
+            </ul>
+        </definition>
+
+        <p>
+            The function <m>f(x) = 0</m> is also a polynomial. It is called the <term>zero function</term>. Polynomials of small degree have special names:
+        </p>
+
+        <table xml:id="table-1-2-degrees">
+            <title>Polynomials of Small Degree</title>
+            <tabular halign="center">
+                <row bottom="medium"><cell>Degree</cell><cell>Name</cell><cell>Example</cell></row>
+                <row><cell><m>0</m></cell><cell>constant function</cell><cell><m>f(x) = 4</m></cell></row>
+                <row><cell><m>1</m></cell><cell>linear function</cell><cell><m>f(x) = -2x + 8</m></cell></row>
+                <row><cell><m>2</m></cell><cell>quadratic function</cell><cell><m>f(x) = 3x^2 + 9x - 1</m></cell></row>
+                <row><cell><m>3</m></cell><cell>cubic function</cell><cell><m>f(x) = x^3 + 11</m></cell></row>
+            </tabular>
+        </table>
+
+        <figure xml:id="fig-1-2-four">
+            <caption>Typical graphs of polynomials of degree 0, 1, 2, and 3</caption>
+            <image width="100%">
+                <shortdescription>Four graphs side by side. Constant: the horizontal line y = 2. Linear: a line of slope 2. Quadratic: a parabola opening up. Cubic: an S-shaped curve that rises, falls, and rises again.</shortdescription>
+                <latex-image>
+                    <![CDATA[
+                    \begin{adjustbox}{max width=\linewidth}
+                    \begin{tikzpicture}[x=0.4cm,y=0.4cm,font=\scriptsize,>=Latex]
+                      \foreach \k/\n/\d in {0/constant/0,1/linear/1,2/quadratic/2,3/cubic/3}{
+                        \begin{scope}[shift={(8.4*\k,0)}]
+                          \coordgrid{-3}{3}{-3}{3}
+                          \node[font=\small\bfseries,text=navy] at (0,4.4) {\n};
+                          \node[font=\scriptsize,text=graytext] at (0,-3.8) {degree $\d$};
+                        \end{scope}}
+                      \path (0,5.4);
+          \draw[teal!80!black,line width=1.6pt,<->] (-3,2)--(3,2);
+                      \draw[teal!80!black,line width=1.6pt,<->,shift={(8.4,0)}] (-1,-3)--(2,3);
+                      \draw[teal!80!black,line width=1.6pt,<->,shift={(16.8,0)},domain=-2.23:2.23,samples=60,smooth] plot (\x,{\x*\x-2});
+                      \draw[teal!80!black,line width=1.6pt,<->,shift={(25.2,0)},domain=-2.1:2.1,samples=60,smooth] plot (\x,{\x*\x*\x-3*\x});
+                    \end{tikzpicture}
+                    \end{adjustbox}
+                    ]]>
+                </latex-image>
+            </image>
+        </figure>
+
+        <activity>
+            <statement>
+                <p>
+                    Is each function a polynomial? If it is, find its degree and leading coefficient.
+                </p>
+                <ol marker="a.">
+                    <li><m>f(x) = 7 - 2x + 5x^4</m></li>
+                    <li><m>g(x) = \dfrac{1}{x} + 4</m></li>
+                    <li><m>h(x) = (2x - 1)(x + 3)</m></li>
+                    <li><m>k(x) = x^2 - 3\sqrt{x}</m></li>
+                </ol>
+            </statement>
+            <solution>
+                <ol marker="a.">
+                    <li>
+                        <p>
+                            Yes. The largest exponent is <m>4</m>, so the degree is <m>4</m> and the leading coefficient is <m>5</m>. <term>Careful:</term> the leading term is the one with the <em>largest exponent</em>. It does not have to be written first.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            No. <m>\frac{1}{x} = x^{-1}</m> has a negative exponent.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Yes. Multiply it out: <m>(2x-1)(x+3) = 2x^2 + 6x - x - 3 = 2x^2 + 5x - 3</m>. The degree is <m>2</m> and the leading coefficient is <m>2</m>.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            No. <m>\sqrt{x} = x^{1/2}</m>, and the exponents in a polynomial must be whole numbers <m>0, 1, 2, 3, \ldots</m>
+                        </p>
+                    </li>
+                </ol>
+            </solution>
+        </activity>
+    </subsection>
+
+    <!-- ========================================================
+         ZEROS
+         ======================================================== -->
+
+    <subsection xml:id="polynomial-zeros">
+        <title>Zeros of a Polynomial</title>
+
+        <p>
+            A number <m>c</m> is a <term>zero</term> (or <term>root</term>) of <m>f</m> if <m>f(c) = 0</m>. On the graph, the real zeros are the places where the curve meets the <m>x</m>-axis, because there the height <m>y</m> is <m>0</m>. To find them, solve <m>f(x) = 0</m>.
+        </p>
+
+        <ul>
+            <li><p>For a linear function <m>f(x) = mx + b</m> with <m>m \neq 0</m>, the only zero is <m>x = -\frac{b}{m}</m>.</p></li>
+            <li><p>For a quadratic, try to factor. If it does not factor easily, use the quadratic formula.</p></li>
+            <li><p>For a higher degree, begin by taking out a common factor.</p></li>
+        </ul>
+
+        <p>
+            <url href="https://www.youtube.com/watch?v=2ebWSFDGgjM">Video: Find the Intercepts of a Polynomial Function</url>
+        </p>
+
+        <activity>
+            <statement>
+                <p>
+                    Find all the zeros of <m>f(x) = -3x^2 + 6x + 45</m>.
+                </p>
+            </statement>
+            <solution>
+                <p>
+                    Set the function equal to zero, take out the common factor <m>-3</m>, and factor:
+                </p>
+                <md>
+                    <mrow>-3x^2 + 6x + 45 \amp = 0</mrow>
+                    <mrow>-3(x^2 - 2x - 15) \amp = 0</mrow>
+                    <mrow>-3(x - 5)(x + 3) \amp = 0</mrow>
+                </md>
+                <p>
+                    A product is zero only when one of its factors is zero. The number <m>-3</m> is never zero, so <m>x - 5 = 0</m> or <m>x + 3 = 0</m>. The zeros are
+                </p>
+                <md>x = 5 \quad \text{and} \quad x = -3</md>
+                <p>
+                    <term>Check:</term> <m>f(5) = -75 + 30 + 45 = 0</m> and <m>f(-3) = -27 - 18 + 45 = 0</m>.
+                </p>
+            </solution>
+        </activity>
+
+        <activity>
+            <statement>
+                <p>
+                    Find all the zeros of <m>f(x) = x^3 - 4x</m>.
+                </p>
+            </statement>
+            <solution>
+                <p>
+                    Take out the common factor <m>x</m>, and then factor the difference of squares:
+                </p>
+                <md>x^3 - 4x = x(x^2 - 4) = x(x - 2)(x + 2) = 0</md>
+                <p>
+                    The zeros are <m>x = 0</m>, <m>x = 2</m>, and <m>x = -2</m>.
+                </p>
+                <p>
+                    <term>Careful:</term> do not divide both sides by <m>x</m>. You would lose the zero <m>x = 0</m>.
+                </p>
+                <figure xml:id="fig-1-2-zeros">
+                    <caption>The graph of <m>f(x) = x^3 - 4x</m> crosses the <m>x</m>-axis at its three zeros</caption>
+                    <image width="45%">
+                        <shortdescription>Graph of x cubed minus 4x on a grid. The curve crosses the x-axis at three marked points: (-2, 0), (0, 0), and (2, 0).</shortdescription>
+                        <latex-image>
+                            <![CDATA[
+                            \begin{adjustbox}{max width=\linewidth}
+                            \begin{tikzpicture}[x=0.55cm,y=0.55cm,font=\scriptsize,>=Latex]
+                              \coordgrid{-4}{4}{-5}{5}
+                              \draw[teal!80!black,line width=1.6pt,<->,domain=-2.45:2.45,samples=90,smooth] plot (\x,{\x*\x*\x-4*\x});
+                              \fill[rose] (-2,0) circle(3.2pt) (0,0) circle(3.2pt) (2,0) circle(3.2pt);
+                              \node[rose,above left,inner sep=3pt,fill=white,fill opacity=.8,text opacity=1] at (-2.1,.1) {$(-2,0)$};
+                              \node[rose,below right,inner sep=3pt,fill=white,fill opacity=.8,text opacity=1] at (2.1,-.1) {$(2,0)$};
+                            \end{tikzpicture}
+                            \end{adjustbox}
+                            ]]>
+                        </latex-image>
+                    </image>
+                </figure>
+            </solution>
+        </activity>
+    </subsection>
+
+    <!-- ========================================================
+         END BEHAVIOR
+         ======================================================== -->
+
+    <subsection xml:id="end-behavior">
+        <title>End Behavior: The Leading Coefficient Test</title>
+
+        <p>
+            The <term>end behavior</term> of a graph tells us what happens far to the left (<m>x \to -\infty</m>) and far to the right (<m>x \to \infty</m>). For a polynomial there are only <em>four</em> possibilities, and they depend only on the <term>leading term</term> <m>a_n x^n</m>.
+        </p>
+
+        <figure xml:id="fig-1-2-ends">
+            <caption>The four possible end behaviors of a polynomial of degree at least 1. The dotted part depends on the other terms.</caption>
+            <image width="90%">
+                <shortdescription>Four sketches in a two by two table. Even degree, positive leading coefficient: both ends go up. Even degree, negative: both ends go down. Odd degree, positive: the left end goes down and the right end goes up. Odd degree, negative: the left end goes up and the right end goes down. The middle of each curve is dotted, because it depends on the other terms.</shortdescription>
+                <latex-image>
+                    <![CDATA[
+                    \begin{adjustbox}{max width=\linewidth}
+                    \begin{tikzpicture}[x=0.62cm,y=0.5cm,font=\small,>=Latex]
+                      \path (0,4.4);
+                      \node[font=\bfseries,text=navy] at (0,3.6) {leading coefficient $a_n > 0$};
+                      \node[font=\bfseries,text=navy] at (9,3.6) {leading coefficient $a_n < 0$};
+                      \node[font=\bfseries,text=navy,rotate=90] at (-4.6,0) {even degree};
+                      \node[font=\bfseries,text=navy,rotate=90] at (-4.6,-7) {odd degree};
+                      \foreach \x/\y in {0/0,9/0,0/-7,9/-7}{
+                        \draw[softgray,line width=.8pt,rounded corners=4pt] (\x-3.8,\y-2.8) rectangle (\x+3.8,\y+2.8);
+                        \draw[black!45,line width=.6pt] (\x-3.4,\y)--(\x+3.4,\y) (\x,\y-2.5)--(\x,\y+2.5);}
+                      \foreach \x/\s/\c in {0/1/teal,9/-1/rose}{
+                        \draw[\c,line width=1.8pt,->] (\x-1.7,-0.2*\s) .. controls (\x-2.1,0.6*\s) and (\x-2.4,1.4*\s) .. (\x-2.7,2.4*\s);
+                        \draw[\c,line width=1.8pt,->] (\x+1.7,-0.2*\s) .. controls (\x+2.1,0.6*\s) and (\x+2.4,1.4*\s) .. (\x+2.7,2.4*\s);
+                        \draw[\c!60,line width=1.4pt,dotted] (\x-1.7,-0.2*\s) .. controls (\x-1,-2.6*\s) and (\x-.6,1.4*\s) .. (\x,1*\s) .. controls (\x+.6,.6*\s) and (\x+1,-2.6*\s) .. (\x+1.7,-0.2*\s);}
+                      \foreach \x/\s/\c in {0/1/teal,9/-1/rose}{
+                        \draw[\c,line width=1.8pt,->] (\x-1.7,-7+0.2*\s) .. controls (\x-2.1,-7-0.6*\s) and (\x-2.4,-7-1.4*\s) .. (\x-2.7,-7-2.4*\s);
+                        \draw[\c,line width=1.8pt,->] (\x+1.7,-7-0.2*\s) .. controls (\x+2.1,-7+0.6*\s) and (\x+2.4,-7+1.4*\s) .. (\x+2.7,-7+2.4*\s);
+                        \draw[\c!60,line width=1.4pt,dotted] (\x-1.7,-7+0.2*\s) .. controls (\x-1,-7+2.4*\s) and (\x-.5,-7+0.8*\s) .. (\x,-7) .. controls (\x+.5,-7-0.8*\s) and (\x+1,-7-2.4*\s) .. (\x+1.7,-7-0.2*\s);}
+                    \end{tikzpicture}
+                    \end{adjustbox}
+                    ]]>
+                </latex-image>
+            </image>
+        </figure>
+
+        <assemblage xml:id="leading-coefficient-test">
+            <title>Leading Coefficient Test</title>
+            <p>
+                Look only at the leading term <m>a_n x^n</m>, with <m>n \geq 1</m>:
+                <ul>
+                    <li><p><term>Even degree:</term> both ends go the <em>same</em> way, up if <m>a_n \gt 0</m> and down if <m>a_n \lt 0</m>.</p></li>
+                    <li><p><term>Odd degree:</term> the ends go in <em>opposite</em> ways. If <m>a_n \gt 0</m>, the graph falls to the left and rises to the right. If <m>a_n \lt 0</m>, it rises to the left and falls to the right.</p></li>
+                </ul>
+            </p>
+        </assemblage>
+
+        <p>
+            <term>How to remember it:</term> think of <m>x^2</m> and <m>x^3</m>. An even degree behaves like <m>x^2</m>, and an odd degree behaves like <m>x^3</m>. A negative leading coefficient reflects the graph about the <m>x</m>-axis.
+        </p>
+
+        <p>
+            Why does only the leading term matter? When <m>x</m> is very large, the highest power is much larger than all the others. For example, if <m>x = 100</m>, then <m>x^3 = 1{,}000{,}000</m> but <m>4x</m> is only <m>400</m>.
+        </p>
+
+        <p>
+            <term>Try it yourself:</term> choose a degree and a sign, and then move the <term>Zoom out</term> slider. Near the origin the polynomial has its own shape, but from far away it looks just like its leading term (the dashed curve). Then open the <term>Practice</term> tab and predict the ends before you see the graph.
+        </p>
+
+        <!-- Interactive: assets/interactives/polynomial-ends.html (self-contained HTML/JS) -->
+        <figure xml:id="fig-1-2-ends-interactive">
+            <caption>Interactive: the end behavior of a polynomial</caption>
+            <interactive xml:id="interactive-polynomial-ends" iframe="interactives/polynomial-ends.html" width="100%" aspect="4:3">
+                <shortdescription>Two tabs. In Explore, the student chooses the degree from 1 to 5 and the sign of the leading coefficient, and zooms out until the graph of the polynomial matches the dashed graph of its leading term. In Practice, a polynomial is given and the student predicts whether each end goes up or down, with feedback and the graph.</shortdescription>
+            </interactive>
+        </figure>
+
+        <activity>
+            <statement>
+                <p>
+                    Describe the end behavior of each polynomial.
+                </p>
+                <ol marker="a.">
+                    <li><m>f(x) = -2x^3 + 5x^2 - 1</m></li>
+                    <li><m>g(x) = 4x - x^2 + 3x^6</m></li>
+                    <li><m>h(x) = (1 - x)(x + 2)^2</m></li>
+                </ol>
+            </statement>
+            <solution>
+                <ol marker="a.">
+                    <li>
+                        <p>
+                            The leading term is <m>-2x^3</m>: odd degree, negative coefficient. The graph <em>rises to the left</em> and <em>falls to the right</em>. In symbols, <m>f(x) \to \infty</m> as <m>x \to -\infty</m>, and <m>f(x) \to -\infty</m> as <m>x \to \infty</m>.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            The leading term is <m>3x^6</m>, even though it is written last: even degree, positive coefficient. <em>Both ends rise</em>.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            We don't need to multiply everything. Multiply only the highest power from each factor: <m>(-x)(x)^2 = -x^3</m>. This is odd degree with a negative coefficient, so the graph <em>rises to the left</em> and <em>falls to the right</em>.
+                        </p>
+                    </li>
+                </ol>
+            </solution>
+        </activity>
+    </subsection>
+
+    <!-- ========================================================
+         POWER FUNCTIONS
+         ======================================================== -->
+
+    <subsection xml:id="power-functions">
+        <title>Power Functions</title>
+
+        <definition>
+            <title>Power Function</title>
+            <p>
+                A <term>power function</term> is any function of the form
+            </p>
+            <md>f(x) = a x^b</md>
+            <p>
+                where <m>a</m> and <m>b</m> are real numbers.
+            </p>
+        </definition>
+
+        <p>
+            For example, <m>f(x) = 3x^2</m>, <m>f(x) = 4x^{3/2}</m>, and <m>f(x) = -2x^{\sqrt{5}}</m> are power functions. The exponent can be any real number, so a power function is not always a polynomial. The exponent also decides the shape and the domain: for example, <m>x^{-1} = \frac{1}{x}</m> is not defined at <m>x = 0</m>.
+        </p>
+
+        <figure xml:id="fig-1-2-powers">
+            <caption>Graphs of some power functions</caption>
+            <image width="100%">
+                <shortdescription>Three panels. Even powers: x squared and x to the fourth, both U-shaped and passing through (1, 1) and (-1, 1). Odd powers: x cubed and x to the fifth, both passing through (1, 1) and (-1, -1). Negative power: 1 over x, in two pieces, approaching the axes and undefined at 0.</shortdescription>
+                <latex-image>
+                    <![CDATA[
+                    \begin{adjustbox}{max width=\linewidth}
+                    \begin{tikzpicture}[x=0.85cm,y=0.85cm,font=\scriptsize,>=Latex]
+                      \foreach \k/\n in {0/even powers,1/odd powers,2/a negative power}{
+                        \begin{scope}[shift={(5.4*\k,0)}]
+                          \coordgrid{-2}{2}{-2}{2}
+                          \foreach \t in {-1,1}{\node[below,font=\tiny,text=graytext] at (\t,0) {\t};}
+                          \node[font=\small\bfseries,text=navy] at (0,2.65) {\n};
+                        \end{scope}}
+          \path (0,3.15);
+                      \draw[teal!80!black,line width=1.6pt,<->,domain=-1.414:1.414,samples=60,smooth] plot (\x,{\x*\x});
+                      \draw[rose,line width=1.6pt,<->,domain=-1.189:1.189,samples=60,smooth] plot (\x,{\x*\x*\x*\x});
+                      \node[teal!80!black,font=\small] at (1.75,1.55) {$x^2$}; \node[rose,font=\small,fill=white,inner sep=1pt] at (.72,1.6) {$x^4$};
+                      \begin{scope}[shift={(5.4,0)}]
+                        \draw[teal!80!black,line width=1.6pt,<->,domain=-1.26:1.26,samples=60,smooth] plot (\x,{\x*\x*\x});
+                        \draw[rose,line width=1.6pt,<->,domain=-1.149:1.149,samples=60,smooth] plot (\x,{\x*\x*\x*\x*\x});
+                        \node[teal!80!black,font=\small] at (1.62,1.55) {$x^3$}; \node[rose,font=\small,fill=white,inner sep=1pt] at (.72,1.6) {$x^5$};
+                      \end{scope}
+                      \begin{scope}[shift={(10.8,0)}]
+                        \draw[gold,line width=1.6pt,<->,domain=.5:2,samples=60,smooth] plot (\x,{1/\x});
+                        \draw[gold,line width=1.6pt,<->,domain=-2:-.5,samples=60,smooth] plot (\x,{1/\x});
+                        \node[gold!85!black,font=\small] at (1.05,-1) {$x^{-1}=\frac{1}{x}$};
+                      \end{scope}
+                    \end{tikzpicture}
+                    \end{adjustbox}
+                    ]]>
+                </latex-image>
+            </image>
+        </figure>
+
+        <p>
+            Many functions that do not <em>look</em> like powers can be written as powers, using <m>\sqrt[n]{x^m} = x^{m/n}</m> and <m>\frac{1}{x^n} = x^{-n}</m>. We will do this all the time in Chapter 3 before taking derivatives, so it is worth practicing now.
+        </p>
+
+        <activity>
+            <statement>
+                <p>
+                    Write each function in the form <m>ax^b</m>.
+                </p>
+                <ol marker="a.">
+                    <li><m>\sqrt{x}</m></li>
+                    <li><m>\dfrac{7}{x^3}</m></li>
+                    <li><m>\sqrt[3]{x^2}</m></li>
+                    <li><m>\dfrac{5}{\sqrt{x}}</m></li>
+                </ol>
+            </statement>
+            <solution>
+                <ol marker="a.">
+                    <li><p><m>\sqrt{x} = x^{1/2}</m></p></li>
+                    <li><p><m>\dfrac{7}{x^3} = 7x^{-3}</m>. Only the <m>x</m> gets the negative exponent; the <m>7</m> stays as it is.</p></li>
+                    <li><p><m>\sqrt[3]{x^2} = x^{2/3}</m>. The index of the root goes in the denominator.</p></li>
+                    <li><p><m>\dfrac{5}{\sqrt{x}} = \dfrac{5}{x^{1/2}} = 5x^{-1/2}</m></p></li>
+                </ol>
+            </solution>
+        </activity>
+    </subsection>
+
+    <!-- ========================================================
+         ROOT FUNCTIONS
+         ======================================================== -->
+
+    <subsection xml:id="root-functions">
+        <title>Root Functions</title>
+
+        <definition>
+            <title>Root Function</title>
+            <p>
+                A <term>root function</term> is any function of the form
+            </p>
+            <md>f(x) = \sqrt[n]{x} = x^{1/n}</md>
+            <p>
+                where <m>n \geq 2</m> is an integer.
+            </p>
+        </definition>
+
+        <p>
+            For example, <m>\sqrt{x}</m>, <m>\sqrt[7]{x}</m>, and <m>\sqrt[139]{x}</m> are root functions. The important question is whether <m>n</m> is even or odd:
+        </p>
+        <ul>
+            <li><p>If <m>n</m> is <term>even</term>, we cannot take the root of a negative number. The domain is <m>[0, \infty)</m>.</p></li>
+            <li><p>If <m>n</m> is <term>odd</term>, every number has a root. The domain is <m>(-\infty, \infty)</m>.</p></li>
+        </ul>
+
+        <figure xml:id="fig-1-2-roots">
+            <caption>An even root and an odd root</caption>
+            <image width="100%">
+                <shortdescription>Two panels. The square root of x starts at a filled dot at the origin and rises slowly to the right; there is no graph for negative x. The cube root of x passes through (-8, -2), the origin, and (8, 2), so it is defined for every real number.</shortdescription>
+                <latex-image>
+                    <![CDATA[
+                    \begin{adjustbox}{max width=\linewidth}
+                    \begin{tikzpicture}[x=0.27cm,y=0.5cm,font=\scriptsize,>=Latex]
+                      \coordgrid{-9}{9}{-3}{4}
+                      \draw[teal!80!black,line width=1.6pt,->,domain=0:3,samples=60,smooth,variable=\t] plot ({\t*\t},\t);
+                      \fill[teal!80!black] (0,0) circle(3pt) (4,2) circle(2.6pt);
+                      \node[above left,inner sep=2pt] at (4,2.05) {$(4,2)$};
+                      \path (0,5.8);
+                      \node[font=\small\bfseries,text=navy] at (0,4.9) {$\sqrt{x}$: domain $[0,\infty)$};
+                      \begin{scope}[shift={(20.5,0)}]
+                        \coordgrid{-9}{9}{-3}{4}
+                        \draw[rose,line width=1.6pt,<->,domain=-2.08:2.08,samples=60,smooth,variable=\t] plot ({\t*\t*\t},\t);
+                        \fill[rose] (8,2) circle(2.6pt) (-8,-2) circle(2.6pt);
+                        \node[above,inner sep=3pt] at (7,2.05) {$(8,2)$}; \node[below,inner sep=3pt] at (-6.6,-2.05) {$(-8,-2)$};
+                        \node[font=\small\bfseries,text=navy] at (0,4.9) {$\sqrt[3]{x}$: domain $(-\infty,\infty)$};
+                      \end{scope}
+                    \end{tikzpicture}
+                    \end{adjustbox}
+                    ]]>
+                </latex-image>
+            </image>
+        </figure>
+
+        <activity>
+            <statement>
+                <p>
+                    Find the domain of each function.
+                </p>
+                <ol marker="a.">
+                    <li><m>f(x) = \sqrt[4]{x - 3}</m></li>
+                    <li><m>g(x) = \sqrt[3]{x - 3}</m></li>
+                    <li><m>h(x) = \sqrt{8 - 3x}</m></li>
+                </ol>
+            </statement>
+            <solution>
+                <ol marker="a.">
+                    <li>
+                        <p>
+                            The root is even, so we need <m>x - 3 \geq 0</m>, that is, <m>x \geq 3</m>. The domain is <m>[3, \infty)</m>.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            The root is odd, so there is no restriction. The domain is <m>(-\infty, \infty)</m>.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            The root is even, so we need <m>8 - 3x \geq 0</m>. Then <m>8 \geq 3x</m>, so <m>x \leq \frac{8}{3}</m>. The domain is <m>\left(-\infty, \frac{8}{3}\right]</m>.
+                        </p>
+                    </li>
+                </ol>
+            </solution>
+        </activity>
+    </subsection>
+
+    <!-- ========================================================
+         PIECEWISE FUNCTIONS
+         ======================================================== -->
+
+    <subsection xml:id="piecewise-functions">
+        <title>Piecewise Functions</title>
+
+        <definition>
+            <title>Piecewise Defined Function</title>
+            <p>
+                A <term>piecewise defined function</term> is a function that is defined differently on different intervals. That is, different <q>pieces</q> of the domain have different rules.
+            </p>
+        </definition>
+
+        <p>
+            For example,
+        </p>
+        <md>f(x) = \begin{cases} x^2 + 1 &amp; \text{if } x \lt 0 \\ x - 1 &amp; \text{if } x \geq 0 \end{cases}</md>
+        <p>
+            To evaluate a piecewise function, first decide <em>which piece</em> the input belongs to, and then use only that piece's rule.
+        </p>
+
+        <figure xml:id="fig-1-2-piecewise">
+            <caption>Graph of the piecewise function <m>f</m></caption>
+            <image width="50%">
+                <shortdescription>Graph on a grid from -5 to 5. For x less than 0 the graph is the left half of the parabola x squared plus 1, ending at an open circle at (0, 1). For x greater than or equal to 0 the graph is the line x minus 1, starting at a filled circle at (0, -1) and rising to the right.</shortdescription>
+                <latex-image>
+                    <![CDATA[
+                    \begin{adjustbox}{max width=\linewidth}
+                    \begin{tikzpicture}[x=0.55cm,y=0.55cm,font=\scriptsize,>=Latex]
+                      \draw[step=1,black!11,thin] (-5,-5) grid (5,5);
+                      \draw[black!36,thin] (-5,-5) rectangle (5,5);
+                      \draw[->,black!80,line width=.7pt] (-5.4,0)--(5.4,0) node[anchor=west] {$x$};
+                      \draw[->,black!80,line width=.7pt] (0,-5.4)--(0,5.4) node[anchor=south] {$y$};
+                      \foreach \t in {-4,-2,2,4} {\node[below,text=graytext] at (\t,0) {$\t$}; \node[left,text=graytext] at (0,\t) {$\t$};}
+                      \draw[teal!80!black,line width=1.5pt,domain=-2:-0.06,samples=60,smooth] plot (\x,{\x*\x+1});
+                      \draw[rose,line width=1.5pt] (0,-1)--(5,4);
+                      \draw[teal!80!black,line width=1.2pt,fill=white] (0,1) circle(3.2pt);
+                      \fill[rose] (0,-1) circle(3.2pt);
+                      \node[text=teal!80!black,fill=white,inner sep=1pt] at (-3.2,3.6) {$x^2+1$};
+                      \node[text=rose,fill=white,inner sep=1pt] at (3.4,1.4) {$x-1$};
+                    \end{tikzpicture}
+                    \end{adjustbox}
+                    ]]>
+                </latex-image>
+            </image>
+        </figure>
+
+        <p>
+            Look closely at <m>x = 0</m>. The open circle at <m>(0,1)</m> shows that the first piece stops <em>just before</em> <m>0</m>, and the filled circle at <m>(0,-1)</m> shows that the second piece starts <em>at</em> <m>0</m>. So <m>f(0) = -1</m>, not <m>1</m>. This jump in the graph is the kind of behavior we will study with <em>limits</em> in Chapter 2.
+        </p>
+
+        <activity>
+            <statement>
+                <p>
+                    For the piecewise function <m>f</m> above, evaluate <m>f(-1)</m>, <m>f(0)</m>, and <m>f(2)</m>.
+                </p>
+            </statement>
+            <solution>
+                <ul>
+                    <li>
+                        <p>
+                            <m>-1 \lt 0</m>, so use the first piece: <m>f(-1) = (-1)^2 + 1 = 2</m>.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            <m>0 \geq 0</m>, so use the <em>second</em> piece: <m>f(0) = 0 - 1 = -1</m>.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            <m>2 \geq 0</m>, so use the second piece: <m>f(2) = 2 - 1 = 1</m>.
+                        </p>
+                    </li>
+                </ul>
+                <p>
+                    You can check each answer on the graph: the points <m>(-1,2)</m>, <m>(0,-1)</m>, and <m>(2,1)</m> are all on it.
+                </p>
+            </solution>
+        </activity>
+
+        <p>
+            <term>Try it yourself:</term> choose a function and drag the input <m>x</m> along the axis. The rule that applies lights up, and only that rule gives the output. Turn on <term>Show the unused parts</term> to see that each piece is cut from a complete graph.
+        </p>
+
+        <!-- Interactive: assets/interactives/piecewise-explorer.html (self-contained HTML/JS) -->
+        <figure xml:id="fig-1-2-piecewise-interactive">
+            <caption>Interactive: which piece does the input belong to?</caption>
+            <interactive xml:id="interactive-piecewise-explorer" iframe="interactives/piecewise-explorer.html" width="100%" aspect="4:3">
+                <shortdescription>A choice of piecewise functions with a draggable input x. The rule whose condition is true is highlighted, the substitution is shown step by step, and the point moves along the graph with its open and filled circles. The unused part of each formula can be shown as a dashed curve.</shortdescription>
+            </interactive>
+        </figure>
+
+        <activity>
+            <statement>
+                <p>
+                    Let <m>f(x) = \begin{cases} -2x - 2 &amp; \text{if } x \lt -1 \\ (x+1)^2 + 4 &amp; \text{if } x \geq -1 \end{cases}</m>. Evaluate <m>f(4)</m>.
+                </p>
+            </statement>
+            <solution>
+                <p>
+                    Since <m>4 \geq -1</m>, we use the second formula, <m>(x+1)^2 + 4</m>:
+                </p>
+                <md>f(4) = (4+1)^2 + 4 = 25 + 4 = 29</md>
+            </solution>
+        </activity>
+
+        <activity>
+            <statement>
+                <p>
+                    Let <m>f(x) = \begin{cases} -x - 4 &amp; \text{if } x \leq 2 \\ 2x + 3 &amp; \text{if } x \gt 2 \end{cases}</m>. Evaluate <m>f(2)</m>.
+                </p>
+            </statement>
+            <solution>
+                <p>
+                    The input <m>2</m> is exactly where the rule changes, so we look at the inequality signs. The number <m>2</m> satisfies <m>x \leq 2</m>, so we use the first formula, <m>-x - 4</m>:
+                </p>
+                <md>f(2) = -2 - 4 = -6</md>
+                <p>
+                    <term>Careful:</term> do not use both formulas. A function gives exactly <em>one</em> output for each input.
+                </p>
+            </solution>
+        </activity>
+
+        <algorithm>
+            <title>How to Graph a Piecewise Function</title>
+            <ol>
+                <li>Find the <m>x</m> values where the rule changes.</li>
+                <li>Graph each formula, but keep <em>only</em> the part where its condition is true.</li>
+                <li>Mark the ends: a <term>filled dot</term> if the endpoint is included (<m>\leq</m> or <m>\geq</m>) and an <term>open dot</term> if it is not (<m>\lt</m> or <m>\gt</m>).</li>
+            </ol>
+        </algorithm>
+
+        <activity>
+            <statement>
+                <p>
+                    Graph <m>f(x) = \begin{cases} -2 &amp; \text{if } x \lt 3 \\ x - 1 &amp; \text{if } x \geq 3 \end{cases}</m>.
+                </p>
+            </statement>
+            <solution>
+                <p>
+                    The rule changes at <m>x = 3</m>.
+                </p>
+                <ul>
+                    <li><p>On <m>(-\infty, 3)</m> the graph is the horizontal line <m>y = -2</m>. It stops at an open dot at <m>(3,-2)</m>.</p></li>
+                    <li><p>On <m>[3, \infty)</m> the graph is the line <m>y = x - 1</m>. It starts at a filled dot at <m>(3, 2)</m>, because <m>3 - 1 = 2</m>.</p></li>
+                </ul>
+                <figure xml:id="fig-1-2-pw-graph-1">
+                    <caption>The graph of <m>f</m>: one horizontal piece and one line</caption>
+                    <image width="50%">
+                        <shortdescription>Grid from -7 to 7. A horizontal ray at height -2 comes from the left and stops at an open circle at (3, -2). A line of slope 1 starts at a filled circle at (3, 2) and rises to the right.</shortdescription>
+                        <latex-image>
+                            <![CDATA[
+                            \begin{adjustbox}{max width=\linewidth}
+                            \begin{tikzpicture}[x=0.42cm,y=0.42cm,font=\scriptsize,>=Latex]
+                              \coordgrid{-7}{7}{-7}{7}
+                              \draw[teal!80!black,line width=1.6pt,<-] (-7,-2)--(3,-2);
+                              \draw[rose,line width=1.6pt,->] (3,2)--(7,6);
+                              \draw[teal!80!black,line width=1.2pt,fill=white] (3,-2) circle(3.2pt);
+                              \fill[rose] (3,2) circle(3.2pt);
+                              \node[text=teal!80!black,fill=white,inner sep=1pt] at (-3.5,-3.1) {$y=-2$};
+                              \node[text=rose,fill=white,inner sep=1pt] at (3.1,5) {$y=x-1$};
+                            \end{tikzpicture}
+                            \end{adjustbox}
+                            ]]>
+                        </latex-image>
+                    </image>
+                </figure>
+            </solution>
+        </activity>
+
+        <activity>
+            <statement>
+                <p>
+                    Graph <m>f(x) = \begin{cases} -x - 1 &amp; \text{if } x \lt -4 \\ x + 1 &amp; \text{if } x \geq -4 \end{cases}</m>.
+                </p>
+            </statement>
+            <solution>
+                <p>
+                    The rule changes at <m>x = -4</m>. To draw each line, find its value at <m>-4</m> and one more point.
+                </p>
+                <ul>
+                    <li><p>On <m>(-\infty, -4)</m> the graph is the line <m>y = -x - 1</m>. At <m>x = -4</m> it would be at height <m>-(-4) - 1 = 3</m>, so it ends at an open dot at <m>(-4, 3)</m>. It also goes through <m>(-6, 5)</m>.</p></li>
+                    <li><p>On <m>[-4, \infty)</m> the graph is the line <m>y = x + 1</m>. It starts at a filled dot at <m>(-4, -3)</m> and goes through <m>(0, 1)</m>.</p></li>
+                </ul>
+                <figure xml:id="fig-1-2-pw-graph-2">
+                    <caption>The graph of <m>f</m>: two lines, with a jump at <m>x = -4</m></caption>
+                    <image width="50%">
+                        <shortdescription>Grid from -7 to 7. A line of slope -1 comes down from the upper left and stops at an open circle at (-4, 3). A line of slope 1 starts at a filled circle at (-4, -3) and rises to the right through (0, 1).</shortdescription>
+                        <latex-image>
+                            <![CDATA[
+                            \begin{adjustbox}{max width=\linewidth}
+                            \begin{tikzpicture}[x=0.42cm,y=0.42cm,font=\scriptsize,>=Latex]
+                              \coordgrid{-7}{7}{-7}{7}
+                              \draw[teal!80!black,line width=1.6pt,<-] (-7,6)--(-4,3);
+                              \draw[rose,line width=1.6pt,->] (-4,-3)--(6,7);
+                              \draw[teal!80!black,line width=1.2pt,fill=white] (-4,3) circle(3.2pt);
+                              \fill[rose] (-4,-3) circle(3.2pt);
+                              \node[text=teal!80!black,fill=white,inner sep=1pt] at (-3.4,5.4) {$y=-x-1$};
+                              \node[text=rose,fill=white,inner sep=1pt] at (3.6,1.9) {$y=x+1$};
+                            \end{tikzpicture}
+                            \end{adjustbox}
+                            ]]>
+                        </latex-image>
+                    </image>
+                </figure>
+            </solution>
+        </activity>
+    </subsection>
+
+
+    <!-- ========================================================
+         SUMMARY
+         ======================================================== -->
+
+    <subsection xml:id="classes-summary">
+        <title>Summary</title>
+
+        <p>
+            The table also includes <term>rational functions</term>, the quotients of polynomials whose domains we found in <xref ref="finding-domain" text="title"/> (Section 1.1).
+        </p>
+
+        <table xml:id="table-1-2-summary">
+            <title>Basic Classes of Functions</title>
+            <tabular halign="center">
+                <row bottom="medium"><cell>Class</cell><cell>Example</cell><cell>Domain</cell></row>
+                <row><cell>Polynomial</cell><cell><m>x^3 - 4x</m></cell><cell>all real numbers</cell></row>
+                <row><cell>Rational</cell><cell><m>\dfrac{x+5}{x^2 - x - 6}</m></cell><cell>denominator <m>\neq 0</m></cell></row>
+                <row><cell>Power</cell><cell><m>4x^{3/2}</m></cell><cell>depends on the exponent</cell></row>
+                <row><cell>Even root</cell><cell><m>\sqrt{x}</m></cell><cell>expression under the root <m>\geq 0</m></cell></row>
+                <row><cell>Odd root</cell><cell><m>\sqrt[3]{x}</m></cell><cell>all real numbers</cell></row>
+                <row><cell>Piecewise</cell><cell><m>\begin{cases} -2 &amp; x \lt 3 \\ x-1 &amp; x \geq 3 \end{cases}</m></cell><cell>read it from the conditions</cell></row>
+            </tabular>
+        </table>
+
+        <p>
+            The next sections add the other families we need: trigonometric functions in Section 1.3, inverse functions in Section 1.4, and exponential and logarithmic functions in Section 1.5. In Chapter 2 we will come back to piecewise functions to study limits and continuity.
+        </p>
+    </subsection>
+
+</section>

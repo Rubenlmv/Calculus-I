@@ -144,7 +144,7 @@
       note: 'This curve opens to the right. Any vertical line to the right of x = −3 hits it twice.'
     },
     piecewise: {
-      name: 'Piecewise (from the notes)', eq: 'x² + 1 if x &lt; 0;  x − 1 if x ≥ 0', fn: true,
+      name: 'Piecewise (Section 1.2)', eq: 'x² + 1 if x &lt; 0;  x − 1 if x ≥ 0', fn: true,
       pieces: [sample(x => x * x + 1, -2, -0.001, 80), sample(x => x - 1, 0, 5, 20)],
       open: [[0, 1]], closed: [[0, -1]],
       ys: c => [c < 0 ? c * c + 1 : c - 1],

@@ -32,7 +32,7 @@
     </p>
     <ul>
       <li><xref ref="course-documents" text="title"/>: the syllabus, with the grading policy, exam dates, and the list of topics.</li>
-      <li><xref ref="course-notes" text="title"/>: notes for each section of the textbook, with worked examples, graphs, interactive figures, and video lessons.</li>
+      <li>Course notes, starting with <xref ref="chapter-1" text="type-global-title"/>: notes for each section of the textbook, with worked examples, graphs, interactive figures, and video lessons.</li>
     </ul>
 
     <p>

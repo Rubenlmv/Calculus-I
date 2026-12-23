@@ -21,8 +21,11 @@
       <!-- Other documents could go here, like a calendar, project description, etc. -->
     </chapter>
 
-    <chapter xml:id="course-notes">
-      <title>Course Notes</title>
+    <!-- COURSE NOTES: one chapter for each chapter of the textbook. -->
+    <!-- Numbers come from the xml:id: chapter-1, section-1-4. Do not type them in the titles. -->
+    <!-- Examples, definitions, and figures restart in every section (Example 1.4.1); see xsl/course-html.xsl. -->
+    <chapter xml:id="chapter-1">
+      <title>Functions</title>
 
       <introduction>
         <p>
@@ -32,12 +35,19 @@
       </introduction>
 
       <xi:include href="./notes/section1-1.ptx"/>
+      <xi:include href="./notes/section1-2.ptx"/>
       <xi:include href="./notes/section1-3.ptx"/>
       <xi:include href="./notes/section1-4.ptx"/>
       <!-- Add the next sections here, for example: -->
       <!-- <xi:include href="./notes/section1-5.ptx"/> -->
-
     </chapter>
+
+    <!-- When Section 2.1 is ready:
+    <chapter xml:id="chapter-2">
+      <title>Limits and Continuity</title>
+      <xi:include href="./notes/section2-1.ptx"/>
+    </chapter>
+    -->
 
     <chapter xml:id="activities">
       <title>In-Class Activities</title>

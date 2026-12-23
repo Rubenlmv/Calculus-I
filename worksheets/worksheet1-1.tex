@@ -5,6 +5,7 @@
 % ============================================================
 \documentclass[11pt]{article}
 \usepackage{calcws}
+\usepackage{needspace}   % keeps a problem together with its graph or parts
 
 \wsnumber{1.1}
 \wstitle{Review of Functions}
@@ -16,7 +17,7 @@
 \begin{goals}
 Write sets in interval notation; use the vertical line test; read the domain, range, intercepts,
 increasing/decreasing intervals, and symmetry from a graph; find domains from formulas; evaluate
-functions, including piecewise functions; add, subtract, multiply, divide, and compose functions.
+functions; add, subtract, multiply, divide, and compose functions.
 \end{goals}
 
 \begin{keyconcepts}
@@ -60,8 +61,34 @@ Write each set in interval notation. For (c), also write it in set-builder notat
 \end{solution}
 
 % ============================================================
+\clearpage
 \wspart{Functions and Their Graphs}
 % ============================================================
+\problem[Is it a function?]
+Decide whether each relation is a function. If it is not, say which input causes the problem.
+\begin{parts}(2)
+  \item $\{(-2,3),\ (0,3),\ (1,5),\ (4,-1)\}$
+  \item $\{(1,2),\ (3,4),\ (1,6),\ (5,8)\}$
+  \item \begin{tikzpicture}[x=0.8cm,y=0.5cm,baseline=0pt,font=\small]
+          \draw[navy,line width=0.8pt] (0,0) ellipse (0.7 and 1.9) (3.2,0) ellipse (0.7 and 1.9);
+          \foreach \t/\y in {2/1.1,5/0,9/-1.1}{\node (a\t) at (0,\y) {$\t$};}
+          \foreach \t/\y in {0/0.7,7/-0.7}{\node (b\t) at (3.2,\y) {$\t$};}
+          \foreach \p/\q in {2/0,5/7,9/7}{\draw[teal,line width=1pt,-{Stealth[length=1.8mm]}] (a\p)--(b\q);}
+        \end{tikzpicture}
+  \item \begin{tikzpicture}[x=0.8cm,y=0.5cm,baseline=0pt,font=\small]
+          \draw[navy,line width=0.8pt] (0,0) ellipse (0.7 and 1.9) (3.2,0) ellipse (0.7 and 1.9);
+          \foreach \t/\y in {3/1.1,4/0,8/-1.1}{\node (a\t) at (0,\y) {$\t$};}
+          \foreach \t/\y in {1/1.1,6/0,10/-1.1}{\node (b\t) at (3.2,\y) {$\t$};}
+          \foreach \p/\q in {3/6,4/1,4/10,8/6}{\draw[teal,line width=1pt,-{Stealth[length=1.8mm]}] (a\p)--(b\q);}
+        \end{tikzpicture}
+\end{parts}
+\begin{solution}{0.5in}
+(a) Function: every input appears once. The inputs $-2$ and $0$ share the output $3$, and that is allowed.
+\quad (b) Not a function: the input $1$ has two outputs, $2$ and $6$.
+\quad (c) Function: one arrow leaves each input.
+\quad (d) Not a function: the input $4$ has two outputs, $1$ and $10$.
+\end{solution}
+
 \problem[The vertical line test]
 Which graphs represent $y$ as a function of $x$? Explain using the vertical line test.
 
@@ -91,7 +118,7 @@ Which graphs represent $y$ as a function of $x$? Explain using the vertical line
   \node[font=\small\bfseries] at (0,-7.3) {Graph D};
 \end{tikzpicture}
 \end{center}
-\begin{solution}{0.8in}
+\begin{solution}{0.6in}
 \textbf{A} is a function (every vertical line crosses the V once).
 \textbf{B} is not: $x=0$ crosses the ellipse at $(0,2)$ and $(0,-2)$.
 \textbf{C} is a function: at $x=0$ the open dot is not on the graph, so $x=0$ meets only $(0,2)$.
@@ -119,7 +146,7 @@ The graph of $y = f(x)$ is shown, and it continues in the direction of the arrow
   \node[below,font=\scriptsize,fill=white,inner sep=1pt] at (1,-2.15) {$(1,-2)$};
 \end{tikzpicture}
 \end{minipage}
-\begin{solution}{1.4in}
+\begin{solution}{0.9in}
 (a) The arrows go up and down forever: domain $(-\infty,\infty)$, range $(-\infty,\infty)$.
 (b) $x$-intercepts: $(0,0)$ and about $(-1.7,0)$ and $(1.7,0)$ (exactly $\pm\sqrt3$, since $f(x)=x^3-3x$); $y$-intercept: $(0,0)$.
 (c) Increasing on $(-\infty,-1)$ and $(1,\infty)$; decreasing on $(-1,1)$.
@@ -127,6 +154,7 @@ The graph of $y = f(x)$ is shown, and it continues in the direction of the arrow
 \end{solution}
 
 % ============================================================
+\needspace{3in}
 \wspart{Domain and Evaluating Functions}
 % ============================================================
 \problem[Domain from a formula]
@@ -160,34 +188,6 @@ $\dfrac{f(x+h)-f(x)}{h} = \dfrac{2xh+h^2-3h}{h} = \dfrac{h(2x+h-3)}{h} = 2x+h-3$
 (In Chapter 3, letting $h\to 0$ gives the derivative $2x-3$.)
 \end{solution}
 
-\problem[A piecewise function]
-\begin{minipage}[t]{0.55\linewidth}
-\vspace{0pt}
-Let \quad $f(x) = \begin{cases} x+3 & \text{if } x < -1\\ x^2 & \text{if } -1 \le x \le 2\\ 5-x & \text{if } x > 2 \end{cases}$
-\begin{enumerate}[label=\textbf{(\alph*)},leftmargin=2em,itemsep=4pt]
-  \item Evaluate $f(-3)$, $f(-1)$, $f(2)$, and $f(4)$.
-  \item Sketch the graph on the grid. Use open and filled dots.
-  \item State the domain and range of $f$.
-\end{enumerate}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.4\linewidth}
-\vspace{0pt}\centering
-\begin{tikzpicture}[x=0.36cm,y=0.36cm]
-  \gridplane{-5}{5}{-4}{5}
-  \ifsolutions
-    \draw[teal,line width=1.4pt,{Stealth[length=1.8mm]}-] (-5,-2)--(-1,2);
-    \draw[teal,line width=1.4pt,domain=-1:2,samples=40,smooth] plot (\x,{\x*\x});
-    \draw[teal,line width=1.4pt,-{Stealth[length=1.8mm]}] (2,3)--(5,0);
-    \opendot{-1}{2} \closeddot{-1}{1} \closeddot{2}{4} \opendot{2}{3}
-  \fi
-\end{tikzpicture}
-\end{minipage}
-\begin{solution}{1.2in}
-(a) $f(-3) = -3+3 = 0$; \ $f(-1) = (-1)^2 = 1$ (since $-1\le -1$); \ $f(2) = 2^2 = 4$; \ $f(4) = 5-4 = 1$.
-(b) See the graph: the line $y=x+3$ ends at an open dot $(-1,2)$; the parabola runs from the filled dot $(-1,1)$ to the filled dot $(2,4)$; the line $y=5-x$ starts at an open dot $(2,3)$.
-(c) Domain $(-\infty,\infty)$. The heights reached are $(-\infty,2)$, $[0,4]$, and $(-\infty,3)$, so the range is $(-\infty,4]$.
-\end{solution}
-
 % ============================================================
 \wspart{Combining Functions}
 % ============================================================
@@ -206,6 +206,7 @@ Let $f(x) = 2x - 5$ and $g(x) = x^2 - x$. Find and simplify:
 (d) $f(3)=1$ and $g(3)=6$, so $\left(\frac fg\right)(3) = \frac16$.
 \end{solution}
 
+\needspace{2.6in}
 \problem[Composition with formulas]
 Let $f(x) = x^2 + 1$ and $g(x) = 3x - 2$.
 \begin{parts}(2)
@@ -221,6 +222,7 @@ Let $f(x) = x^2 + 1$ and $g(x) = 3x - 2$.
 \quad (d) No: for example $(g\circ f)(1) = 4 \neq 2$. The order matters.
 \end{solution}
 
+\needspace{2.2in}
 \problem[Composition with tables]
 Use the tables to evaluate each expression.
 \begin{center}
@@ -266,12 +268,12 @@ Look for an ``inside'' expression. \
 % ============================================================
 \begin{answerkey}
 \ans{1.} (a) $(-1,4]$ \ (b) $[-3,\infty)$ \ (c) $[-2,5) = \{x\mid -2\le x<5\}$ \ (d) $(-\infty,1)$
-\ans{2.} A and C are functions; B and D are not (some vertical line, such as $x=0$, crosses twice).
-\ans{3.} (a) $D=(-\infty,\infty)$, $R=(-\infty,\infty)$ \ (b) $x$-int.\ $(0,0)$, $(\pm\sqrt3,0)\approx(\pm1.7,0)$; $y$-int.\ $(0,0)$
+\ans{2.} (a) function \ (b) not a function (input $1$) \ (c) function \ (d) not a function (input $4$)
+\ans{3.} A and C are functions; B and D are not (some vertical line, such as $x=0$, crosses twice).
+\ans{4.} (a) $D=(-\infty,\infty)$, $R=(-\infty,\infty)$ \ (b) $x$-int.\ $(0,0)$, $(\pm\sqrt3,0)\approx(\pm1.7,0)$; $y$-int.\ $(0,0)$
   \ (c) increasing on $(-\infty,-1)\cup(1,\infty)$, decreasing on $(-1,1)$ \ (d) odd; symmetric about the origin
-\ans{4.} (a) $(-\infty,-3)\cup(-3,3)\cup(3,\infty)$ \ (b) $(-\infty,5]$ \ (c) $(4,\infty)$
-\ans{5.} (a) $12$ \ (b) $\tfrac34$ \ (c) $a^2-a$ \ (d) $2x+h-3$
-\ans{6.} (a) $0,\ 1,\ 4,\ 1$ \ (b) open dots at $(-1,2)$ and $(2,3)$; filled dots at $(-1,1)$ and $(2,4)$ \ (c) $D=(-\infty,\infty)$, $R=(-\infty,4]$
+\ans{5.} (a) $(-\infty,-3)\cup(-3,3)\cup(3,\infty)$ \ (b) $(-\infty,5]$ \ (c) $(4,\infty)$
+\ans{6.} (a) $12$ \ (b) $\tfrac34$ \ (c) $a^2-a$ \ (d) $2x+h-3$
 \ans{7.} (a) $x^2+x-5$ \ (b) $-x^2+3x-5$ \ (c) $2x^3-7x^2+5x$ \ (d) $\tfrac16$
 \ans{8.} (a) $9x^2-12x+5$ \ (b) $3x^2+1$ \ (c) $2$ \ (d) no
 \ans{9.} (a) $3$ \ (b) $0$ \ (c) $3$ \ (d) $3$

@@ -1,0 +1,250 @@
+% ============================================================
+% Worksheet 1.2 : Basic Classes of Functions  (MATH 1850 Calculus I)
+% Student version.  For the solutions, compile worksheet1-2-solutions.tex
+% Compile with:  tectonic worksheet1-2.tex
+% ============================================================
+\documentclass[11pt]{article}
+\usepackage{calcws}
+\usepackage{needspace}   % keeps a problem together with its graph or parts
+
+\wsnumber{1.2}
+\wstitle{Basic Classes of Functions}
+\wssection{OpenStax Calculus Volume 1, Section 1.2}
+
+\begin{document}
+\makewsheader
+
+\begin{goals}
+Recognize polynomials and find their degree, leading coefficient, and zeros; describe end behavior;
+write roots and fractions as powers of $x$; find the domain of root functions; evaluate, graph, and
+write formulas for piecewise functions.
+\end{goals}
+
+\begin{keyconcepts}
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt]
+  \item \textbf{Polynomial:} $f(x)=a_nx^n+\cdots+a_1x+a_0$ with whole-number exponents. The largest exponent $n$ is
+        the \emph{degree} and $a_n$ is the \emph{leading coefficient}. The domain is $(-\infty,\infty)$.
+  \item \textbf{Zeros:} solve $f(x)=0$, usually by factoring. Take out the common factor first.
+  \item \textbf{End behavior:} look only at the leading term. \emph{Even degree:} both ends go the same way
+        (up if $a_n>0$, down if $a_n<0$). \emph{Odd degree:} opposite ways (right end up if $a_n>0$, down if $a_n<0$).
+  \item \textbf{Powers:} $\sqrt[n]{x^m}=x^{m/n}$ \ and \ $\dfrac{1}{x^n}=x^{-n}$.
+  \item \textbf{Roots:} an \emph{even} root needs the expression inside to be $\ge 0$; an \emph{odd} root has no restriction.
+  \item \textbf{Piecewise:} first decide which condition the input satisfies, then use \emph{only} that formula.
+        On a graph, $\le,\ge$ give a filled dot and $<,>$ give an open dot.
+\end{enumerate}
+\end{keyconcepts}
+
+% ============================================================
+\wspart{Polynomials}
+% ============================================================
+\problem[Is it a polynomial?]
+If the function is a polynomial, give its degree and leading coefficient. If not, explain why.
+\begin{parts}(2)
+  \item $f(x) = 5 - 3x^4 + x$
+  \item $g(x) = 8$
+  \item $h(x) = x^2 + \dfrac{2}{x}$
+  \item $k(x) = (3x-1)(x+4)$
+\end{parts}
+\begin{solution}{1.2in}
+(a) Yes: degree $4$, leading coefficient $-3$ (the term with the largest exponent).
+\quad (b) Yes, a constant function: degree $0$, leading coefficient $8$.
+\quad (c) No: $\frac2x = 2x^{-1}$ has a negative exponent.
+\quad (d) Yes: $(3x-1)(x+4) = 3x^2+12x-x-4 = 3x^2+11x-4$, so degree $2$, leading coefficient $3$.
+\end{solution}
+
+\problem[Zeros]
+Find all the zeros of each polynomial.
+\begin{parts}(3)
+  \item $f(x) = x^2 + 2x - 15$
+  \item $g(x) = 2x^2 - 4x - 16$
+  \item $h(x) = x^3 - 9x$
+\end{parts}
+\begin{solution}{1.7in}
+(a) $(x+5)(x-3)=0$, so $x=-5$ and $x=3$.
+\quad (b) $2(x^2-2x-8) = 2(x-4)(x+2)=0$, so $x=4$ and $x=-2$.
+\quad (c) $x(x^2-9) = x(x-3)(x+3)=0$, so $x=0$, $x=3$, and $x=-3$. (Dividing by $x$ would lose the zero $x=0$.)
+\end{solution}
+
+\needspace{2.6in}
+\problem[End behavior]
+Without graphing, say whether each end of the graph \emph{rises} or \emph{falls}.
+\begin{center}
+\renewcommand{\arraystretch}{1.65}
+\begin{tabular}{|l|p{1.35in}|p{1.2in}|p{1.2in}|}\hline
+\rowcolor{navy!10} \textbf{Polynomial} & \textbf{Leading term} & \textbf{Left end} & \textbf{Right end}\\\hline
+(a) \ $f(x) = 2x^3 - x + 6$ & \ifsolutions $2x^3$\fi & \ifsolutions falls\fi & \ifsolutions rises\fi\\\hline
+(b) \ $g(x) = -x^4 + 5x^2$ & \ifsolutions $-x^4$\fi & \ifsolutions falls\fi & \ifsolutions falls\fi\\\hline
+(c) \ $h(x) = 7 - 4x^5$ & \ifsolutions $-4x^5$\fi & \ifsolutions rises\fi & \ifsolutions falls\fi\\\hline
+(d) \ $k(x) = (x-1)^2(x+2)^2$ & \ifsolutions $x^4$\fi & \ifsolutions rises\fi & \ifsolutions rises\fi\\\hline
+\end{tabular}
+\end{center}
+\begin{solution}{0in}
+(a) Odd degree, positive coefficient. \ (b) Even degree, negative coefficient. \ (c) Odd degree, negative coefficient.
+\ (d) The highest powers multiply to $x^2\cdot x^2 = x^4$: even degree, positive coefficient.
+\end{solution}
+
+\problem[Match the graph]
+Match each formula with its graph. Use the end behavior and the zeros.
+\[
+\text{(i) } y = x^2-4 \qquad \text{(ii) } y = -x^2+3 \qquad \text{(iii) } y = x^3-3x \qquad \text{(iv) } y = -x^3+3x
+\]
+\begin{center}
+\begin{tikzpicture}[x=0.27cm,y=0.27cm]
+  \gridplane{-5}{5}{-5}{5}
+  \draw[teal,line width=1.3pt,{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]},domain=-2.28:2.28,samples=80,smooth] plot (\x,{-\x*\x*\x+3*\x});
+  \node[font=\small\bfseries] at (0,-7.3) {Graph A};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=0.27cm,y=0.27cm]
+  \gridplane{-5}{5}{-5}{5}
+  \draw[teal,line width=1.3pt,{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]},domain=-3:3,samples=80,smooth] plot (\x,{\x*\x-4});
+  \node[font=\small\bfseries] at (0,-7.3) {Graph B};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=0.27cm,y=0.27cm]
+  \gridplane{-5}{5}{-5}{5}
+  \draw[teal,line width=1.3pt,{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]},domain=-2.28:2.28,samples=80,smooth] plot (\x,{\x*\x*\x-3*\x});
+  \node[font=\small\bfseries] at (0,-7.3) {Graph C};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=0.27cm,y=0.27cm]
+  \gridplane{-5}{5}{-5}{5}
+  \draw[teal,line width=1.3pt,{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]},domain=-2.828:2.828,samples=80,smooth] plot (\x,{-\x*\x+3});
+  \node[font=\small\bfseries] at (0,-7.3) {Graph D};
+\end{tikzpicture}
+\end{center}
+\begin{solution}{0.3in}
+(i) \textbf{B}: both ends rise. \quad (ii) \textbf{D}: both ends fall. \quad
+(iii) \textbf{C}: falls to the left, rises to the right. \quad (iv) \textbf{A}: rises to the left, falls to the right.
+\end{solution}
+
+% ============================================================
+\wspart{Power and Root Functions}
+% ============================================================
+\problem[Calculus preview: writing powers]
+Write each function in the form $a x^b$. (In Chapter 3 this is the first step before taking many derivatives.)
+\begin{parts}(4)
+  \item $\sqrt[3]{x}$
+  \item $\dfrac{4}{x^2}$
+  \item $\sqrt{x^5}$
+  \item $\dfrac{3}{\sqrt{x}}$
+\end{parts}
+\begin{solution}{1.5in}
+(a) $x^{1/3}$ \quad (b) $4x^{-2}$ \quad (c) $x^{5/2}$ \quad (d) $\dfrac{3}{x^{1/2}} = 3x^{-1/2}$
+\end{solution}
+
+\needspace{1.9in}
+\problem[Domain]
+Find the domain of each function. Write your answer in interval notation.
+\begin{parts}(4)
+  \item $\sqrt{2x+10}$
+  \item $\sqrt[3]{x+1}$
+  \item $\sqrt[4]{6-2x}$
+  \item $\dfrac{x+5}{x^2-4x}$
+\end{parts}
+\begin{solution}{1.6in}
+(a) $2x+10\ge0$, so $x\ge-5$: \ $[-5,\infty)$.
+\quad (b) Odd root, no restriction: \ $(-\infty,\infty)$.
+\quad (c) $6-2x\ge0$, so $x\le3$: \ $(-\infty,3]$.
+\quad (d) $x^2-4x = x(x-4)\ne0$, so $x\ne0$ and $x\ne4$: \ $(-\infty,0)\cup(0,4)\cup(4,\infty)$.
+\end{solution}
+
+% ============================================================
+\wspart{Piecewise Functions}
+% ============================================================
+\needspace{1.9in}
+\problem[Evaluating a piecewise function]
+Let \quad $f(x) = \begin{cases} 3x+1 & \text{if } x < -2\\ x^2-4 & \text{if } x \ge -2 \end{cases}$ \qquad Find:
+\begin{parts}(4)
+  \item $f(-3)$
+  \item $f(-2)$
+  \item $f(0)$
+  \item $f(5)$
+\end{parts}
+\begin{solution}{1.1in}
+(a) $-3<-2$: \ $3(-3)+1=-8$. \quad (b) $-2\ge-2$: \ $(-2)^2-4=0$. \quad
+(c) $0\ge-2$: \ $0^2-4=-4$. \quad (d) $5\ge-2$: \ $5^2-4=21$.
+\end{solution}
+
+\problem[Three pieces]
+\begin{minipage}[t]{0.55\linewidth}
+\vspace{0pt}
+Let \quad $f(x) = \begin{cases} x+3 & \text{if } x < -1\\ x^2 & \text{if } -1 \le x \le 2\\ 5-x & \text{if } x > 2 \end{cases}$
+\begin{enumerate}[label=\textbf{(\alph*)},leftmargin=2em,itemsep=4pt]
+  \item Evaluate $f(-3)$, $f(-1)$, $f(2)$, and $f(4)$.
+  \item Sketch the graph on the grid. Use open and filled dots.
+  \item State the domain and range of $f$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\linewidth}
+\vspace{0pt}\centering
+\begin{tikzpicture}[x=0.36cm,y=0.36cm]
+  \gridplane{-5}{5}{-4}{5}
+  \ifsolutions
+    \draw[teal,line width=1.4pt,{Stealth[length=1.8mm]}-] (-5,-2)--(-1,2);
+    \draw[teal,line width=1.4pt,domain=-1:2,samples=40,smooth] plot (\x,{\x*\x});
+    \draw[teal,line width=1.4pt,-{Stealth[length=1.8mm]}] (2,3)--(5,0);
+    \opendot{-1}{2} \closeddot{-1}{1} \closeddot{2}{4} \opendot{2}{3}
+  \fi
+\end{tikzpicture}
+\end{minipage}
+\begin{solution}{1.3in}
+(a) $f(-3) = -3+3 = 0$; \ $f(-1) = (-1)^2 = 1$ (since $-1\le -1$); \ $f(2) = 2^2 = 4$; \ $f(4) = 5-4 = 1$.
+(b) See the graph: the line $y=x+3$ ends at an open dot $(-1,2)$; the parabola runs from the filled dot $(-1,1)$ to the filled dot $(2,4)$; the line $y=5-x$ starts at an open dot $(2,3)$.
+(c) Domain $(-\infty,\infty)$. The heights reached are $(-\infty,2)$, $[0,4]$, and $(-\infty,3)$, so the range is $(-\infty,4]$.
+\end{solution}
+
+\needspace{3.6in}
+\problem[From the graph to the formula]
+\begin{minipage}[t]{0.55\linewidth}
+\vspace{0pt}
+The graph of $g$ has two pieces.
+\begin{enumerate}[label=\textbf{(\alph*)},leftmargin=2em,itemsep=4pt]
+  \item Find $g(-1)$ and $g(3)$.
+  \item Write a piecewise formula for $g(x)$. Check that your inequality signs match the open and filled dots.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\linewidth}
+\vspace{0pt}\centering
+\begin{tikzpicture}[x=0.36cm,y=0.36cm]
+  \gridplane{-5}{5}{-4}{4}
+  \draw[teal,line width=1.4pt,{Stealth[length=1.8mm]}-] (-5,-2)--(-1,2);
+  \draw[teal,line width=1.4pt,-{Stealth[length=1.8mm]}] (-1,-3)--(5,-3);
+  \closeddot{-1}{2} \opendot{-1}{-3}
+\end{tikzpicture}
+\end{minipage}
+\begin{solution}{0.9in}
+(a) At $x=-1$ the filled dot is at height $2$, so $g(-1)=2$. Also $g(3)=-3$.
+(b) The left piece is a line with slope $1$ through $(-3,0)$, so $y=x+3$, and it includes $x=-1$. The right piece is the horizontal line $y=-3$:
+\[ g(x)=\begin{cases} x+3 & \text{if } x\le -1\\ -3 & \text{if } x>-1\end{cases} \]
+\end{solution}
+
+\problem[Application: a parking garage]
+A garage charges \$5 for any time up to $2$ hours. After that, it charges \$3 more per hour (and parts of an hour count: half an hour costs \$1.50).
+\begin{enumerate}[label=\textbf{(\alph*)},leftmargin=2em,itemsep=3pt]
+  \item Write a piecewise function $C(t)$ for the cost of parking $t$ hours, $t>0$.
+  \item How much does it cost to park for $1.5$ hours? For $4$ hours?
+  \item You paid \$20. How long did you park?
+  \item Does the graph of $C$ have a jump at $t=2$? Explain.
+\end{enumerate}
+\begin{solution}{2.1in}
+(a) After $2$ hours there are $t-2$ extra hours: \ $C(t)=\begin{cases} 5 & \text{if } 0<t\le 2\\ 5+3(t-2) & \text{if } t>2\end{cases}$
+
+(b) $C(1.5)=5$, so \$5. \ $C(4)=5+3(2)=11$, so \$11.
+\quad (c) $5+3(t-2)=20$ gives $3(t-2)=15$, so $t-2=5$ and $t=7$ hours.
+
+(d) No. The second formula at $t=2$ gives $5+3(0)=5$, the same height where the first piece ends, so the pieces meet. (In Chapter 2 we will say that $C$ is \emph{continuous} at $t=2$.)
+\end{solution}
+
+% ============================================================
+\begin{answerkey}
+\ans{1.} (a) yes; degree $4$, coefficient $-3$ \ (b) yes; degree $0$, coefficient $8$ \ (c) no \ (d) yes; degree $2$, coefficient $3$
+\ans{2.} (a) $-5,\ 3$ \ (b) $-2,\ 4$ \ (c) $-3,\ 0,\ 3$
+\ans{3.} (left, right): \ (a) falls, rises \ (b) falls, falls \ (c) rises, falls \ (d) rises, rises
+\ans{4.} (i) B \ (ii) D \ (iii) C \ (iv) A
+\ans{5.} (a) $x^{1/3}$ \ (b) $4x^{-2}$ \ (c) $x^{5/2}$ \ (d) $3x^{-1/2}$
+\ans{6.} (a) $[-5,\infty)$ \ (b) $(-\infty,\infty)$ \ (c) $(-\infty,3]$ \ (d) $(-\infty,0)\cup(0,4)\cup(4,\infty)$
+\ans{7.} (a) $-8$ \ (b) $0$ \ (c) $-4$ \ (d) $21$
+\ans{8.} (a) $0,\ 1,\ 4,\ 1$ \ (b) open dots at $(-1,2)$ and $(2,3)$; filled dots at $(-1,1)$ and $(2,4)$ \ (c) $D=(-\infty,\infty)$, $R=(-\infty,4]$
+\ans{9.} (a) $2,\ -3$ \ (b) $g(x)=x+3$ if $x\le-1$; \ $g(x)=-3$ if $x>-1$
+\ans{10.} (a) $C(t)=5$ if $0<t\le2$; \ $C(t)=5+3(t-2)$ if $t>2$ \ (b) \$5, \$11 \ (c) $7$ hours \ (d) no; both formulas give \$5 at $t=2$
+\end{answerkey}
+
+\end{document}

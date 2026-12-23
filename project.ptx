@@ -5,7 +5,9 @@
   <targets>
     <!-- Main course for html or pdf -->
     <target name="course" source="main.ptx" format="html"
-            publication="publication.ptx" deploy-dir="course">
+            publication="publication.ptx" deploy-dir="course"
+            xsl="course-html.xsl">
+      <!-- xsl/course-html.xsl numbers examples, definitions, and figures by section (Example 1.4.1) -->
       <!-- Loads assets/css/custom.css (the navy and gold "Toledo" look, same as College Algebra) -->
       <stringparams html.css.extra="external/css/custom.css"/>
     </target>

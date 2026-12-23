@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <section xml:id="section-1-1">
-    <title>Section 1.1 Review of Functions</title>
+    <title>Review of Functions</title>
 
     <!-- ========================================================
          INTRODUCTION
@@ -9,7 +9,7 @@
 
     <introduction>
         <p>
-            <term>Learning goals:</term> Write sets of numbers in interval notation and set-builder notation; understand what makes a relation a function; use function notation; find the domain of a function from its formula; evaluate functions, including piecewise defined functions; and find compositions of functions.
+            <term>Learning goals:</term> Write sets of numbers in interval notation and set-builder notation; understand what makes a relation a function; use function notation; find the domain of a function from its formula; evaluate functions at numbers and at expressions; and add, subtract, multiply, divide, and compose functions.
         </p>
 
         <!-- Video -->
@@ -286,6 +286,37 @@
             <term>Notice:</term> two different inputs, <m>-1</m> and <m>1</m>, both give the output <m>2</m>. That is fine! What a function does <em>not</em> allow is one input with two different outputs.
         </p>
 
+        <p>
+            Here is a relation that is <em>not</em> a function. The input <m>15</m> has two arrows, so it has two different outputs, <m>3</m> and <m>14</m>.
+        </p>
+
+        <figure xml:id="fig-1-1-not-function">
+            <caption>A relation that is not a function: the input <m>15</m> has two outputs</caption>
+            <image width="60%">
+                <shortdescription>Two ovals labeled A and B. The left oval contains -7, 3, 8, 15 and the right oval contains -4, -1, 3, 10, 14. Arrows go from -7 to 10, from 3 to -1, and from 8 to -4. Two red arrows leave 15, one to 3 and one to 14.</shortdescription>
+                <latex-image>
+                    <![CDATA[
+                    \begin{adjustbox}{max width=\linewidth}
+                    \begin{tikzpicture}[font=\small,>=Latex]
+                      \draw[navy,line width=1pt,fill=navy!5] (0,0) ellipse (1.1 and 2.3);
+                      \draw[rose,line width=1pt,fill=rose!5] (5,0) ellipse (1.1 and 2.3);
+                      \node[font=\bfseries,text=navy] at (0,2.65) {$A$ (inputs)};
+                      \node[font=\bfseries,text=rose] at (5,2.65) {$B$ (outputs)};
+                      \node (a) at (0,1.35) {$-7$}; \node (b) at (0,.45) {$3$};
+                      \node (c) at (0,-.45) {$8$};  \node[text=rose,font=\bfseries] (d) at (0,-1.35) {$15$};
+                      \node (p) at (5,1.6) {$-4$}; \node (q) at (5,.8) {$-1$}; \node (r) at (5,0) {$3$}; \node (s) at (5,-.8) {$10$}; \node (t) at (5,-1.6) {$14$};
+                      \draw[->,teal,line width=1pt] (a)--(s);
+                      \draw[->,teal,line width=1pt] (b)--(q);
+                      \draw[->,teal,line width=1pt] (c)--(p);
+                      \draw[->,rose,line width=1.6pt] (d)--(r);
+                      \draw[->,rose,line width=1.6pt] (d)--(t);
+                    \end{tikzpicture}
+                    \end{adjustbox}
+                    ]]>
+                </latex-image>
+            </image>
+        </figure>
+
         <paragraphs xml:id="function-notation">
             <title>Function Notation</title>
             <p>
@@ -298,7 +329,7 @@
             <ul>
                 <li><m>f</m> is the <term>name</term> of the function (it could be <m>f</m>, <m>g</m>, <m>h</m>, <m>F</m>, <m>G</m>, or another letter);</li>
                 <li><m>x</m> is the <term>input</term> (the <term>independent variable</term>), taken from the domain;</li>
-                <li><m>f(x)</m> is the <term>output</term> (the <m>y</m> value) for that <m>x</m>. It is <em>not</em> <q><m>f</m> times <m>x</m></q>.</li>
+                <li><m>f(x)</m> is the <term>output</term> (the <m>y</m> value, or <term>dependent variable</term>) for that <m>x</m>. It is <em>not</em> <q><m>f</m> times <m>x</m></q>.</li>
             </ul>
         </paragraphs>
 
@@ -361,7 +392,7 @@
         <figure xml:id="fig-1-1-vlt">
             <caption>Interactive: the vertical line test</caption>
             <interactive xml:id="interactive-vertical-line-test" iframe="interactives/vertical-line-test.html" width="100%" aspect="4:3">
-                <shortdescription>A choice of curves (a parabola, a cubic, a circle, a sideways parabola, and the piecewise function from this section) with a draggable vertical line. The number of intersection points is shown, and the line turns red when it crosses the curve more than once.</shortdescription>
+                <shortdescription>A choice of curves (a parabola, a cubic, a circle, a sideways parabola, and a piecewise function with a jump) with a draggable vertical line. The number of intersection points is shown, and the line turns red when it crosses the curve more than once.</shortdescription>
             </interactive>
         </figure>
     </subsection>
@@ -387,7 +418,7 @@
         </algorithm>
 
         <p>
-            <term>Remember:</term> odd roots, like <m>\sqrt[3]{x}</m>, are fine for negative numbers: <m>\sqrt[3]{-8} = -2</m>. Only <em>even</em> roots cause trouble.
+            <term>Remember:</term> odd roots, like <m>\sqrt[3]{x}</m>, are fine for negative numbers: <m>\sqrt[3]{-8} = -2</m>. Only <em>even</em> roots cause trouble. (In Section 1.5 we will add one more trouble spot: the expression inside a logarithm must be <em>positive</em>.)
         </p>
 
         <activity>
@@ -912,86 +943,46 @@
                 </ol>
             </solution>
         </activity>
-    </subsection>
-
-    <!-- ========================================================
-         PIECEWISE
-         ======================================================== -->
-
-    <subsection xml:id="piecewise-functions">
-        <title>Piecewise Defined Functions</title>
-
-        <definition>
-            <title>Piecewise Defined Function</title>
-            <p>
-                A <term>piecewise defined function</term> is a function that is defined differently on different intervals. That is, different <q>pieces</q> of the domain have different rules.
-            </p>
-        </definition>
 
         <p>
-            For example,
-        </p>
-        <md>f(x) = \begin{cases} x^2 + 1 &amp; \text{if } x \lt 0 \\ x - 1 &amp; \text{if } x \geq 0 \end{cases}</md>
-        <p>
-            To evaluate a piecewise function, first decide <em>which piece</em> the input belongs to, and then use only that piece's rule.
+            The input does not have to be a number. It can also be an <em>expression</em>, and the method is the same: every <m>x</m> is replaced by the whole expression, in parentheses.
         </p>
 
-        <figure xml:id="fig-1-1-piecewise">
-            <caption>Graph of the piecewise function <m>f</m></caption>
-            <image width="50%">
-                <shortdescription>Graph on a grid from -5 to 5. For x less than 0 the graph is the left half of the parabola x squared plus 1, ending at an open circle at (0, 1). For x greater than or equal to 0 the graph is the line x minus 1, starting at a filled circle at (0, -1) and rising to the right.</shortdescription>
-                <latex-image>
-                    <![CDATA[
-                    \begin{adjustbox}{max width=\linewidth}
-                    \begin{tikzpicture}[x=0.55cm,y=0.55cm,font=\scriptsize,>=Latex]
-                      \draw[step=1,black!11,thin] (-5,-5) grid (5,5);
-                      \draw[black!36,thin] (-5,-5) rectangle (5,5);
-                      \draw[->,black!80,line width=.7pt] (-5.4,0)--(5.4,0) node[anchor=west] {$x$};
-                      \draw[->,black!80,line width=.7pt] (0,-5.4)--(0,5.4) node[anchor=south] {$y$};
-                      \foreach \t in {-4,-2,2,4} {\node[below,text=graytext] at (\t,0) {$\t$}; \node[left,text=graytext] at (0,\t) {$\t$};}
-                      \draw[teal!80!black,line width=1.5pt,domain=-2:-0.06,samples=60,smooth] plot (\x,{\x*\x+1});
-                      \draw[rose,line width=1.5pt] (0,-1)--(5,4);
-                      \draw[teal!80!black,line width=1.2pt,fill=white] (0,1) circle(3.2pt);
-                      \fill[rose] (0,-1) circle(3.2pt);
-                      \node[text=teal!80!black,fill=white,inner sep=1pt] at (-3.2,3.6) {$x^2+1$};
-                      \node[text=rose,fill=white,inner sep=1pt] at (3.4,1.4) {$x-1$};
-                    \end{tikzpicture}
-                    \end{adjustbox}
-                    ]]>
-                </latex-image>
-            </image>
-        </figure>
-
-        <p>
-            Look closely at <m>x = 0</m>. The open circle at <m>(0,1)</m> shows that the first piece stops <em>just before</em> <m>0</m>, and the filled circle at <m>(0,-1)</m> shows that the second piece starts <em>at</em> <m>0</m>. So <m>f(0) = -1</m>, not <m>1</m>. This jump in the graph is the kind of behavior we will study with <em>limits</em> in Chapter 2.
-        </p>
-
-        <activity>
+        <activity xml:id="ex-evaluate-expression">
             <statement>
                 <p>
-                    For the piecewise function <m>f</m> above, evaluate <m>f(-1)</m>, <m>f(0)</m>, and <m>f(2)</m>.
+                    Let <m>f(x) = x^2 + 4x - 3</m>. Find and simplify:
                 </p>
+                <ol marker="a.">
+                    <li><m>f(-1)</m></li>
+                    <li><m>f(x+5)</m></li>
+                    <li><m>f(-x)</m></li>
+                </ol>
             </statement>
             <solution>
-                <ul>
+                <ol marker="a.">
                     <li>
-                        <p>
-                            <m>-1 \lt 0</m>, so use the first piece: <m>f(-1) = (-1)^2 + 1 = 2</m>.
-                        </p>
+                        <md>f(-1) = (-1)^2 + 4(-1) - 3 = 1 - 4 - 3 = -6</md>
                     </li>
                     <li>
                         <p>
-                            <m>0 \geq 0</m>, so use the <em>second</em> piece: <m>f(0) = 0 - 1 = -1</m>.
+                            Replace every <m>x</m> with <m>(x+5)</m>, expand, and combine like terms:
+                        </p>
+                        <md>
+                            <mrow>f(x+5) \amp = (x+5)^2 + 4(x+5) - 3</mrow>
+                            <mrow>\amp = x^2 + 10x + 25 + 4x + 20 - 3</mrow>
+                            <mrow>\amp = x^2 + 14x + 42</mrow>
+                        </md>
+                        <p>
+                            <term>Careful:</term> <m>f(x+5)</m> is not <m>f(x) + 5</m>. Here <m>f(x) + 5 = x^2 + 4x + 2</m>, which is a different function.
                         </p>
                     </li>
                     <li>
-                        <p>
-                            <m>2 \geq 0</m>, so use the second piece: <m>f(2) = 2 - 1 = 1</m>.
-                        </p>
+                        <md>f(-x) = (-x)^2 + 4(-x) - 3 = x^2 - 4x - 3</md>
                     </li>
-                </ul>
+                </ol>
                 <p>
-                    You can check each answer on the graph: the points <m>(-1,2)</m>, <m>(0,-1)</m>, and <m>(2,1)</m> are all on it. You can also choose <q>Piecewise</q> in the vertical line test above and confirm that this graph is a function.
+                    In Chapter 3 we will evaluate <m>f(x+h)</m> in exactly this way to find derivatives.
                 </p>
             </solution>
         </activity>
