@@ -1025,4 +1025,24 @@
         </p>
     </subsection>
 
+    <!-- ========================================================
+         CHECK YOUR UNDERSTANDING
+         ======================================================== -->
+
+    <subsection xml:id="check-1-4">
+        <title>Check Your Understanding</title>
+
+        <p>
+            Try these seven problems. For an angle, write an exact answer in radians and type <q>pi</q>, such as <c>5pi/6</c>. If an answer is not right, read the message: it tells you what to look at. Use <term>New numbers</term> to practice the same kind of problem as many times as you want. This practice is only for you, and nothing is recorded.
+        </p>
+
+        <!-- Interactive: assets/interactives/practice-1-4.html (uses practice-engine.js) -->
+        <figure xml:id="fig-1-4-practice">
+            <caption>Practice problems for this section</caption>
+            <interactive xml:id="interactive-practice-1-4" iframe="interactives/practice-1-4.html" width="100%" aspect="1:1">
+                <shortdescription>Seven practice problems with new numbers each time: deciding from a graph if it is a one-to-one function, reading an inverse from a table, finding an inverse, restricting a domain, evaluating inverse trigonometric functions, an inverse applied to its own function, and using a right triangle. Each problem has hints, feedback on common mistakes, and a full solution.</shortdescription>
+            </interactive>
+        </figure>
+    </subsection>
+
 </section>

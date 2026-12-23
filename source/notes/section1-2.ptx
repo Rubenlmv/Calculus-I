@@ -724,4 +724,24 @@
         </p>
     </subsection>
 
+    <!-- ========================================================
+         CHECK YOUR UNDERSTANDING
+         ======================================================== -->
+
+    <subsection xml:id="check-1-2">
+        <title>Check Your Understanding</title>
+
+        <p>
+            Try these six problems, one for each part of this section. Write fractions with a slash, such as <m>5/2</m>. If an answer is not right, read the message: it tells you what to look at. Use <term>New numbers</term> to practice the same kind of problem as many times as you want. This practice is only for you, and nothing is recorded.
+        </p>
+
+        <!-- Interactive: assets/interactives/practice-1-2.html (uses practice-engine.js) -->
+        <figure xml:id="fig-1-2-practice">
+            <caption>Practice problems for this section</caption>
+            <interactive xml:id="interactive-practice-1-2" iframe="interactives/practice-1-2.html" width="100%" aspect="1:1">
+                <shortdescription>Six practice problems with new numbers each time: degree and leading coefficient, zeros of a polynomial, end behavior, writing powers, domain of a root function, and piecewise functions. Each problem has hints, feedback on common mistakes, and a full solution.</shortdescription>
+            </interactive>
+        </figure>
+    </subsection>
+
 </section>
