@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which angle does the inverse give back?</title>
+<!--
+  Interactive for Calculus I, Section 1.4 (Inverse Functions: inverse sine, cosine, and tangent).
+  Self-contained: no libraries, no network. Embedded with
+  <interactive iframe="interactives/inverse-trig.html"> in section1-4.ptx.
+  Colors: sine = rose, cosine = gold, tangent = teal (same as Section 1.3).
+-->
+<style>
+  :root {
+    --bg: #ffffff; --panel: #f7f9fc; --ink: #071b35; --muted: #42536b;
+    --line: #d7e0eb; --axis: #9aa8ba; --sin: #B63F4C; --cos: #B76D16; --tan: #187E87; --gold: #ffda00;
+    --btn: #071b35; --btn-ink: #ffffff; --chip: #ffffff; --band: #e3f1f2;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b1422; --panel: #13213a; --ink: #e6ebf2; --muted: #a9b6c8;
+    --line: #24375a; --axis: #5f7190; --sin: #f07c8a; --cos: #f0b45a; --tan: #4fc3cc;
+    --btn: #ffda00; --btn-ink: #071b35; --chip: #16253d; --band: #122f3f;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+    font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .wrap { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; }
+  .stage { min-height: 0; }
+  svg { width: 100%; height: 100%; display: block; user-select: none; touch-action: none; cursor: pointer; }
+  .panel { background: var(--panel); border-top: 1px solid var(--line); padding: 10px 16px; display: grid; gap: 9px; font-size: 14px; }
+  .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  button { font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid var(--line);
+    border-radius: 10px; padding: 6px 14px; background: transparent; color: var(--ink); }
+  button[aria-pressed="true"] { background: var(--btn); color: var(--btn-ink); border-color: var(--btn); }
+  input[type=range] { flex: 1; min-width: 120px; height: 24px; accent-color: var(--tan); }
+  button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-family: Georgia, "Times New Roman", serif; font-size: 18px; }
+  .chips div { background: var(--chip); border: 1px solid var(--line); border-radius: 8px; padding: 4px 12px; min-height: 48px;
+    display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .8em; line-height: 1.15; }
+  .fr span:first-child { border-bottom: 1.3px solid currentColor; padding: 0 2px; }
+  .note { font-size: 13.5px; color: var(--muted); min-height: 2.8em; line-height: 1.4; }
+  @media (max-width: 560px) {
+    .panel { padding: 5px 8px; gap: 4px; } button { padding: 3px 9px; font-size: 12px; }
+    .chips { font-size: 14px; } .chips div { min-height: 34px; padding: 1px 6px; } .note { font-size: 11.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stage">
+    <svg id="svg" viewBox="-6.9 -2.35 13.8 4.9" role="img" aria-label="Graph with the restricted piece drawn thick">
+      <defs><clipPath id="clip"><rect x="-6.6" y="-2.05" width="13.2" height="4.1"/></clipPath></defs>
+      <rect id="band" y="-2.05" height="4.1" fill="var(--band)"/>
+      <g id="grid" font-size=".27" fill="var(--muted)" text-anchor="middle"></g>
+      <g clip-path="url(#clip)">
+        <path id="all" fill="none" stroke-width=".045" opacity=".45"/>
+        <path id="keep" fill="none" stroke-width=".12" stroke-linecap="round"/>
+        <line id="h" stroke="var(--ink)" stroke-width=".035" stroke-dasharray=".12 .09"/>
+      </g>
+      <line id="d1" stroke="var(--muted)" stroke-width=".03" stroke-dasharray=".06 .06"/>
+      <line id="d2" stroke-width=".05"/>
+      <circle id="p2" r=".14"/>
+      <circle id="p1" r=".13" fill="var(--ink)" stroke="var(--gold)" stroke-width=".06"/>
+    </svg>
+  </div>
+  <div class="panel">
+    <div class="row">
+      <button data-f="sin" aria-pressed="true">sine</button>
+      <button data-f="cos" aria-pressed="false">cosine</button>
+      <button data-f="tan" aria-pressed="false">tangent</button>
+      <input id="s" type="range" min="0" step="1" aria-label="Choose the angle x">
+    </div>
+    <div class="chips"><div id="c1"></div><div id="c2"></div></div>
+    <div class="note" id="note" aria-live="polite"></div>
+  </div>
+</div>
+<script>
+(function () {
+  // Dark mode: follow the PreTeXt page that embeds us (same origin), else the OS.
+  function syncTheme() {
+    let dark = false;
+    try { dark = window.parent.document.documentElement.classList.contains('dark-mode'); }
+    catch (e) { dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches; }
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  }
+  syncTheme();
+  try {
+    new MutationObserver(syncTheme).observe(window.parent.document.documentElement,
+      { attributes: true, attributeFilter: ['class'] });
+  } catch (e) {}
+
+  const $ = id => document.getElementById(id);
+  const set = (el, a) => { for (const k in a) el.setAttribute(k, a[k]); };
+  const PI = Math.PI;
+  // Angles are whole numbers n that mean n*pi/12. We use the special angles from -2pi to 2pi.
+  const ANG = []; for (let n = -24; n <= 24; n++) if (n % 2 === 0 || n % 3 === 0) ANG.push(n);
+  const F = {
+    sin: { f: Math.sin, inv: Math.asin, keep: [-6, 6], text: '[−π/2, π/2]', sy: 1.5 },
+    cos: { f: Math.cos, inv: Math.acos, keep: [0, 12], text: '[0, π]', sy: 1.5 },
+    tan: { f: Math.tan, inv: Math.atan, keep: [-6, 6], text: '(−π/2, π/2)', sy: .85 }
+  };
+  const fr = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+  const gcd = (a, b) => b ? gcd(b, a % b) : a;
+  function ang(n) {
+    if (!n) return '0';
+    const m = Math.abs(n), g = gcd(m, 12), p = m / g, q = 12 / g, top = (p === 1 ? '' : p) + 'π';
+    return (n < 0 ? '−' : '') + (q === 1 ? top : fr(top, q));
+  }
+  const VAL = [[0, '0'], [.5, fr(1, 2)], [Math.SQRT1_2, fr('√2', 2)], [Math.sqrt(3) / 2, fr('√3', 2)], [1, '1'],
+               [Math.sqrt(3) / 3, fr('√3', 3)], [Math.sqrt(3), '√3']];
+  function val(v) {
+    const e = VAL.find(p => Math.abs(p[0] - Math.abs(v)) < 1e-9);
+    return (v < -1e-9 ? '−' : '') + e[1];
+  }
+
+  let k = 'sin', i = ANG.indexOf(10);
+  const s = $('s'); s.max = ANG.length - 1;
+
+  function curve(lo, hi) {
+    const { f, sy } = F[k]; let d = '', pen = false;
+    for (let j = 0; j <= 600; j++) {
+      const x = lo + (hi - lo) * j / 600, y = f(x) * sy;
+      if (Math.abs(y) > 4) { pen = false; continue; }
+      d += (pen ? 'L' : 'M') + x.toFixed(3) + ' ' + (-y).toFixed(3); pen = true;
+    }
+    return d;
+  }
+  function base() {
+    const { keep, sy } = F[k], col = `var(--${k})`;
+    set($('band'), { x: keep[0] * PI / 12, width: PI });
+    let g = `<path d="M-6.7 0H6.7M0 -2.15V2.15" stroke="var(--axis)" stroke-width=".03" fill="none"/>
+      <text x="6.78" y="-.12" font-style="italic">x</text><text x=".2" y="-2.08" font-style="italic">y</text>`;
+    for (let n = -24; n <= 24; n += 6) if (n) {
+      const x = n * PI / 12, m = Math.abs(n), t = { 6: 'π/2', 12: 'π', 18: '3π/2', 24: '2π' }[m];
+      g += `<path d="M${x} -.06V.06" stroke="var(--axis)" stroke-width=".03"/><text x="${k === "tan" && m % 12 === 6 ? x + (n < 0 ? -.42 : .38) : x}" y=".36">${n < 0 ? '−' : ''}${t}</text>`;
+      if (k === 'tan' && m % 12 === 6) g += `<path d="M${x} -2.05V2.05" stroke="var(--muted)" stroke-width=".025" stroke-dasharray=".1 .08"/>`;
+    }
+    for (const y of [-1, 1]) g += `<path d="M-.07 ${-y * sy}H.07" stroke="var(--axis)" stroke-width=".03"/><text x="${k === 'cos' ? -.28 : .3}" y="${-y * sy + .09}">${y < 0 ? '−1' : '1'}</text>`;
+    $('grid').innerHTML = g;
+    set($('all'), { stroke: col, d: curve(-6.6, 6.6) });
+    set($('keep'), { stroke: col, d: curve(keep[0] * PI / 12 + 1e-6, keep[1] * PI / 12 - 1e-6) });
+  }
+  function draw() {
+    const { f, inv, keep, sy, text } = F[k], n = ANG[i], x = n * PI / 12, col = `var(--${k})`;
+    const undef = k === 'tan' && Math.abs(n) % 12 === 6, v = undef ? 0 : f(x), y = -v * sy;
+    const r = undef ? 0 : inv(Math.max(k === 'tan' ? -9 : -1, Math.min(k === 'tan' ? 9 : 1, v))), m = Math.round(r * 12 / PI);
+    for (const id of ['h', 'd1', 'd2', 'p1', 'p2']) $(id).style.display = undef ? 'none' : '';
+    set($('h'), { x1: -6.6, x2: 6.6, y1: y, y2: y });
+    set($('p1'), { cx: x, cy: y }); set($('d1'), { x1: x, x2: x, y1: 0, y2: y });
+    set($('p2'), { cx: r, cy: y, fill: col }); set($('d2'), { x1: r, x2: r, y1: 0, y2: y, stroke: col });
+    const w = k + ' ';
+    $('c1').innerHTML = `<span>${w}</span>(${ang(n)}) = ${undef ? 'undefined' : val(v)}`;
+    $('c2').innerHTML = undef ? '—' : `<span style="color:${col}">${k}<sup>−1</sup></span>(${val(v)}) = <b style="color:${col}">${ang(m)}</b>`;
+    $('note').innerHTML = undef ? 'Tangent is undefined at this angle, so there is no point on the graph. Move the slider.'
+      : m === n ? `The angle is in the shaded interval ${text}, so the inverse gives back the <b>same</b> angle.`
+      : `The angle is <b>not</b> in the shaded interval ${text}. The inverse gives back a <b>different</b> angle with the same ${{ sin: 'sine', cos: 'cosine', tan: 'tangent' }[k]}: the one on the thick piece.`;
+    s.value = i;
+    s.setAttribute('aria-valuetext', `${n} pi over 12` + (undef ? ', undefined' : `, inverse gives ${m} pi over 12`));
+  }
+  s.addEventListener('input', () => { i = +s.value; draw(); });
+  document.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => {
+    k = b.dataset.f;
+    document.querySelectorAll('[data-f]').forEach(o => o.setAttribute('aria-pressed', o === b));
+    base(); draw();
+  }));
+  const svg = $('svg'); let down = false;
+  function drag(e) {
+    const px = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()).x * 12 / PI;
+    i = ANG.reduce((b, n, j) => Math.abs(n - px) < Math.abs(ANG[b] - px) ? j : b, 0); draw();
+  }
+  svg.addEventListener('pointerdown', e => { down = true; svg.setPointerCapture(e.pointerId); drag(e); });
+  svg.addEventListener('pointermove', e => { if (down) drag(e); });
+  for (const ev of ['pointerup', 'pointercancel']) svg.addEventListener(ev, () => { down = false; });
+  base(); draw();
+})();
+</script>
+</body>
+</html>

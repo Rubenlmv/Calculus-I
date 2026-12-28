@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check your understanding: Section 1.1</title>
+<!--
+  Practice problems for Calculus I, Section 1.1 (Review of Functions).
+  The page, buttons, and answer reading are in practice-engine.js; this file has only the eight problems.
+  Embedded with <interactive iframe="interactives/practice-1-1.html"> in section1-1.ptx.
+-->
+<script src="practice-engine.js"></script>
+</head>
+<body>
+<script>
+const { X, n, par, M, frac, root, pow, poly, int, pick, nz, shuffle, graph, curve, smooth } = Practice;
+const same = (a, b) => Math.abs(a - b) < 1e-9, F = `<i>f</i>(${X})`, G = `<i>g</i>(${X})`, INF = Infinity, U = ' ∪ ';
+const plus = v => v < 0 ? ` − ${Math.abs(v)}` : v > 0 ? ` + ${v}` : '';      // " + 3", " − 3", or nothing
+const end = v => v === INF ? '∞' : v === -INF ? '−∞' : n(v);
+const iv = (a, b, l, r) => `${l ? '[' : '('}${end(a)}, ${end(b)}${r ? ']' : ')'}`;   // l, r: is the endpoint included?
+// answer choices in random order, without repeated ones; t says which mistake each one shows
+const choices = list => { const O = shuffle(list.filter((o, i) => list.findIndex(p => p.h === o.h) === i)); return { O, right: O.findIndex(o => o.t === 'good'), options: O.map(o => M(o.h)) }; };
+
+// 1. Interval notation, from a set, from words, or from a number line
+function interval() {
+  const kind = pick(['both', 'both', 'both', 'left', 'right']), form = pick(['set', 'words', 'line']);
+  let a = int(-6, 3), b = int(a + 2, 6), l = pick([true, false]), r = pick([true, false]);
+  if (kind === 'left') { a = -INF; l = false; } if (kind === 'right') { b = INF; r = false; }
+  const lt = inc => inc ? '≤' : '&lt;', gt = inc => inc ? '≥' : '&gt;';
+  const ineq = kind === 'both' ? `${n(a)} ${lt(l)} ${X} ${lt(r)} ${n(b)}` : kind === 'left' ? `${X} ${lt(r)} ${n(b)}` : `${X} ${gt(l)} ${n(a)}`;
+  const more = `greater than ${l ? 'or equal to ' : ''}${n(a)}`, less = `less than ${r ? 'or equal to ' : ''}${n(b)}`;
+  const words = `All real numbers ${kind === 'both' ? `${more} and ${less}` : kind === 'left' ? less : more}.`;
+  const px = v => 160 + 21 * Math.max(-7, Math.min(7, v)), dot = (v, inc) => Number.isFinite(v) ? `<circle cx="${px(v)}" cy="22" r="6" fill="${inc ? 'var(--f)' : 'var(--panel)'}" stroke="var(--f)" stroke-width="2.4"/>` : '';
+  const tip = (v, s) => Number.isFinite(v) ? '' : `<path d="M${px(v)} 22l${-9 * s} -6v12z" fill="var(--f)"/>`, spot = (v, inc) => `${n(v)} (${inc ? 'filled' : 'open'} circle)`;
+  let ticks = ''; for (let i = -6; i <= 6; i++) ticks += `<path d="M${px(i)} 17v10" stroke="var(--muted)"/><text x="${px(i)}" y="46" text-anchor="middle">${n(i)}</text>`;
+  const line = `<svg viewBox="0 0 320 54" width="320" height="54" role="img" aria-label="Number line. The shaded part ${kind === 'both' ? `goes from ${spot(a, l)} to ${spot(b, r)}` : kind === 'left' ? `goes to the left forever from ${spot(b, r)}` : `goes to the right forever from ${spot(a, l)}`}."><path d="M6 22H314" stroke="var(--muted)" stroke-width="1.4"/><g font-size="13" fill="var(--muted)">${ticks}</g><path d="M${px(a)} 22H${px(b)}" stroke="var(--f)" stroke-width="5"/>${tip(a, -1)}${tip(b, 1)}${dot(a, l)}${dot(b, r)}</svg>`;
+  const L = [{ t: 'good', h: iv(a, b, l, r) }];
+  if (kind === 'both') L.push({ t: 'flip', h: iv(a, b, !l, !r) }, { t: 'one', h: iv(a, b, l, !r) }, { t: 'order', h: iv(b, a, r, l) });
+  else L.push({ t: 'flip', h: kind === 'left' ? iv(a, b, false, !r) : iv(a, b, !l, false) }, { t: 'inf', h: kind === 'left' ? iv(a, b, true, r) : iv(a, b, l, true) }, { t: 'dir', h: kind === 'left' ? iv(b, INF, r, false) : iv(-INF, a, false, l) });
+  const { O, right, options } = choices(L), why = (v, inc) => `${n(v)} is ${inc ? 'included, so it gets a bracket' : 'not included, so it gets a parenthesis'}`;
+  return {
+    data: { a, b, l, r, form }, key: [right], tags: O.map(o => o.t), opts: O.map(o => o.h),
+    q: `Write this set in interval notation.${form === 'set' ? M(`<span class="big">{ ${X} | ${ineq} }</span>`) : form === 'words' ? `<br><b>${words}</b>` : line}`,
+    inputs: [{ label: 'The interval is', kind: 'choice', options }],
+    test([i]) {
+      const t = O[i].t;
+      if (t === 'good') return null;
+      if (t === 'order') return 'In interval notation, the <b>smaller</b> number goes on the left, as on the number line.';
+      if (t === 'inf') return '∞ is not a number, so we cannot include it. The infinity side <b>always</b> gets a parenthesis.';
+      if (t === 'dir') return `This interval goes in the other direction. Is ${kind === 'left' ? n(b - 2) : n(a + 2)} in the set? Is it in your interval?`;
+      return `The numbers are right. Now check ${t === 'one' ? 'the endpoints one by one' : kind === 'both' ? 'both endpoints' : 'the endpoint'}: a <b>bracket</b> means included, and a <b>parenthesis</b> means not included.`;
+    },
+    hints: [form === 'line' ? 'A filled circle means that the endpoint is included. An open circle means that it is not included.' : 'The signs ≤ and ≥ (“or equal to”) include the endpoint. The signs &lt; and &gt; do not.', 'Use a bracket <span class="m">[ ]</span> for an endpoint that is included and a parenthesis <span class="m">( )</span> for one that is not. At ∞ or −∞, always use a parenthesis.'],
+    sol: `<p>${kind === 'both' ? `The set goes from ${n(a)} to ${n(b)}. The number ${why(a, l)}. The number ${why(b, r)}.` : `The set goes on forever to the ${kind}. The number ${kind === 'left' ? why(b, r) : why(a, l)}. The infinity side always gets a parenthesis.`}</p><p>The interval is ${M(`<b>${iv(a, b, l, r)}</b>`)}.</p>`
+  };
+}
+
+// 2. Is it a function? From ordered pairs or from a graph
+function isFunction() {
+  const kind = pick(['pairs', 'graph']), fun = Math.random() < .55, right = fun ? 0 : 1;
+  if (kind === 'pairs') {
+    const xs = shuffle([-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6]).slice(0, 4), ys = shuffle([-6, -4, -3, -1, 0, 2, 3, 5, 7, 8]).slice(0, 4);
+    const twin = fun ? Math.random() < .8 : Math.random() < .4;          // two inputs with the same output
+    if (!fun) xs[3] = xs[0]; if (twin) ys[2] = ys[1];
+    const P = shuffle([0, 1, 2, 3]).map(i => [xs[i], ys[i]]), show = p => `(${n(p[0])}, ${n(p[1])})`;
+    const sharedY = twin ? ` The inputs ${n(xs[1])} and ${n(xs[2])} have the same output, ${n(ys[1])}, but that is allowed.` : '';
+    return {
+      data: { kind, P }, key: [right], q: `Here is a relation, written as ordered pairs ${M(`(${X}, <i>y</i>)`)}. Is ${M('<i>y</i>')} a function of ${M(X)}?<span class="big"><span class="m">{ ${P.slice(0, 2).map(show).join(', ')},</span> <span class="m">${P.slice(2).map(show).join(', ')} }</span></span>`,
+      inputs: [{ label: 'Choose the answer with the correct reason.', kind: 'choice', options: ['Yes, each input has exactly one output', 'No, one input has two different outputs', 'No, two different inputs have the same output'] }],
+      test([i]) {
+        if (i === right) return null;
+        if (i === 2) return `Two inputs with the same output <b>are allowed</b> in a function. Look at the inputs: does one of them appear with two different outputs?`;
+        return fun ? `Look at the first numbers of the pairs. Is there an input that appears more than once?` : `Look again at the first numbers of the pairs. One input appears twice. Does it have the same output both times?`;
+      },
+      hints: ['In each pair, the first number is the input and the second number is the output.', 'Make a list of the inputs. Does any input appear with two different outputs?'],
+      sol: fun ? `<p>The inputs are ${xs.map(n).join(', ')}. Each one appears only once, so each input has exactly one output. It is a <b>function</b>.${sharedY}</p>` : `<p>The input ${n(xs[0])} has two different outputs, ${n(ys[0])} and ${n(ys[3])}. It is <b>not a function</b>.${sharedY}</p>`
+    };
+  }
+  const h = int(-2, 2), k = int(-2, 2), s = pick([1, -1]), seq = (a, b, f) => Array.from({ length: 181 }, (_, i) => f(a + (b - a) * i / 180));
+  const [name, P, at] = pick(fun ? [
+    ['a parabola that opens up or down', seq(-6, 6, t => [t + h, s * t * t / 2 + k]), k + 2 * s],
+    ['a V shape', seq(-9, 9, t => [t + h, s * Math.abs(t) + k]), k + 2 * s],
+    ['a curve with one hill and one valley', seq(-3, 3, t => [1.3 * t, s * (t * t * t - 3 * t)]), 0]
+  ] : [
+    ['a parabola that opens to the left or to the right', seq(-5, 5, t => [s * t * t / 2 + h, t + k]), h + 2 * s],
+    ['a circle', (r => seq(0, 2 * Math.PI, t => [r * Math.cos(t) + h, r * Math.sin(t) + k]))(pick([2, 3])), h],
+    ['a sideways V shape', seq(-9, 9, t => [s * Math.abs(t) + h, t + k]), h + 2 * s]
+  ]);
+  const pic = extra => graph([{ P }, ...extra], `Graph of ${name}.${extra.length ? ' A dashed line crosses it more than once.' : ''}`, { size: 225 });
+  return {
+    data: { kind, P }, key: [right], q: `Is this the graph of a function?${pic([])}`,
+    inputs: [{ label: 'Choose the answer with the correct reason.', kind: 'choice', options: ['Yes, no vertical line crosses it more than once', 'No, a vertical line crosses it more than once', 'No, a horizontal line crosses it more than once'] }],
+    test([i]) {
+      if (i === right) return null;
+      if (i === 2) return 'Horizontal lines do not tell us if a graph is a function. Two inputs <b>can</b> have the same output. Use <b>vertical</b> lines.';
+      return fun ? 'Move a vertical line from left to right. Does it ever cross the graph more than once?' : 'Move a vertical line from left to right. Look for a place where it crosses the graph twice.';
+    },
+    hints: ['Use the vertical line test.', 'A vertical line has only one input. If it crosses the graph twice, that input has two outputs.'],
+    sol: fun ? '<p>Every vertical line crosses the graph at most once, so each input has only one output. It is a <b>function</b>.</p><p>A horizontal line can cross it more than once, but that is allowed.</p>' : `<p>The dashed vertical line crosses the graph twice, so one input has two outputs. It is <b>not a function</b>.</p>${pic([{ P: [[at, -7], [at, 7]], c: 'g', dash: true }])}`
+  };
+}
+
+// 3. The domain from a formula
+function domain() {
+  const kind = pick(['rat', 'rat', 'hole', 'root', 'root', 'under', 'under', 'odd']); let f, L, hints, sol, D;
+  const all = iv(-INF, INF), cut = (...c) => { const e = [-INF, ...c, INF]; return c.map((_, i) => iv(e[i], e[i + 1])).concat(iv(e[c.length], INF)).join(U); };
+  if (kind === 'rat' || kind === 'hole') {
+    let r, s, c; do { r = nz(6); s = nz(6); c = nz(8); } while (r >= s || r === -s || c === r || c === s || c === -r || c === -s);
+    const hole = kind === 'hole', gone = pick([r, s]), stay = gone === r ? s : r, den = poly([[1, 2], [-r - s, 1], [r * s, 0]]);
+    f = frac(X + plus(hole ? -gone : -c), den); D = x => x !== r && x !== s;
+    L = [{ t: 'good', h: cut(r, s) }, { t: 'sign', h: cut(-s, -r) }, hole ? { t: 'cancel', h: cut(stay) } : { t: 'top', h: cut(c) }, { t: 'between', h: iv(r, s) }];
+    const fac = `(${X}${plus(-r)})(${X}${plus(-s)})`;
+    hints = ['A denominator cannot be zero. Which numbers make this denominator zero?', `Factor the denominator: ${M(`${den} = ${fac}`)}. Remove the numbers that make a factor zero.`];
+    sol = `<p>Factor the denominator: ${M(`${den} = ${fac}`)}.</p><p>It is zero when ${M(`${X} = ${n(r)}`)} or ${M(`${X} = ${n(s)}`)}. We remove these two numbers: ${M(`<b>${cut(r, s)}</b>`)}.</p>${hole ? `<p>The factor ${M(`(${X}${plus(-gone)})`)} cancels, but we find the domain from the <b>original</b> formula, so ${n(gone)} is still not allowed.</p>` : ''}`;
+  } else {
+    const a = nz(6), k = pick([1, 1, 2, 3]), up = pick([true, false]), rad = up ? poly([[k, 1], [-k * a, 0]]) : -k * -a > 0 ? `${k * a} − ${k === 1 ? '' : k}${X}` : poly([[-k, 1], [k * a, 0]]);
+    const side = (s, inc) => s ? iv(a, INF, inc, false) : iv(-INF, a, false, inc), sg = up ? '≥' : '≤', st = up ? '&gt;' : '&lt;';
+    if (kind === 'odd') {
+      f = root(3, rad); D = () => true;
+      L = [{ t: 'good', h: all }, { t: 'even', h: side(up, true) }, { t: 'zero', h: cut(a) }];
+      hints = ['Is this an even root or an odd root?', `Try a negative number under the root: ${M(`${root(3, '−8')} = −2`)}. Is there a problem?`];
+      sol = `<p>This is a <b>cube</b> root, an odd root. Odd roots are fine for negative numbers, for zero, and for positive numbers. There is no trouble spot, so the domain is ${M(`<b>${all}</b>`)}.</p>`;
+    } else {
+      const under = kind === 'under'; f = under ? frac(1, root(2, rad)) : root(2, rad); D = x => { const v = (up ? 1 : -1) * k * (x - a); return under ? v > 0 : v >= 0; };
+      L = [{ t: 'good', h: side(up, !under) }, { t: 'edge', h: side(up, under) }, { t: 'dir', h: side(!up, !under) }, { t: 'zero', h: cut(a) }];
+      const cond = `${rad} ${under ? '&gt;' : '≥'} 0`;
+      hints = [under ? 'There are two trouble spots here: the square root, and the denominator.' : 'The expression under a square root cannot be negative.', `Solve ${M(cond)}.${up ? '' : ' If you divide by a negative number, reverse the sign.'}`];
+      sol = `<p>${under ? 'The expression under the root cannot be negative. It is also in the denominator, so it cannot be zero' : 'The expression under the square root cannot be negative, but it can be zero'}:</p><p>${M(cond)}, so ${M(`${X} ${under ? st : sg} ${n(a)}`)}.</p><p>The domain is ${M(`<b>${side(up, !under)}</b>`)}.</p>`;
+    }
+  }
+  const { O, right, options } = choices(L);
+  return {
+    data: { kind, D }, key: [right], tags: O.map(o => o.t), opts: O.map(o => o.h), q: `Find the domain. ${M(`<span class="big">${F} = ${f}</span>`)}`,
+    inputs: [{ label: 'The domain is', kind: 'choice', options }],
+    test([i]) {
+      const t = O[i].t;
+      if (t === 'good') return null;
+      if (t === 'sign') return 'Check the signs. Which numbers make each factor of the denominator equal to zero?';
+      if (t === 'cancel') return 'You canceled the common factor first. The domain comes from the <b>original</b> formula. How many numbers make the original denominator zero?';
+      if (t === 'top') return 'That number makes the <b>numerator</b> zero, and that is fine. The trouble is in the denominator.';
+      if (t === 'between') return 'The numbers outside this interval are fine too. For a fraction, we remove <b>only</b> the numbers that make the denominator zero.';
+      if (t === 'even') return 'That would be right for a square root. But this is a <b>cube</b> root. Can we take the cube root of a negative number?';
+      if (t === 'edge') return kind === 'under' ? 'Try the endpoint: the root is zero there, and it is in the denominator. Can we divide by zero?' : 'Try the endpoint: the number under the root is zero there. Is the square root of 0 a problem?';
+      if (t === 'dir') return `This is the wrong side. Choose a number in your interval. Is the expression under the root positive or negative?`;
+      return kind === 'odd' ? 'Zero under a cube root is not a problem. Is there any trouble spot in this formula?' : 'Removing one number is not enough. The expression under a square root also cannot be <b>negative</b>.';
+    }, hints, sol
+  };
+}
+
+// 4. Domain and range from a graph
+function shadows() {
+  const kind = pick(['seg', 'seg', 'seg', 'half', 'full']), s = pick([1, -1]); let P, dots = [], rings = [], dom, ran, D, R, desc, why;
+  const put = (x, y, inc) => (inc ? dots : rings).push([x, y]), ord = (a, b, l, r) => a < b ? [a, b, l, r] : [b, a, r, l];
+  if (kind === 'seg') {
+    let a, b, c, ya, yb, yc; do { a = int(-5, -1); b = int(1, 5); c = int(a + 1, b - 1); ya = int(-5, 5); yb = int(-5, 5); yc = int(-5, 5); } while (b - a < 4 || ya === yb || (yc - ya) * s < 2 || (yc - yb) * s < 1);
+    const l = pick([true, false]), r = pick([true, false]), f = x => yc + (x < c ? (ya - yc) * ((x - c) / (a - c)) ** 2 : (yb - yc) * ((x - c) / (b - c)) ** 2);
+    P = curve(f, a, b); put(a, ya, l); put(b, yb, r);
+    const far = (ya - yb) * s < 0 ? [ya, l] : [yb, r];               // the end that is farther from the turning point
+    dom = [a, b, l, r]; ran = ord(far[0], yc, far[1], true);
+    D = [{ t: 'flip', h: iv(a, b, !l, !r) }, { t: 'swap', h: iv(...ran) }, { t: 'one', h: iv(a, b, l, !r) }];
+    R = [{ t: 'ends', h: iv(...ord(ya, yb, l, r)) }, { t: 'swap', h: iv(...dom) }, { t: 'open', h: iv(...ord(far[0], yc, !far[1], true)) }];
+    desc = `It begins at (${n(a)}, ${n(ya)}) with ${l ? 'a filled' : 'an open'} dot, turns at (${n(c)}, ${n(yc)}), and ends at (${n(b)}, ${n(yb)}) with ${r ? 'a filled' : 'an open'} dot.`;
+    why = [`The graph begins at ${M(`${X} = ${n(a)}`)} (${l ? 'filled' : 'open'} dot) and ends at ${M(`${X} = ${n(b)}`)} (${r ? 'filled' : 'open'} dot).`, `The ${s > 0 ? 'highest' : 'lowest'} height is ${n(yc)}, at the turning point. The ${s > 0 ? 'lowest' : 'highest'} height is ${n(far[0])}, at the ${far[1] ? 'filled' : 'open'} dot${far[1] ? '' : ', so it is not included'}.`];
+  } else if (kind === 'half') {
+    const a = int(-3, 3), y0 = s > 0 ? int(-5, 1) : int(-1, 5), inc = pick([true, false]), d = pick([1, -1]);
+    P = curve(x => y0 + .7 * s * (x - a) ** 2, d > 0 ? a : -7, d > 0 ? 7 : a); put(a, y0, inc);
+    dom = d > 0 ? [a, INF, inc, false] : [-INF, a, false, inc]; ran = s > 0 ? [y0, INF, inc, false] : [-INF, y0, false, inc];
+    D = [{ t: 'flip', h: d > 0 ? iv(a, INF, !inc) : iv(-INF, a, false, !inc) }, { t: 'other', h: d > 0 ? iv(-INF, a, false, inc) : iv(a, INF, inc) }, { t: 'swap', h: iv(...ran) }, { t: 'all', h: iv(-INF, INF) }];
+    R = [{ t: 'open', h: s > 0 ? iv(y0, INF, !inc) : iv(-INF, y0, false, !inc) }, { t: 'other', h: s > 0 ? iv(-INF, y0, false, inc) : iv(y0, INF, inc) }, { t: 'swap', h: iv(...dom) }];
+    desc = `It begins at (${n(a)}, ${n(y0)}) with ${inc ? 'a filled' : 'an open'} dot and goes ${s > 0 ? 'up' : 'down'} and to the ${d > 0 ? 'right' : 'left'} forever.`;
+    why = [`The graph begins at ${M(`${X} = ${n(a)}`)} (${inc ? 'filled' : 'open'} dot) and continues forever to the ${d > 0 ? 'right' : 'left'}.`, `It begins at height ${n(y0)} and goes ${s > 0 ? 'up' : 'down'} forever.`];
+  } else {
+    const h = int(-3, 3), k = s > 0 ? int(-5, 1) : int(-1, 5);
+    P = curve(x => k + .7 * s * (x - h) ** 2); dom = [-INF, INF]; ran = s > 0 ? [k, INF, true, false] : [-INF, k, false, true];
+    D = [{ t: 'swap', h: iv(...ran) }, { t: 'grid', h: iv(-6, 6, true, true) }];
+    R = [{ t: 'open', h: s > 0 ? iv(k, INF) : iv(-INF, k) }, { t: 'all', h: iv(-INF, INF) }, { t: 'other', h: s > 0 ? iv(-INF, k, false, true) : iv(k, INF, true) }, { t: 'x', h: s > 0 ? iv(h, INF, true) : iv(-INF, h, false, true) }];
+    desc = `It is a parabola that opens ${s > 0 ? 'up' : 'down'} with its turning point at (${n(h)}, ${n(k)}).`;
+    why = ['The graph continues forever to the left and to the right.', `The ${s > 0 ? 'lowest' : 'highest'} height is ${n(k)}, at the turning point, and the graph goes ${s > 0 ? 'up' : 'down'} forever.`];
+  }
+  const A = choices([{ t: 'good', h: iv(...dom) }, ...D]), B = choices([{ t: 'good', h: iv(...ran) }, ...R]);
+  return {
+    data: { P, dom, ran, dots, rings }, key: [A.right, B.right], tags: [A.O.map(o => o.t), B.O.map(o => o.t)], opts: [A.O.map(o => o.h), B.O.map(o => o.h)],
+    q: `Find the domain and the range. If the graph reaches the edge of the grid, it continues forever.${graph([{ P }], `Graph of a function. ${desc}`, { dots, rings, size: 260 })}`,
+    inputs: [{ label: 'The domain is', kind: 'choice', options: A.options }, { label: 'The range is', kind: 'choice', options: B.options }],
+    test([i, j]) {
+      const t = A.O[i].t, u = B.O[j].t;
+      if (t === 'good' && u === 'good') return null;
+      if (t === 'swap' && u === 'swap') return `You have them switched. The <b>domain</b> uses the ${M(X)} values, and the <b>range</b> uses the ${M('<i>y</i>')} values.`;
+      if (t !== 'good') return `${u === 'good' ? 'Your range is right. ' : 'Begin with the domain. '}` + (t === 'swap' ? `For the domain, look at the ${M(X)} values, from left to right.` : t === 'grid' ? 'The grid ends at 6, but the graph continues forever.' : t === 'other' ? 'On which side of the dot is the graph: left or right?' : t === 'all' ? 'The graph has a dot where it begins. Are there points on both sides of it?' : 'For the domain, check each dot: filled means included, and open means not included.');
+      return 'Your domain is right. ' + (u === 'swap' || u === 'x' ? `For the range, look at the <b>heights</b>, the ${M('<i>y</i>')} values, from bottom to top.` : u === 'ends' ? `The range is not only about the two ends. Does the graph go ${s > 0 ? 'higher' : 'lower'} than both ends?` : u === 'other' ? 'Is the graph above or below that height?' : u === 'all' ? `Does the graph reach every height? Find its ${s > 0 ? 'lowest' : 'highest'} point.` : `Check the endpoints of the range. ${kind === 'full' ? 'Is the turning point part of the graph?' : 'Is the dot at that height filled or open?'}`);
+    },
+    hints: [`For the domain, flatten the graph onto the ${M(X)}-axis and read from left to right. For the range, flatten it onto the ${M('<i>y</i>')}-axis and read from bottom to top.`, 'A filled dot is included (bracket) and an open dot is not (parenthesis). For the range, look for the lowest and the highest heights of the whole graph.'],
+    sol: `<p><b>Domain.</b> ${why[0]} The domain is ${M(`<b>${iv(...dom)}</b>`)}.</p><p><b>Range.</b> ${why[1]} The range is ${M(`<b>${iv(...ran)}</b>`)}.</p>`
+  };
+}
+
+// 5. Increasing or decreasing, and the number of x-intercepts
+function reading() {
+  let x1, x2, y1, y2; do { x1 = int(-4, 0); x2 = int(x1 + 2, 4); y1 = int(-4, 4); y2 = int(-4, 4); } while (Math.abs(y1 - y2) < 2 || Math.min(y1, y2) === x1 && Math.max(y1, y2) === x2);   // the heights must not look like the x values
+  const f = smooth([[x1, y1], [x2, y2]]), up = pick([true, false]), mid = (y2 > y1) === up, word = up ? 'increasing' : 'decreasing';
+  const IN = iv(x1, x2), OUT = `${iv(-INF, x1)}${U}${iv(x2, INF)}`, ys = [y1, y2].sort((p, q) => p - q);
+  const { O, right, options } = choices([{ t: 'good', h: mid ? IN : OUT }, { t: 'other', h: mid ? OUT : IN }, { t: 'y', h: mid ? iv(...ys) : `${iv(-INF, ys[0])}${U}${iv(ys[1], INF)}` }]);
+  const count = y1 === 0 || y2 === 0 ? 2 : y1 * y2 < 0 ? 3 : 1, touch = y1 === 0 ? x1 : y2 === 0 ? x2 : null;
+  return {
+    data: { f, up }, key: [right, count], tags: O.map(o => o.t), opts: O.map(o => o.h),
+    q: `Read this graph. If it reaches the edge of the grid, it continues forever.${graph([{ P: curve(f) }], `Graph of a function that turns at (${n(x1)}, ${n(y1)}) and at (${n(x2)}, ${n(y2)}). It goes ${y2 > y1 ? 'down, then up, then down' : 'up, then down, then up'}.`, { size: 260 })}`,
+    inputs: [{ label: `On which interval or intervals is the function <b>${word}</b>?`, kind: 'choice', options }, { label: `How many ${M(X)}-intercepts are there?`, kind: 'num' }],
+    test([i, c]) {
+      const t = O[i].t, ok = same(c, count);
+      if (t === 'good' && ok) return null;
+      if (t === 'other') return `Read the graph from left to right, like a person who walks along it. ${up ? 'Increasing means that the person goes <b>up</b>' : 'Decreasing means that the person goes <b>down</b>'}.`;
+      if (t === 'y') return `Those are the <b>heights</b> of the turning points. We write these intervals with the ${M(X)} values.`;
+      return `The interval is right. For the intercepts, count the points where the graph crosses <b>or touches</b> the ${M(X)}-axis.${same(c, 1) && count > 1 ? ' There is more than one.' : ''}`;
+    },
+    hints: ['Read from left to right. Where does the graph change direction?', `The graph turns at ${M(`${X} = ${n(x1)}`)} and at ${M(`${X} = ${n(x2)}`)}. Use these ${M(X)} values, with parentheses.`],
+    sol: `<p>The graph turns at ${M(`${X} = ${n(x1)}`)} and at ${M(`${X} = ${n(x2)}`)}. From left to right it goes ${y2 > y1 ? 'down, then up, then down' : 'up, then down, then up'}. So it is ${word} on ${M(`<b>${mid ? IN : OUT}</b>`)}.</p><p>${touch === null ? `It crosses the ${M(X)}-axis ${count === 1 ? 'once' : '3 times'}` : `It touches the ${M(X)}-axis at ${M(`${X} = ${n(touch)}`)} and crosses it at one more point`}, so there ${count === 1 ? 'is <b>1</b> intercept' : `are <b>${count}</b> intercepts`}.</p>`
+  };
+}
+
+// 6. Even, odd, or neither
+function symmetry() {
+  const kind = pick(['even', 'odd', 'neither']), frc = kind !== 'neither' && Math.random() < .3; let T, D = null, note = '';
+  const c = () => nz(5), top = { even: () => [[c(), 4], [c(), 2], [pick([0, c()]), 0]], odd: () => [[c(), pick([5, 3])], [c(), 1]], neither: () => pick([() => [[c(), 3], [c(), 1], [c(), 0]], () => [[c(), 2], [c(), 1]], () => [[c(), 4], [c(), 3], [c(), 0]]])() };
+  T = frc ? (kind === 'even' ? [[c(), 2]] : [[c(), pick([1, 3])]]) : top[kind](); if (frc) D = [[1, 2], [int(1, 9), 0]];
+  const neg = t => t.map(([a, k]) => [k % 2 ? -a : a, k]), ex = (t, d) => d ? frac(poly(t), poly(d)) : poly(t), right = ['even', 'odd', 'neither'].indexOf(kind);
+  const val = x => T.reduce((s, [a, k]) => s + a * x ** k, 0) / (D ? D.reduce((s, [a, k]) => s + a * x ** k, 0) : 1);
+  const m = ex(neg(T), D), konst = kind === 'neither' && T.some(t => t[1] === 0) && T.every(t => t[1] % 2 || t[1] === 0);
+  if (konst) note = ' Be careful with the constant: it is an even power, because it is a number times <span class="m"><i>x</i><sup>0</sup></span>.';
+  return {
+    data: { val }, key: [right], q: `Is this function even, odd, or neither? ${M(`<span class="big">${F} = ${ex(T, D)}</span>`)}`,
+    inputs: [{ label: 'The function is', kind: 'choice', options: ['even', 'odd', 'neither'] }],
+    test([i]) {
+      if (i === right) return null;
+      if (kind === 'neither') return `Find ${M(`<i>f</i>(−${X})`)} and compare <b>every</b> term. ${i === 0 ? 'Did all the terms stay the same?' : `Did all the terms change sign?${konst ? ' What happens to the constant?' : ''}`}`;
+      return `Replace ${M(X)} with ${M(`(−${X})`)} and simplify. ${kind === 'even' ? 'What happens to the sign of an even power?' : 'What happens to the sign of an odd power?'}${D ? ' Does the denominator change?' : ''}`;
+    },
+    hints: [`Replace every ${M(X)} with ${M(`(−${X})`)} and simplify. Even powers stay the same, and odd powers change sign.`, `${M(`<i>f</i>(−${X}) = ${m}`)}. Is it equal to ${M(F)}, to ${M(`−${F}`)}, or to neither one?${note}`],
+    sol: `<p>${M(`<i>f</i>(−${X}) = ${m}`)}</p><p>${kind === 'even' ? `This is the same as ${M(F)}, so the function is <b>even</b>. Its graph is symmetric about the ${M('<i>y</i>')}-axis.` : kind === 'odd' ? `This is ${M(`−${F}`)}, so the function is <b>odd</b>. Its graph is symmetric about the origin.` : `Some terms change sign and some do not. This is not ${M(F)} and it is not ${M(`−${F}`)}, so the function is <b>neither</b>.${note}`}</p>`
+  };
+}
+
+// 7. Evaluate at a negative number and at x + h
+function evaluate() {
+  const a = pick([1, 1, 2, 3, -1, -2]), b = nz(6), c = nz(9), k = int(2, 5), h = int(2, 5), f = poly([[a, 2], [b, 1], [c, 0]]), at = x => a * x * x + b * x + c;
+  const v = at(-k), B = 2 * a * h + b, C = at(h), lead = a === 1 ? '' : a === -1 ? '−' : n(a), put = `<i>f</i>(${X} + ${h})`, sq = pow(X, 2);
+  const mid = b * 1, t2 = `${mid < 0 ? ' − ' : ' + '}${Math.abs(mid) === 1 ? '' : Math.abs(mid)}`;
+  return {
+    data: { at, k, h, a }, key: [v, B, C],
+    q: `Let ${M(`${F} = ${f}`)}. Find ${M(`<i>f</i>(${n(-k)})`)}. Then find ${M(put)} and simplify it to the form ${M(`${lead}${sq} + B${X} + C`)}. (B and C can be negative.)`,
+    inputs: [{ label: M(`<i>f</i>(${n(-k)}) =`), kind: 'num' }, { label: M('B ='), kind: 'num' }, { label: M('C ='), kind: 'num' }],
+    test([p, q, r]) {
+      if (same(p, v) && same(q, B) && same(r, C)) return null;
+      if (!same(p, v)) {
+        const s = `Look at ${M(`<i>f</i>(${n(-k)})`)} first. `;
+        if (same(p, -a * k * k - b * k + c)) return `${s}Remember that ${M(`(−${k})<sup>2</sup> = ${k * k}`)}, which is positive.`;
+        if (same(p, at(k))) return `${s}You used ${k}, but the input is ${n(-k)}.`;
+        if (same(p, a * k * k + b * k + c)) return `${s}Check the sign of ${M(`${n(b)}(−${k})`)}.`;
+        return `${s}Replace every ${M(X)} with ${M(`(−${k})`)}, in parentheses. Do the exponent first.`;
+      }
+      const s = `Your ${M(`<i>f</i>(${n(-k)})`)} is right. `;
+      if (same(q, b) && same(r, c + h)) return `${s}But ${M(put)} is not ${M(`${F} + ${h}`)}. Put ${M(`(${X} + ${h})`)} in the place of <b>every</b> ${M(X)}.`;
+      if (same(q, b)) return `${s}Now look at the square: ${M(`(${X} + ${h})<sup>2</sup>`)} is not ${M(`${sq} + ${h * h}`)}. Multiply ${M(`(${X} + ${h})(${X} + ${h})`)}, and you also get a middle term.`;
+      if (a !== 1 && same(q, 2 * h + b)) return `${s}Now check that you multiplied <b>all</b> the terms of ${M(`(${X} + ${h})<sup>2</sup>`)} by ${n(a)}.`;
+      if (same(q, B)) return `${s}B is right too. The constant C has three parts: one from the square, one from ${M(`${n(b)}(${X} + ${h})`)}, and ${n(c)}.`;
+      return `${s}${same(r, C) ? 'C is right too. For B, collect the terms with ' + M(X) + ': one from the square and one from ' + M(`${n(b)}(${X} + ${h})`) + '.' : `Now write ${M(`${lead}(${X} + ${h})<sup>2</sup>${t2}(${X} + ${h})${plus(c)}`)}, expand, and combine like terms.`}`;
+    },
+    hints: [`Write the function with empty parentheses in the place of ${M(X)}. Then put the input inside.`, `${M(`(${X} + ${h})<sup>2</sup> = ${sq} + ${2 * h}${X} + ${h * h}`)}`],
+    sol: `<p>${M(`<i>f</i>(${n(-k)}) = ${lead}(−${k})<sup>2</sup>${t2}(−${k})${plus(c)}`)} ${M(`= ${n(a * k * k)}${plus(-b * k)}${plus(c)} = <b>${n(v)}</b>`)}</p><p>${M(`${put} = ${lead}(${X} + ${h})<sup>2</sup>${t2}(${X} + ${h})${plus(c)}`)}</p><p>${M(`= ${poly([[a, 2], [2 * a * h, 1], [a * h * h, 0]])}${b < 0 ? ' − ' : ' + '}${Math.abs(b) === 1 ? '' : Math.abs(b)}${X}${plus(b * h)}${plus(c)}`)}</p><p>${M(`= ${poly([[a, 2], [B, 1], [C, 0]])}`)}, so ${M(`B = <b>${n(B)}</b>`)} and ${M(`C = <b>${n(C)}</b>`)}.</p>`
+  };
+}
+
+// 8. An operation and a composition, with the same two functions
+function combine() {
+  let b, c, m, d, k, f, g, op, one, two, back; const OP = { '+': (p, q) => p + q, '−': (p, q) => p - q, '·': (p, q) => p * q };
+  do {
+    b = nz(4); c = nz(6); m = pick([1, 1, 2, 3, -1, -2]); d = nz(5); k = pick([-3, -2, -1, 1, 2, 3, 4]); op = pick(['−', '−', '·', '+']);
+    f = x => x * x + b * x + c; g = x => m * x + d; one = OP[op](f(k), g(k)); two = f(g(k)); back = g(f(k));
+  } while (new Set([one, two, back, f(k) * g(k), f(k), g(k), g(k) - f(k)]).size < (op === '·' ? 6 : 7) || Math.abs(two) > 150 || g(k) === k);
+  const ft = poly([[1, 2], [b, 1], [c, 0]]), gt = poly([[m, 1], [d, 0]]), A = M(`(<i>f</i> ${op} <i>g</i>)(${n(k)})`), C = M(`(<i>f</i> ∘ <i>g</i>)(${n(k)})`), fk = `<i>f</i>(${n(k)})`, gk = `<i>g</i>(${n(k)})`;
+  const word = { '+': 'add', '−': 'subtract', '·': 'multiply' }[op];
+  return {
+    data: { f, g, k, op }, key: [one, two], q: `Let ${M(`${F} = ${ft}`)} and ${M(`${G} = ${gt}`)}. Find ${A} and ${C}.`,
+    inputs: [{ label: `${A} ${M('=')}`, kind: 'num' }, { label: `${C} ${M('=')}`, kind: 'num' }],
+    test([p, q]) {
+      const P = same(p, one), Q = same(q, two);
+      if (P && Q) return null;
+      if (!P) {
+        const s = Q ? 'Your composition is right. ' : '';
+        if (op === '−' && same(p, -one)) return `${s}You subtracted in the other order. ${A} is ${M(`${fk} − ${gk}`)}.`;
+        if (same(p, two)) return `${s}That is the composition. For ${A}, find ${M(fk)} and ${M(gk)}, and then ${word} the two outputs.`;
+        return `${s}For ${A}, find the two outputs ${M(fk)} and ${M(gk)} separately, and then ${word}.`;
+      }
+      const s = `Your ${A} is right. `;
+      if (same(q, f(k) * g(k))) return `${s}But the symbol ∘ does not mean multiplication. ${C} means ${M(`<i>f</i>(${gk})`)}: the output of ${M('<i>g</i>')} goes into ${M('<i>f</i>')}.`;
+      if (same(q, back)) return `${s}For the composition, you used ${M('<i>f</i>')} first. In ${M('<i>f</i> ∘ <i>g</i>')}, the inside function is ${M('<i>g</i>')}, so ${M('<i>g</i>')} acts first.`;
+      if (same(q, g(k))) return `${s}You found ${M(gk)}. Now use that number as the input of ${M('<i>f</i>')}.`;
+      return `${s}For the composition, work from the inside out: find ${M(gk)} first, and then put that number into ${M('<i>f</i>')}.`;
+    },
+    hints: [`${A} means: find ${M(fk)} and ${M(gk)}, and then ${word}.`, `${C} means ${M(`<i>f</i>(${gk})`)}. Begin inside: ${M(`${gk} = ${n(g(k))}`)}.`],
+    sol: `<p>${M(`${fk} = ${n(f(k))}`)} and ${M(`${gk} = ${n(g(k))}`)}, so ${A} ${M(`= ${n(f(k))} ${op} ${par(g(k))} = <b>${n(one)}</b>`)}.</p><p>For the composition, we work from the inside out: ${C} ${M(`= <i>f</i>(${gk}) = <i>f</i>(${n(g(k))})`)} ${M(`= ${par(g(k))}<sup>2</sup>${b < 0 ? ' − ' : ' + '}${Math.abs(b) === 1 ? '' : Math.abs(b)}(${n(g(k))})${plus(c)} = <b>${n(two)}</b>`)}.</p>`
+  };
+}
+
+const PROBLEMS = [
+  { title: 'Interval notation', review: 'intervals', make: interval },
+  { title: 'Is it a function?', review: 'functions', make: isFunction },
+  { title: 'The domain from a formula', review: 'finding-domain', make: domain },
+  { title: 'Domain and range from a graph', review: 'domain-range-graph', make: shadows },
+  { title: 'Reading a graph', review: 'reading-graphs', make: reading },
+  { title: 'Even, odd, or neither', review: 'symmetry', make: symmetry },
+  { title: 'Evaluating functions', review: 'evaluating-functions', make: evaluate },
+  { title: 'Operations and composition', review: 'composition', make: combine }
+];
+Practice.start({ page: '../../section-1-1.html', problems: PROBLEMS });
+</script>
+</body>
+</html>

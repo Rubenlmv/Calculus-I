@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build the graph of an inverse</title>
+<!--
+  Interactive for Calculus I, Section 1.4 (Inverse Functions: graphing the inverse).
+  Self-contained: no libraries, no network. Embedded with
+  <interactive iframe="interactives/inverse-builder.html"> in section1-4.ptx.
+  Tab 1: type a function; every point (a, b) of its graph goes to (b, a), and this draws the inverse (no formula needed).
+  Tab 2: plot points and see the coordinates switch.
+  The formula is read by the small parser below (compile); nothing typed by the user is ever run as code.
+  Colors match the TikZ figures: f = teal, inverse = rose, line y = x = gold.
+-->
+<style>
+  :root {
+    --bg: #ffffff; --panel: #f7f9fc; --ink: #071b35; --muted: #42536b;
+    --line: #d7e0eb; --grid: #e8edf3; --axis: #7f8ea1;
+    --f: #187E87; --g: #B63F4C; --mir: #B76D16; --gold: #ffda00;
+    --btn: #071b35; --btn-ink: #ffffff; --chip: #eef2f7;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b1422; --panel: #13213a; --ink: #e6ebf2; --muted: #a9b6c8;
+    --line: #24375a; --grid: #182843; --axis: #5f7190;
+    --f: #4fc3cc; --g: #f07c8a; --mir: #f0b45a;
+    --btn: #ffda00; --btn-ink: #071b35; --chip: #16253d;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+    font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .wrap { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); height: 100%; min-height: 0; }
+  .stage { position: relative; min-width: 0; min-height: 0; }
+  svg { width: 100%; height: 100%; display: block; touch-action: none; user-select: none; cursor: crosshair; }
+  .zoom { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 4px; }
+  .zoom button { width: 30px; height: 30px; padding: 0; font-size: 17px; background: var(--bg); }
+  .panel { background: var(--panel); border-left: 1px solid var(--line); padding: 9px 11px;
+    display: flex; flex-direction: column; gap: 8px; overflow-y: auto; font-size: 13.5px; }
+  .pane { display: flex; flex-direction: column; gap: 8px; }
+  .row { display: flex; align-items: center; gap: 6px; }
+  .label { font-size: 12.5px; color: var(--muted); }
+  input[type=text], select { font: inherit; font-size: 14.5px; color: var(--ink); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; min-width: 0; width: 100%; }
+  input[type=text] { font-family: Georgia, "Times New Roman", serif; font-size: 16px; }
+  input[aria-invalid="true"] { border-color: var(--g); }
+  .fx { font-family: Georgia, "Times New Roman", serif; font-size: 16px; white-space: nowrap; color: var(--f); font-weight: 700; }
+  button { font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; border: 1px solid var(--line);
+    border-radius: 9px; padding: 6px 9px; background: transparent; color: var(--ink); }
+  button[aria-selected="true"], .main { background: var(--btn); color: var(--btn-ink); border-color: var(--btn); }
+  .tabs button, .row > button.w { flex: 1; }
+  input[type=range] { width: 100%; height: 20px; margin: 0; accent-color: var(--g); }
+  :is(button, input, select):focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; }
+  .chip { font-family: Georgia, "Times New Roman", serif; font-size: 15px; background: var(--chip);
+    border: 1px solid var(--line); border-radius: 8px; padding: 2px 9px; }
+  .cf { color: var(--f); } .cg { color: var(--g); }
+  .note { font-size: 12.5px; line-height: 1.42; color: var(--muted); }
+  .note.bad { color: var(--g); font-weight: 600; }
+  .list { max-height: 132px; overflow-y: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--chip); }
+  table { width: 100%; border-collapse: collapse; font-family: Georgia, "Times New Roman", serif; font-size: 14.5px; text-align: center; }
+  th { font-weight: 700; border-bottom: 1px solid var(--line); padding: 2px; } td { padding: 1px 2px; }
+  label.ck { display: flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; }
+  @media (max-width: 560px) {
+    .wrap { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+    .panel { border-left: 0; border-top: 1px solid var(--line); padding: 6px 8px; gap: 5px; }
+    .pane { gap: 5px; } .list { max-height: 64px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stage">
+    <svg id="svg" viewBox="-5.6 -5.6 11.2 11.2" role="img" aria-label="Coordinate plane with the graph of f, the line y = x, and the graph of the inverse">
+      <defs><clipPath id="clip"><rect x="-5" y="-5" width="10" height="10"/></clipPath></defs>
+      <g id="grid" font-size=".32" fill="var(--muted)"></g>
+      <g clip-path="url(#clip)">
+        <line x1="-5" y1="5" x2="5" y2="-5" stroke="var(--mir)" stroke-width=".05" stroke-dasharray=".2 .14"/>
+        <line id="hl" stroke="var(--f)" stroke-width=".045" stroke-dasharray=".12 .1"/>
+        <line id="vl" stroke="var(--g)" stroke-width=".045" stroke-dasharray=".12 .1"/>
+        <path id="pf" fill="none" stroke="var(--f)" stroke-width=".09" stroke-linecap="round" stroke-linejoin="round"/>
+        <path id="pg" fill="none" stroke="var(--g)" stroke-width=".09" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="4.95" y="-5.13" font-size=".34" fill="var(--mir)" text-anchor="middle">y = x</text>
+      <g id="dots" font-size=".31" font-weight="600"></g>
+    </svg>
+    <div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button></div>
+  </div>
+
+  <div class="panel">
+    <div class="row tabs" role="tablist">
+      <button id="t1" role="tab" aria-selected="true" aria-controls="p1">Function</button>
+      <button id="t2" role="tab" aria-selected="false" aria-controls="p2">Points</button>
+    </div>
+
+    <div class="pane" id="p1" role="tabpanel" aria-labelledby="t1">
+      <div class="row"><label class="fx" for="fx"><i>f</i>(<i>x</i>) =</label>
+        <input id="fx" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="n1"></div>
+      <select id="ex" aria-label="Examples"></select>
+      <div class="row"><span class="label">from</span><input id="lo" type="text" placeholder="−∞" autocomplete="off" aria-label="Smallest input x (optional)">
+        <span class="label">to</span><input id="hi" type="text" placeholder="∞" autocomplete="off" aria-label="Largest input x (optional)"></div>
+      <div class="row"><button class="main w" id="play">▶ Build the inverse</button></div>
+      <input id="s" type="range" min="0" max="1000" value="0" aria-label="Move the point along the graph of f">
+      <div class="chip cf" id="c1"></div>
+      <div class="chip cg" id="c2"></div>
+      <div class="note" id="n1" aria-live="polite"></div>
+    </div>
+
+    <div class="pane" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+      <div class="note">Click on the grid to plot a point of <i>f</i>. Click a point again to remove it. Or type its coordinates:</div>
+      <form class="row" id="add"><input id="ax" type="text" placeholder="x" autocomplete="off" aria-label="x coordinate">
+        <input id="ay" type="text" placeholder="y" autocomplete="off" aria-label="y coordinate"><button class="main">Add</button></form>
+      <div class="list"><table><thead><tr><th class="cf">point of <i>f</i></th><th></th><th class="cg">point of <i>f</i><sup>−1</sup></th></tr></thead><tbody id="tb"></tbody></table></div>
+      <label class="ck"><input type="checkbox" id="show" checked> Show the inverse</label>
+      <label class="ck"><input type="checkbox" id="join"> Connect the points</label>
+      <div class="row"><button class="w" id="undo">Undo</button><button class="w" id="clear">Clear</button></div>
+      <div class="note" id="n2" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  // Dark mode: follow the PreTeXt page that embeds us (same origin), else the OS.
+  function syncTheme() {
+    let dark = false;
+    try { dark = window.parent.document.documentElement.classList.contains('dark-mode'); }
+    catch (e) { dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches; }
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  }
+  syncTheme();
+  try {
+    new MutationObserver(syncTheme).observe(window.parent.document.documentElement,
+      { attributes: true, attributeFilter: ['class'] });
+  } catch (e) {}
+
+  const $ = id => document.getElementById(id);
+  const set = (el, a) => { for (const k in a) el.setAttribute(k, a[k]); };
+  const num = v => String(+(Math.abs(v) < 5e-3 ? 0 : v).toFixed(2)).replace('-', '−');
+
+  // ------------------------------------------------------------------
+  // Reading a formula: compile("2x^3 - 1") returns a function of x, or throws a message for the student.
+  // ------------------------------------------------------------------
+  const FN = { sin: Math.sin, cos: Math.cos, tan: Math.tan, sec: t => 1 / Math.cos(t), csc: t => 1 / Math.sin(t), cot: t => 1 / Math.tan(t),
+    arcsin: Math.asin, arccos: Math.acos, arctan: Math.atan, asin: Math.asin, acos: Math.acos, atan: Math.atan,
+    sqrt: Math.sqrt, cbrt: Math.cbrt, abs: Math.abs, exp: Math.exp, ln: Math.log, log: Math.log10 };
+  const NAMES = Object.keys(FN).sort((a, b) => b.length - a.length);
+  function power(a, b) {
+    if (a < 0 && !Number.isInteger(b))            // real odd roots of negative numbers, for example (-8)^(1/3) = -2
+      for (const q of [3, 5, 7, 9]) {
+        const p = Math.round(b * q);
+        if (Math.abs(p - b * q) < 1e-12) return (p % 2 ? -1 : 1) * Math.pow(-a, b);
+      }
+    return Math.pow(a, b);
+  }
+  function compile(text) {
+    const s = text.toLowerCase().replace(/\s+/g, ' ').trim().replace(/^(f ?\( ?x ?\)|y) ?= ?/, '')
+      .replace(/[−–]/g, '-').replace(/[×·]/g, '*').replace(/÷/g, '/').replace(/²/g, '^2').replace(/³/g, '^3')
+      .replace(/π/g, 'pi').replace(/∛/g, 'cbrt').replace(/√/g, 'sqrt').replace(/\*\*/g, '^').replace(/\[/g, '(').replace(/\]/g, ')');
+    if (!s) throw 'Type a formula, for example x^3 + 1.';
+    const T = [];                                 // split into numbers, names, and symbols
+    for (let i = 0; i < s.length;) {
+      const r = s.slice(i), m = r.match(/^(\d+\.?\d*|\.\d+)/);
+      if (r[0] === ' ') { i++; continue; }
+      if (m) { T.push({ n: +m[0] }); i += m[0].length; continue; }
+      const name = NAMES.find(n => r.startsWith(n));
+      if (name) { T.push({ f: name }); i += name.length; continue; }
+      if (r.startsWith('pi')) { T.push({ n: Math.PI }); i += 2; continue; }
+      if (r[0] === 'e') { T.push({ n: Math.E }); i++; continue; }
+      if (r[0] === 'x') { T.push({ x: 1 }); i++; continue; }
+      if ('+-*/^()'.includes(r[0])) { T.push({ s: r[0] }); i++; continue; }
+      throw r[0] === '|' ? 'For absolute value, write abs(x).' : `I do not understand “${r[0]}”. Use the letter x for the variable.`;
+    }
+    let p = 0;
+    const is = c => T[p] && T[p].s === c;
+    function sum() {
+      let a = term();
+      while (is('+') || is('-')) { const plus = T[p++].s === '+', l = a, r = term(); a = plus ? x => l(x) + r(x) : x => l(x) - r(x); }
+      return a;
+    }
+    function term() {
+      let a = unary();
+      for (;;) {
+        const l = a;
+        if (is('*')) { p++; const r = unary(); a = x => l(x) * r(x); }
+        else if (is('/')) { p++; const r = unary(); a = x => l(x) / r(x); }
+        else if (T[p] && (T[p].n !== undefined || T[p].x || T[p].f || is('('))) { const r = pow(); a = x => l(x) * r(x); }   // 2x, 3(x+1)
+        else return a;
+      }
+    }
+    function unary() {
+      if (is('-')) { p++; const a = unary(); return x => -a(x); }
+      if (is('+')) { p++; return unary(); }
+      return pow();
+    }
+    function pow() {
+      const a = atom();
+      if (!is('^')) return a;
+      p++; const b = unary(); return x => power(a(x), b(x));      // the minus of -x^2 stays outside; 2^-x is allowed
+    }
+    function group() {
+      p++; const a = sum();
+      if (!is(')')) throw 'A parenthesis is not closed.';
+      p++; return a;
+    }
+    function atom() {
+      const t = T[p];
+      if (!t) throw 'The formula is not finished.';
+      if (t.n !== undefined) { p++; return () => t.n; }
+      if (t.x) { p++; return x => x; }
+      if (is('(')) return group();
+      if (t.f) {
+        p++;
+        if (!is('(')) throw `Use parentheses after ${t.f}: for example ${t.f}(x)` + (is('^') ? `, or (${t.f}(x))^2 for a power.` : '.');
+        const a = group(), g = FN[t.f]; return x => g(a(x));
+      }
+      throw t.s === ')' ? 'There is a parenthesis “)” without its partner.' : `Something is missing before “${t.s}”.`;
+    }
+    const f = sum();
+    if (p < T.length) throw 'There is a parenthesis “)” without its partner.';
+    return f;
+  }
+  function constant(id, none) {                   // the limits of the domain may be numbers such as -pi/2, or empty
+    const t = $(id).value.trim();
+    if (!t || /^[-−+]?(∞|inf(inity)?)$/i.test(t)) return none;
+    const g = compile(t), v = g(0);
+    if (!Number.isFinite(v) || g(1) !== v) throw 'The limits of the domain must be numbers, such as 0 or −pi/2.';
+    return v;
+  }
+
+  // ------------------------------------------------------------------
+  // The plane. W = half of the window; the drawing always uses -5..5.
+  // ------------------------------------------------------------------
+  const WINDOWS = [3, 5, 10, 20]; let wi = 1, W = 5, tab = 1;
+  const X = v => v * 5 / W;
+  function drawGrid() {
+    const st = W <= 5 ? 1 : W === 10 ? 2 : 5; let g = '';
+    for (let v = -W; v <= W + 1e-9; v += (W === 10 ? 1 : W === 20 ? 5 : 1)) g += `<path d="M${X(v)} -5V5M-5 ${X(v)}H5" stroke="var(--grid)" stroke-width=".028"/>`;
+    g += `<path d="M-5.15 0H5.15M0 -5.15V5.15" stroke="var(--axis)" stroke-width=".05"/>`;
+    for (let v = -W; v <= W; v += 1) if (v && v % st === 0 && Math.abs(v) < W) g += `<text x="${X(v)}" y=".4" text-anchor="middle">${num(v)}</text>
+      <text x="-.14" y="${-X(v) + .11}" text-anchor="end">${num(v)}</text>`;
+    g += `<text x="5.35" y=".1" font-style="italic" text-anchor="middle">x</text><text x="0" y="-5.26" font-style="italic" text-anchor="middle">y</text>`;
+    $('grid').innerHTML = g;
+  }
+  const dot = (x, y, c, r = .13, ring) => `<circle cx="${X(x)}" cy="${-X(y)}" r="${r}" fill="var(--${c})"${ring ? ' stroke="var(--gold)" stroke-width=".07"' : ''}/>`;
+  const link = (a, b) => `<line x1="${X(a)}" y1="${-X(b)}" x2="${X(b)}" y2="${-X(a)}" stroke="var(--muted)" stroke-width=".04" stroke-dasharray=".07 .09"/>`;
+  const inside = (...v) => v.every(t => Math.abs(t) <= W + 1e-9);
+
+  // ------------------------------------------------------------------
+  // Tab 1: a function
+  // ------------------------------------------------------------------
+  const EX = [['x^3/8', '', ''], ['2x - 3', '', ''], ['sqrt(x + 2)', '', ''], ['e^x', '', ''], ['(x - 4)/(x + 3)', '', ''],
+    ['x^2', '', ''], ['x^2', '0', ''], ['sin(x)', '', ''], ['sin(x)', '-pi/2', 'pi/2'], ['tan(x)', '-pi/2', 'pi/2']];
+  const showEx = ([f, a, b]) => f + (a && b ? `,  from ${a} to ${b}` : a ? `,  x ≥ ${a}` : '');
+  $('ex').innerHTML = '<option value="">Examples…</option>' + EX.map((e, i) => `<option value="${i}">${showEx(e)}</option>`).join('');
+
+  let f = null, lo = -Infinity, hi = Infinity, S = [], vis = null, wit = null, cur = 0, raf = 0;
+  // S = list of continuous pieces, each a list of [x, f(x)], over the inputs in the window
+  function sample() {
+    const a = Math.max(-W, lo), b = Math.min(W, hi), N = 2400; S = []; vis = null; wit = null;
+    if (!(a < b)) return;
+    const val = x => { const y = f(x); return Number.isFinite(y) && Math.abs(y) < 1e7 ? y : NaN; };
+    let piece = null, px = NaN, py = NaN;
+    const edge = (g, n) => { for (let i = 0; i < 45; i++) { const m = (g + n) / 2; if (isNaN(val(m))) n = m; else g = m; } return g; };   // last input where f is defined
+    for (let i = 0; i <= N; i++) {
+      const x = i === N ? b : a + (b - a) * i / N, y = val(x);
+      if (isNaN(y)) { if (piece) { const e = edge(px, x); if (e !== px) piece.push([e, val(e)]); piece = null; } }
+      else {
+        if (piece && Math.abs(y - py) > .5) {     // steep, or a jump? cut the step in half again and again
+          let l = px, r = x, yl = py, yr = y, undef = false;
+          for (let k = 0; k < 40 && Math.abs(yr - yl) > .25; k++) {
+            const m = (l + r) / 2, ym = val(m);
+            if (isNaN(ym)) { undef = true; break; }
+            if (Math.abs(ym - yl) > Math.abs(yr - ym)) { r = m; yr = ym; } else { l = m; yl = ym; }
+          }
+          if (undef || Math.abs(yr - yl) > .25) piece = null;
+        }
+        if (!piece) {
+          piece = []; S.push(piece);
+          if (i && isNaN(py)) { const e = edge(x, px); if (e !== x) piece.push([e, val(e)]); }
+        }
+        piece.push([x, y]);
+      }
+      px = x; py = y;
+    }
+    for (const P of S) for (const [x, y] of P) if (Math.abs(y) <= W) vis = vis ? [vis[0], x] : [x, x];
+    wit = sharedOutput();
+  }
+  function rootsAt(c) {                           // inputs with f(x) = c, in the window
+    const R = [];
+    for (const P of S) for (let i = 0; i < P.length; i++) {
+      const [x, y] = P[i];
+      if (y === c) R.push(x);
+      else if (i && (P[i - 1][1] - c) * (y - c) < 0) {
+        let l = P[i - 1][0], r = x; const sl = Math.sign(P[i - 1][1] - c);
+        for (let k = 0; k < 50; k++) { const m = (l + r) / 2; if (Math.sign(f(m) - c) === sl) l = m; else r = m; }
+        R.push((l + r) / 2);
+      }
+    }
+    return R.filter((x, i) => !i || x - R[i - 1] > 1e-6);
+  }
+  function sharedOutput() {                       // a horizontal line that crosses the visible graph more than once, or null
+    for (const P of S) for (let i = 40, n = 0; i < P.length; i++) {    // flat pieces
+      n = P[i][1] === P[i - 1][1] ? n + 1 : 0;
+      if (n > 40 && Math.abs(P[i][1]) <= W) return { c: P[i][1], flat: true };
+    }
+    const lv = [0]; for (let v = 1; v < W; v++) lv.push(v, -v);
+    for (let v = .5; v < W; v++) lv.push(v, -v);
+    for (let k = 1; k < 200; k++) lv.push(-W + 2 * W * k / 200 + .00137);
+    // choose the clearest line: whole-number inputs, crossings that are far apart, and none of them on the line y = x
+    let best = null, top = -1;
+    for (const c of lv) {
+      const r = rootsAt(c); if (r.length < 2) continue;
+      const apart = Math.min(...r.slice(1).map((x, i) => x - r[i])) > W / 25;
+      const q = (apart ? 4 : 0) + (r.every(x => Math.abs(x - c) > .05) ? 2 : 0) + (r.every(x => Math.abs(x - Math.round(x)) < 1e-6) ? 1 : 0);
+      if (q > top) { top = q; best = { c, r }; }
+      if (q === 7) break;
+    }
+    return best;
+  }
+  const path = (upTo, flip) => S.map(P => {
+    let d = '';
+    for (const [x, y] of P) { if (x > upTo + 1e-12) break; const u = X(flip ? y : x), v = -X(flip ? x : y); if (Math.abs(y) < 60 * W) d += (d ? 'L' : 'M') + u.toFixed(3) + ' ' + v.toFixed(3); }
+    return d;
+  }).join('');
+
+  function read(keep) {                           // read the boxes
+    stop(); const n = $('n1');
+    for (const id of ['fx', 'lo', 'hi']) $(id).removeAttribute('aria-invalid');
+    let at = 'fx';
+    try {
+      const g = compile($('fx').value); at = 'lo'; const a = constant('lo', -Infinity); at = 'hi'; const b = constant('hi', Infinity);
+      if (a >= b) throw 'The first limit must be smaller than the second one.';
+      f = g; lo = a; hi = b;
+    } catch (e) { if (typeof e !== 'string') throw e; f = null; S = []; vis = null; wit = null; $(at).setAttribute('aria-invalid', 'true'); draw1(e); return; }
+    sample(); if (!keep || !vis) cur = 0; draw1();
+  }
+  function draw1(error) {
+    const t = cur / 1000, x = vis ? vis[0] + (vis[1] - vis[0]) * t : 0, y = f ? f(x) : NaN, done = cur >= 1000, n = $('n1');
+    $('pf').setAttribute('d', path(Infinity, false));
+    $('pg').setAttribute('d', cur > 0 ? path(done ? Infinity : x, true) : '');
+    $('pg').setAttribute('stroke-dasharray', wit ? '.22 .16' : 'none');
+    const bad = done && wit;
+    $('hl').style.display = $('vl').style.display = bad ? '' : 'none';
+    let d = '';
+    if (bad) {
+      set($('hl'), { x1: -5, x2: 5, y1: -X(wit.c), y2: -X(wit.c) }); set($('vl'), { y1: -5, y2: 5, x1: X(wit.c), x2: X(wit.c) });
+      if (!wit.flat) for (const r of wit.r) d += dot(r, wit.c, 'f') + dot(wit.c, r, 'g');
+    } else if (vis && inside(x, y)) d = link(x, y) + (cur > 0 ? dot(y, x, 'g', .15) : '') + dot(x, y, 'f', .15, true);
+    $('dots').innerHTML = d; $('s').value = cur; $('s').disabled = $('play').disabled = !vis;
+    $('s').setAttribute('aria-valuetext', `x = ${num(x)}, f of x ${Number.isFinite(y) ? '= ' + num(y) : 'undefined'}`);
+    const ok = vis && Number.isFinite(y);
+    $('c1').innerHTML = !vis ? '—' : ok ? `<i>f</i>(${num(x)}) ≈ ${num(y)} → (${num(x)}, ${num(y)})` : `<i>f</i>(${num(x)}) is undefined`;
+    $('c2').innerHTML = ok ? `switch: (${num(y)}, ${num(x)})` : '—';
+    $('play').textContent = raf ? '❚❚ Pause' : done ? '↺ Build it again' : '▶ Build the inverse';
+    n.className = 'note' + (error || bad ? ' bad' : '');
+    if (error) n.textContent = error;
+    else if (!vis) n.textContent = 'No part of the graph is in this window. Zoom out, or change the function or the limits.';
+    else if (bad) n.innerHTML = `<i>f</i> is not one-to-one: the line <i>y</i> = ${num(wit.c)} meets its graph ` +
+      (wit.flat ? 'at infinitely many points' : wit.r.length > 4 ? 'many times' : `at <i>x</i> ≈ ${wit.r.map(num).join(', ')}`) +
+      '. The dashed curve is not a function. Try limits “from” and “to” to keep only one piece.';
+    else if (done) n.innerHTML = 'In this window <i>f</i> passes the horizontal line test, so the red curve is the graph of <i>f</i><sup>−1</sup>. We did not need its formula!';
+    else n.innerHTML = 'Each point (<i>a</i>, <i>b</i>) of <i>f</i> goes to (<i>b</i>, <i>a</i>). Press the button or move the slider to draw them all.';
+  }
+  function stop() { cancelAnimationFrame(raf); raf = 0; }
+  $('play').addEventListener('click', () => {
+    if (raf) { stop(); return draw1(); }
+    if (cur >= 1000) cur = 0;
+    const s0 = performance.now(), from = cur;
+    raf = requestAnimationFrame(function step(now) {
+      cur = Math.min(1000, from + Math.max(0, now - s0) / 5); raf = cur < 1000 ? requestAnimationFrame(step) : 0; draw1();
+    });
+    draw1();
+  });
+  $('s').addEventListener('input', () => { stop(); cur = +$('s').value; draw1(); });
+  for (const id of ['fx', 'lo', 'hi']) $(id).addEventListener('input', () => { $('ex').value = ''; read(); });
+  $('ex').addEventListener('change', () => {
+    const e = EX[$('ex').value]; if (!e) return;
+    $('fx').value = e[0]; $('lo').value = e[1]; $('hi').value = e[2]; read();
+  });
+
+  // ------------------------------------------------------------------
+  // Tab 2: points
+  // ------------------------------------------------------------------
+  let pts = [[-4, -1], [-2, 1], [1, 2], [3, 5]];
+  function draw2(msg) {
+    const show = $('show').checked, join = $('join').checked, P = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    $('hl').style.display = $('vl').style.display = 'none';
+    const line = flip => join ? P.map(([a, b], i) => (i ? 'L' : 'M') + (flip ? `${X(b)} ${-X(a)}` : `${X(a)} ${-X(b)}`)).join('') : '';
+    $('pf').setAttribute('d', line(false)); $('pg').setAttribute('d', show ? line(true) : ''); $('pg').setAttribute('stroke-dasharray', 'none');
+    const tag = (a, b, c) => inside(a, b) ? `<text x="${X(a) + (a > W * .7 ? -.2 : .2)}" y="${-X(b) - .2}" text-anchor="${a > W * .7 ? 'end' : 'start'}" fill="var(--${c})" stroke="var(--bg)" stroke-width=".09" paint-order="stroke">(${num(a)}, ${num(b)})</text>` : '';
+    const at = (a, b, c) => inside(a, b) ? dot(a, b, c, .15) : '';
+    $('dots').innerHTML = (show ? P.map(([a, b]) => (inside(a, b) ? link(a, b) : '')).join('') + P.map(([a, b]) => at(b, a, 'g')).join('') : '')
+      + P.map(([a, b]) => at(a, b, 'f')).join('') + (P.length < 9 ? P.map(([a, b]) => tag(a, b, 'f') + (show && a !== b ? tag(b, a, 'g') : '')).join('') : '');
+    $('tb').innerHTML = P.length ? P.map(([a, b]) => `<tr><td class="cf">(${num(a)}, ${num(b)})</td><td>→</td><td class="cg">${show ? `(${num(b)}, ${num(a)})` : '?'}</td></tr>`).join('')
+      : '<tr><td colspan="3">no points yet</td></tr>';
+    const n = $('n2'); let bad = msg, h = null;
+    if (!bad) for (let i = 0; i < P.length && !h; i++) for (let j = i + 1; j < P.length; j++) {
+      const [a, b] = P[i], [c, d] = P[j];
+      if (a === c) { h = `These points are not a function: the input ${num(a)} has two outputs, ${num(b)} and ${num(d)}.`; break; }
+      if (b === d) { h = `Not one-to-one: the inputs ${num(a)} and ${num(c)} share the output ${num(b)}. The flipped points are not a function, so there is no inverse.`; break; }
+    }
+    n.className = 'note' + (bad || h ? ' bad' : '');
+    n.textContent = bad || h || (P.length > 1 ? 'All the inputs and all the outputs are different, so the flipped points give the inverse.' : 'Plot a few points and watch where their mirror images go.');
+    $('undo').disabled = $('clear').disabled = !pts.length;
+  }
+  function toggle(a, b) { const i = pts.findIndex(p => p[0] === a && p[1] === b); if (i >= 0) pts.splice(i, 1); else pts.push([a, b]); draw2(); }
+  $('add').addEventListener('submit', e => {
+    e.preventDefault();
+    try {
+      const v = ['ax', 'ay'].map(id => { if (!$(id).value.trim()) throw 0; const g = compile($(id).value), t = g(0); if (!Number.isFinite(t) || g(1) !== t) throw 0; return +t.toFixed(6); });
+      if (!pts.some(p => p[0] === v[0] && p[1] === v[1])) pts.push(v);
+      $('ax').value = $('ay').value = ''; $('ax').focus();
+      draw2(inside(...v) ? undefined : 'The point was added, but it is outside this window. Zoom out to see it.');
+    } catch (err) { draw2('Type a number in both boxes, for example 2 and −1.'); }
+  });
+  $('undo').addEventListener('click', () => { pts.pop(); draw2(); });
+  $('clear').addEventListener('click', () => { pts = []; draw2(); });
+  $('show').addEventListener('change', () => draw2()); $('join').addEventListener('change', () => draw2());
+
+  // ------------------------------------------------------------------
+  // Both tabs: the pointer, the zoom, and the tabs
+  // ------------------------------------------------------------------
+  const svg = $('svg'); let down = false;
+  const plane = e => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); return [p.x * W / 5, -p.y * W / 5]; };
+  function drag(e) {                              // function tab: go to the point of the graph closest to the pointer
+    if (!vis) return; const [px, py] = plane(e); let best = Infinity, bx = 0;
+    for (const P of S) for (const [x, y] of P) if (Math.abs(y) <= W) { const d = (x - px) ** 2 + (y - py) ** 2; if (d < best) { best = d; bx = x; } }
+    stop(); cur = vis[1] > vis[0] ? Math.min(999, Math.max(1, (bx - vis[0]) / (vis[1] - vis[0]) * 1000)) : 0; draw1();
+  }
+  svg.addEventListener('pointerdown', e => {
+    if (tab === 1) { down = true; svg.setPointerCapture(e.pointerId); return drag(e); }
+    const [x, y] = plane(e), q = W <= 5 ? .5 : 1;
+    const hit = pts.find(p => Math.hypot(p[0] - x, p[1] - y) < .28 * W / 5);
+    if (hit) return toggle(...hit);
+    const a = Math.round(x / q) * q + 0, b = Math.round(y / q) * q + 0; if (inside(a, b)) toggle(a, b);
+  });
+  svg.addEventListener('pointermove', e => { if (down) drag(e); });
+  for (const ev of ['pointerup', 'pointercancel']) svg.addEventListener(ev, () => { down = false; });
+  function zoom(d) {
+    wi = Math.min(WINDOWS.length - 1, Math.max(0, wi + d)); W = WINDOWS[wi];
+    $('zi').disabled = wi === 0; $('zo').disabled = wi === WINDOWS.length - 1; drawGrid();
+    if (f) { stop(); sample(); if (!vis) cur = 0; }
+    if (tab === 1) { if (f) draw1(); else read(); } else draw2();
+  }
+  $('zi').addEventListener('click', () => zoom(-1)); $('zo').addEventListener('click', () => zoom(1));
+  function choose(t) {
+    stop(); tab = t; $('p1').hidden = t !== 1; $('p2').hidden = t !== 2;
+    $('t1').setAttribute('aria-selected', t === 1); $('t2').setAttribute('aria-selected', t === 2);
+    if (t === 1) read(true); else draw2();
+  }
+  $('t1').addEventListener('click', () => choose(1)); $('t2').addEventListener('click', () => choose(2));
+  drawGrid(); $('fx').value = EX[0][0]; read();
+})();
+</script>
+</body>
+</html>

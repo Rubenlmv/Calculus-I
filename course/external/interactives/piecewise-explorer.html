@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piecewise functions: which rule?</title>
+<!--
+  Interactive for Calculus I, Section 1.2 (Basic Classes of Functions: piecewise functions).
+  Self-contained: no libraries, no network. Embedded with
+  <interactive iframe="interactives/piecewise-explorer.html"> in section1-2.ptx.
+  To add a function, add an entry to F: each piece has its interval (lo, hi, and whether each end is included),
+  its formula f, the formula as text t, the substitution w, and the condition c.
+-->
+<style>
+  :root {
+    --bg: #ffffff; --panel: #f7f9fc; --ink: #071b35; --muted: #42536b;
+    --line: #d7e0eb; --grid: #e8edf3; --axis: #7f8ea1;
+    --f: #187E87; --g: #B63F4C; --h: #B76D16; --gold: #ffda00;
+    --btn: #071b35; --btn-ink: #ffffff; --chip: #eef2f7;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b1422; --panel: #13213a; --ink: #e6ebf2; --muted: #a9b6c8;
+    --line: #24375a; --grid: #182843; --axis: #5f7190;
+    --f: #4fc3cc; --g: #f07c8a; --h: #f0b45a;
+    --btn: #ffda00; --btn-ink: #071b35; --chip: #16253d;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+    font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); height: 100%; min-height: 0; }
+  .stage { position: relative; min-width: 0; min-height: 0; }
+  svg { width: 100%; height: 100%; display: block; user-select: none; }
+  .panel { background: var(--panel); border-left: 1px solid var(--line); padding: 10px 12px;
+    display: flex; flex-direction: column; gap: 9px; overflow-y: auto; font-size: 13.5px; }
+  .pane { display: flex; flex-direction: column; gap: 9px; }
+  .row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .label { font-size: 12.5px; color: var(--muted); }
+  button, select { font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid var(--line);
+    border-radius: 9px; padding: 6px 10px; background: var(--bg); color: var(--ink); }
+  select { width: 100%; font-weight: 400; }
+  button[aria-pressed="true"], button[aria-selected="true"], .main { background: var(--btn); color: var(--btn-ink); border-color: var(--btn); }
+  .grow > button { flex: 1; }
+  input[type=range] { width: 100%; height: 20px; margin: 0; accent-color: var(--g); }
+  :is(button, input, select, [tabindex]):focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; }
+  .eqn { font-family: Cambria, "Times New Roman", serif; font-size: 17px; }
+  .note { font-size: 12.8px; line-height: 1.45; color: var(--muted); }
+  .good { color: var(--f); font-weight: 600; } .bad { color: var(--g); font-weight: 600; }
+  label.ck { display: flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; }
+  svg { touch-action: none; cursor: ew-resize; }
+  .rules { display: flex; flex-direction: column; gap: 5px; }
+  .rule { display: flex; justify-content: space-between; gap: 8px; border: 2px solid var(--line); border-radius: 9px; padding: 6px 9px;
+    font-family: Cambria, "Times New Roman", serif; font-size: 16px; opacity: .5; }
+  .rule.on { opacity: 1; border-color: var(--c); background: var(--chip); }
+  .rule span:first-child { color: var(--c); font-weight: 700; }
+  .work { background: var(--chip); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; font-family: Cambria, "Times New Roman", serif; font-size: 16px; line-height: 1.5; }
+  @media (max-width: 560px) {
+    .wrap { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+    .panel { border-left: 0; border-top: 1px solid var(--line); padding: 7px 9px; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stage">
+    <svg id="svg" viewBox="-11 -11 22 22" role="img" aria-label="Graph of the piecewise function">
+      <defs><clipPath id="clip"><rect x="-10" y="-10" width="20" height="20"/></clipPath></defs>
+      <g id="grid" font-size=".6" fill="var(--muted)"></g>
+      <g id="curves" clip-path="url(#clip)" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
+      <g id="dots"></g><g id="pt"></g>
+    </svg>
+  </div>
+  <div class="panel">
+    <select id="pick" aria-label="Choose a function"></select>
+    <div class="rules" id="rules"></div>
+    <label class="label" for="x">Input <i>x</i>: drag the slider or the graph</label>
+    <input type="range" id="x" min="-10" max="10" step=".5" value="-1">
+    <div class="work" id="work" aria-live="polite"></div>
+    <label class="ck"><input type="checkbox" id="all"> Show the unused parts</label>
+    <div class="note" id="note"></div>
+  </div>
+</div>
+<script>
+(function () {
+  // Dark mode: follow the PreTeXt page that embeds us (same origin), else the OS.
+  function syncTheme() {
+    let dark = false;
+    try { dark = window.parent.document.documentElement.classList.contains('dark-mode'); }
+    catch (e) { dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches; }
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  }
+  syncTheme();
+  try {
+    new MutationObserver(syncTheme).observe(window.parent.document.documentElement,
+      { attributes: true, attributeFilter: ['class'] });
+  } catch (e) {}
+  const $ = id => document.getElementById(id);
+  const I = Infinity, m = v => String(+v.toFixed(2)).replace('-', '−'), p = v => v < 0 ? `(${m(v)})` : m(v), X = '<i>x</i>', S = '<sup>2</sup>';
+  const F = [
+    { b: 0, P: [
+      { lo: -I, hi: 0, f: x => x * x + 1, t: `${X}${S} + 1`, w: x => `(${m(x)})${S} + 1`, c: '&lt; 0' },
+      { lo: 0, hi: I, l: 1, f: x => x - 1, t: `${X} − 1`, w: x => `${m(x)} − 1`, c: '≥ 0' }] },
+    { b: 3, P: [
+      { lo: -I, hi: 3, f: () => -2, t: '−2', w: () => '', c: '&lt; 3' },
+      { lo: 3, hi: I, l: 1, f: x => x - 1, t: `${X} − 1`, w: x => `${m(x)} − 1`, c: '≥ 3' }] },
+    { b: -4, P: [
+      { lo: -I, hi: -4, f: x => -x - 1, t: `−${X} − 1`, w: x => `−(${m(x)}) − 1`, c: '&lt; −4' },
+      { lo: -4, hi: I, l: 1, f: x => x + 1, t: `${X} + 1`, w: x => `${m(x)} + 1`, c: '≥ −4' }] },
+    { b: 2, P: [
+      { lo: -I, hi: 2, h: 1, f: x => -x - 4, t: `−${X} − 4`, w: x => `−${p(x)} − 4`, c: '≤ 2' },
+      { lo: 2, hi: I, f: x => 2 * x + 3, t: `2${X} + 3`, w: x => `2(${m(x)}) + 3`, c: '&gt; 2' }] },
+    { b: 0, P: [
+      { lo: -I, hi: 0, f: x => -x, t: `−${X}`, w: x => `−(${m(x)})`, c: '&lt; 0' },
+      { lo: 0, hi: I, l: 1, f: x => x, t: X, w: () => '', c: '≥ 0' }], note: 'This is the absolute value function |x|. Here the two pieces meet, so there is no jump.' }
+  ];
+  const COL = ['f', 'g'], names = ['x² + 1 and x − 1', '−2 and x − 1', '−x − 1 and x + 1', '−x − 4 and 2x + 3', '−x and x (absolute value)'];
+  $('pick').innerHTML = names.map((t, i) => `<option value="${i}">${t}</option>`).join('');
+  let g = '';
+  for (let v = -10; v <= 10; v++) g += `<path d="M${v} -10V10M-10 ${v}H10" stroke="var(--grid)" stroke-width=".035"/>`;
+  g += '<path d="M-10.4 0H10.4M0 -10.4V10.4" stroke="var(--axis)" stroke-width=".06"/>';
+  for (let v = -8; v <= 8; v += 2) if (v) g += `<text x="${v}" y=".8" text-anchor="middle">${m(v)}</text><text x="-.25" y="${-v + .2}" text-anchor="end">${m(v)}</text>`;
+  g += '<text x="10.45" y=".7" font-style="italic">x</text><text x=".3" y="-10.3" font-style="italic">y</text>';
+  $('grid').innerHTML = g;
+
+  let k = 0;
+  const path = (f, a, b) => { let d = ''; for (let i = 0; i <= 160; i++) { const x = a + (b - a) * i / 160, y = Math.max(-60, Math.min(60, f(x))); d += (i ? 'L' : 'M') + x.toFixed(3) + ' ' + (-y).toFixed(3); } return d; };
+  function draw() {
+    const { P, note } = F[k], x = +$('x').value, all = $('all').checked;
+    const at = P.findIndex(q => (x > q.lo || (q.l && x === q.lo)) && (x < q.hi || (q.h && x === q.hi))), q = P[at], y = q.f(x);
+    $('curves').innerHTML = P.map((r, i) => (all ? `<path d="${path(r.f, -10, 10)}" stroke="var(--${COL[i]})" stroke-width=".1" stroke-dasharray=".2 .22" opacity=".6"/>` : '') +
+      `<path d="${path(r.f, Math.max(-10, r.lo), Math.min(10, r.hi))}" stroke="var(--${COL[i]})" stroke-width=".2"/>`).join('');
+    const E = [];
+    P.forEach((r, i) => { for (const [e, inc] of [[r.lo, r.l], [r.hi, r.h]]) if (Number.isFinite(e)) E.push([e, r.f(e), !!inc, COL[i]]); });
+    const meet = E.length === 2 && E[0][1] === E[1][1];
+    $('dots').innerHTML = E.filter(e => Math.abs(e[1]) <= 10 && !(meet && !e[2])).sort((a, b) => a[2] - b[2]).map(e =>
+      `<circle cx="${e[0]}" cy="${-e[1]}" r=".26" fill="${e[2] ? `var(--${e[3]})` : 'var(--bg)'}" stroke="var(--${e[3]})" stroke-width=".12"/>`).join('');
+    const c = `var(--${COL[at]})`, seen = Math.abs(y) <= 10;
+    $('pt').innerHTML = `<line x1="${x}" x2="${x}" y1="0" y2="${-Math.max(-10, Math.min(10, y))}" stroke="${c}" stroke-width=".1" stroke-dasharray=".16 .14"/>
+      <circle cx="${x}" cy="0" r=".27" fill="var(--ink)"/>` + (seen ? `<circle cx="${x}" cy="${-y}" r=".33" fill="${c}" stroke="var(--gold)" stroke-width=".11"/>` : '');
+    $('rules').innerHTML = P.map((r, i) => `<div class="rule${i === at ? ' on' : ''}" style="--c:var(--${COL[i]})"><span>${r.t}</span><span>if ${X} ${r.c}</span></div>`).join('');
+    const w = q.w(x);
+    $('work').innerHTML = `${m(x)} ${q.c} is true, so use <b style="color:${c}">${q.t}</b>:<br><i>f</i>(${m(x)}) = ${w ? w + ' = ' : ''}<b>${m(y)}</b>`;
+    $('note').textContent = (x === F[k].b ? 'At the point where the rule changes, look at the inequality signs: only one of them includes this number. ' : '') + (seen ? '' : 'This point is outside the window. ') + (note || '');
+    $('x').setAttribute('aria-valuetext', `x = ${m(x)}, f of x = ${m(y)}`);
+    $('svg').setAttribute('aria-label', `Graph of the piecewise function. At x = ${m(x)} the output is ${m(y)}.`);
+  }
+  $('pick').addEventListener('change', () => { k = +$('pick').value; draw(); });
+  $('x').addEventListener('input', draw); $('all').addEventListener('change', draw);
+  const svg = $('svg'); let down = false;
+  const drag = e => { const t = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); $('x').value = Math.max(-10, Math.min(10, Math.round(t.x * 2) / 2)); draw(); };
+  svg.addEventListener('pointerdown', e => { down = true; svg.setPointerCapture(e.pointerId); drag(e); });
+  svg.addEventListener('pointermove', e => { if (down) drag(e); });
+  for (const t of ['pointerup', 'pointercancel']) svg.addEventListener(t, () => { down = false; });
+  draw();
+})();
+</script>
+</body>
+</html>

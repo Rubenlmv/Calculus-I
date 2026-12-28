@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From the unit circle to the graph</title>
+<!--
+  Interactive for Calculus I, Section 1.3 (Trigonometric Functions: graphs of sine, cosine, tangent).
+  Self-contained: no libraries, no network. Embedded with
+  <interactive iframe="interactives/circle-to-graph.html"> in section1-3.ptx.
+  Colors: sine = rose, cosine = gold, tangent = teal.
+-->
+<style>
+  :root {
+    --bg: #ffffff; --panel: #f7f9fc; --ink: #071b35; --muted: #42536b;
+    --line: #d7e0eb; --axis: #9aa8ba; --sin: #B63F4C; --cos: #B76D16; --tan: #187E87; --gold: #ffda00;
+    --btn: #071b35; --btn-ink: #ffffff;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b1422; --panel: #13213a; --ink: #e6ebf2; --muted: #a9b6c8;
+    --line: #24375a; --axis: #4b5d7a; --sin: #f07c8a; --cos: #f0b45a; --tan: #4fc3cc;
+    --btn: #ffda00; --btn-ink: #071b35;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+    font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .wrap { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; }
+  .stage { min-height: 0; }
+  svg { width: 100%; height: 100%; display: block; user-select: none; }
+  .panel { background: var(--panel); border-top: 1px solid var(--line); padding: 10px 16px;
+    display: grid; gap: 8px; font-size: 14px; }
+  .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  button { font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid var(--line);
+    border-radius: 10px; padding: 6px 14px; background: transparent; color: var(--ink); }
+  button[aria-pressed="true"], #play { background: var(--btn); color: var(--btn-ink); border-color: var(--btn); }
+  #play { min-width: 84px; }
+  input[type=range] { flex: 1; min-width: 100px; accent-color: var(--tan); height: 24px; }
+  button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .read { font-family: Georgia, "Times New Roman", serif; font-size: 17px; margin-left: auto; }
+  .note { font-size: 13px; color: var(--muted); }
+  @media (max-width: 560px) {
+    .panel { padding: 5px 8px; gap: 3px; } .note { display: none; }
+    button { padding: 3px 9px; font-size: 12px; } #play { min-width: 62px; }
+    .read { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stage">
+    <svg id="svg" viewBox="-1.4 -2.15 7.7 4.3" role="img" aria-label="Unit circle on the left and the matching graph on the right">
+      <defs><clipPath id="clip"><rect x="-1.4" y="-2" width="7.7" height="4"/></clipPath></defs>
+      <!-- circle -->
+      <line x1="-1.25" y1="0" x2="1.3" y2="0" stroke="var(--axis)" stroke-width=".014"/>
+      <line x1="0" y1="-1.3" x2="0" y2="1.3" stroke="var(--axis)" stroke-width=".014"/>
+      <circle r="1" fill="none" stroke="var(--axis)" stroke-width=".022"/>
+      <line id="tl" x1="1" x2="1" y1="-2" y2="2" stroke="var(--tan)" stroke-width=".012" stroke-dasharray=".06 .05"/>
+      <!-- graph -->
+      <g id="grid" font-size=".17" fill="var(--muted)" text-anchor="middle"></g>
+      <g clip-path="url(#clip)">
+        <path id="ghost" fill="none" stroke-width=".02" opacity=".35"/>
+        <path id="curve" fill="none" stroke-width=".05" stroke-linecap="round" stroke-linejoin="round"/>
+        <line id="ext" x1="0" y1="0" stroke="var(--muted)" stroke-width=".014" stroke-dasharray=".05 .04"/>
+        <line id="link" stroke="var(--muted)" stroke-width=".012" stroke-dasharray=".05 .04"/>
+        <line id="seg" stroke-width=".055" stroke-linecap="round"/>
+        <line id="bar" stroke-width=".055" stroke-linecap="round"/>
+      </g>
+      <path id="arc" fill="none" stroke="var(--ink)" stroke-width=".02"/>
+      <line id="ray" x1="0" y1="0" stroke="var(--ink)" stroke-width=".026"/>
+      <circle id="pc" r=".065" fill="var(--ink)"/>
+      <circle id="pg" r=".075" stroke="var(--gold)" stroke-width=".03"/>
+    </svg>
+  </div>
+  <div class="panel">
+    <div class="row">
+      <button data-f="sin" aria-pressed="true">sine</button>
+      <button data-f="cos" aria-pressed="false">cosine</button>
+      <button data-f="tan" aria-pressed="false">tangent</button>
+      <span class="read" id="read"></span>
+    </div>
+    <div class="row">
+      <button id="play">▶ Play</button>
+      <input id="ang" type="range" min="0" max="360" step="1" value="50" aria-label="Angle, from 0 to 2 pi">
+    </div>
+    <div class="note" id="note"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  // Dark mode: follow the PreTeXt page that embeds us (same origin), else the OS.
+  function syncTheme() {
+    let dark = false;
+    try { dark = window.parent.document.documentElement.classList.contains('dark-mode'); }
+    catch (e) { dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches; }
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  }
+  syncTheme();
+  try {
+    new MutationObserver(syncTheme).observe(window.parent.document.documentElement,
+      { attributes: true, attributeFilter: ['class'] });
+  } catch (e) {}
+
+  const $ = id => document.getElementById(id);
+  const set = (el, a) => { for (const k in a) el.setAttribute(k, a[k]); };
+  const X0 = 1.85, SX = 4.1 / 360;            // the graph starts at X0; SX = length of one degree
+  const F = { sin: Math.sin, cos: Math.cos, tan: Math.tan };
+  const NOTE = {
+    sin: 'The rose length is the HEIGHT of the point on the circle. That same height is the value of the graph.',
+    cos: 'The gold length is the HORIZONTAL distance of the point (negative to the left). On the graph we draw it as a height.',
+    tan: 'Extend the ray until it meets the dashed line x = 1. The height there is tan x. At π/2 and 3π/2 the ray is vertical and never meets it: tangent is undefined.'
+  };
+  let f = 'sin', deg = 50, raf = 0;
+  const undef = d => f === 'tan' && d % 180 === 90;
+
+  let g = `<line x1="${X0}" y1="0" x2="6.2" y2="0" stroke="var(--axis)" stroke-width=".014"/>
+           <line x1="${X0}" y1="-1.9" x2="${X0}" y2="1.9" stroke="var(--axis)" stroke-width=".014"/>`;
+  for (const y of [-1, 1]) g += `<line x1="${X0}" x2="6.1" y1="${-y}" y2="${-y}" stroke="var(--line)" stroke-width=".014"/>
+           <text x="${X0 - .16}" y="${-y + .06}">${y === 1 ? '1' : '−1'}</text>`;
+  [['π/2', 90], ['π', 180], ['3π/2', 270], ['2π', 360]].forEach(([t, d]) => {
+    const x = X0 + d * SX;
+    g += `<line x1="${x}" x2="${x}" y1="-.05" y2=".05" stroke="var(--axis)" stroke-width=".014"/><text x="${x}" y=".27">${t}</text>`;
+  });
+  g += `<text x="6.2" y="-.1" font-style="italic">x</text>`;
+  g += [90, 270].map(d => `<line class="asy" x1="${X0 + d * SX}" x2="${X0 + d * SX}" y1="-2" y2="2" stroke="var(--muted)" stroke-width=".014" stroke-dasharray=".08 .06"/>`).join('');
+  $('grid').innerHTML = g;
+
+  function path(to) {
+    let d = '', pen = false;
+    for (let a = 0; a <= to; a++) {
+      const y = undef(a) ? NaN : F[f](a * Math.PI / 180);
+      if (!(Math.abs(y) < 8)) { pen = false; continue; }
+      d += (pen ? 'L' : 'M') + (X0 + a * SX).toFixed(3) + ' ' + (-y).toFixed(3); pen = true;
+    }
+    return d;
+  }
+  const dec = v => (Math.abs(v) < 5e-4 ? 0 : v).toFixed(2).replace('-', '−');
+  function draw() {
+    const t = deg * Math.PI / 180, c = Math.cos(t), s = Math.sin(t), v = F[f](t), u = undef(deg);
+    const col = `var(--${f})`, gx = X0 + deg * SX, tan = f === 'tan', off = u || Math.abs(v) > 2;
+    set($('ray'), { x2: c, y2: -s }); set($('pc'), { cx: c, cy: -s });
+    set($('ghost'), { stroke: col, d: path(360) }); set($('curve'), { stroke: col, d: path(deg) });
+    set($('arc'), { d: deg === 0 ? '' : deg === 360 ? 'M .22 0 A .22 .22 0 1 0 -.22 0 A .22 .22 0 1 0 .22 0'
+      : `M .22 0 A .22 .22 0 ${deg > 180 ? 1 : 0} 0 ${.22 * c} ${-.22 * s}` });
+    const seg = f === 'sin' ? [c, 0, c, -s] : f === 'cos' ? [0, 0, c, 0] : [1, 0, 1, u ? 0 : -v];
+    set($('seg'), { stroke: col, x1: seg[0], y1: seg[1], x2: seg[2], y2: seg[3] });
+    set($('bar'), { stroke: col, x1: gx, x2: gx, y1: 0, y2: u ? 0 : -v });
+    // dashed connection between equal heights (sine and tangent)
+    set($('link'), f === 'cos' || off ? { x1: 0, x2: 0, y1: 0, y2: 0 } : { x1: tan ? 1 : c, y1: -v, x2: gx, y2: -v });
+    set($('ext'), tan && !u ? { x2: 1, y2: -v } : { x2: 0, y2: 0 });
+    set($('pg'), { cx: gx, cy: u ? 0 : -v, fill: col }); $('pg').style.display = off ? 'none' : '';
+    $('tl').style.display = tan ? '' : 'none';
+    document.querySelectorAll('.asy').forEach(e => e.style.display = tan ? '' : 'none');
+    $('read').innerHTML = `<i>x</i> = ${deg}° ≈ ${dec(t)} &nbsp; <b style="color:${col}">${f} <i>x</i> ${u ? 'undefined' : '≈ ' + dec(v)}</b>`;
+    $('ang').value = deg; $('ang').setAttribute('aria-valuetext', `${deg} degrees, ${f} ${u ? 'undefined' : dec(v)}`);
+    $('note').textContent = NOTE[f];
+  }
+
+  function stop() { cancelAnimationFrame(raf); raf = 0; $('play').textContent = '▶ Play'; }
+  $('play').addEventListener('click', () => {
+    if (raf) return stop();
+    if (deg >= 360) deg = 0;
+    const start = performance.now(), from = deg;
+    $('play').textContent = '❚❚ Pause';
+    (function step(now) {
+      deg = Math.max(from, Math.min(360, Math.round(from + (now - start) * 0.045)));   // one turn in 8 seconds
+      draw();
+      if (deg >= 360) stop(); else raf = requestAnimationFrame(step);
+    })(start);
+  });
+  $('ang').addEventListener('input', () => { stop(); deg = +$('ang').value; draw(); });
+  document.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => {
+    f = b.dataset.f;
+    document.querySelectorAll('[data-f]').forEach(o => o.setAttribute('aria-pressed', o === b));
+    draw();
+  }));
+  draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>End behavior of a polynomial</title>
+<!--
+  Interactive for Calculus I, Section 1.2 (Basic Classes of Functions: the leading coefficient test).
+  Self-contained: no libraries, no network. Embedded with
+  <interactive iframe="interactives/polynomial-ends.html"> in section1-2.ptx.
+  Explore: zoom out until f looks like its leading term. The window is -W..W by -W^n..W^n, so the leading term
+  always has the same shape on the screen and the other terms fade as W grows.
+  Practice: predict the two ends from the formula, then see the graph.
+-->
+<style>
+  :root {
+    --bg: #ffffff; --panel: #f7f9fc; --ink: #071b35; --muted: #42536b;
+    --line: #d7e0eb; --grid: #e8edf3; --axis: #7f8ea1;
+    --f: #187E87; --g: #B63F4C; --h: #B76D16; --gold: #ffda00;
+    --btn: #071b35; --btn-ink: #ffffff; --chip: #eef2f7;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b1422; --panel: #13213a; --ink: #e6ebf2; --muted: #a9b6c8;
+    --line: #24375a; --grid: #182843; --axis: #5f7190;
+    --f: #4fc3cc; --g: #f07c8a; --h: #f0b45a;
+    --btn: #ffda00; --btn-ink: #071b35; --chip: #16253d;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+    font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); height: 100%; min-height: 0; }
+  .stage { position: relative; min-width: 0; min-height: 0; }
+  svg { width: 100%; height: 100%; display: block; user-select: none; }
+  .panel { background: var(--panel); border-left: 1px solid var(--line); padding: 10px 12px;
+    display: flex; flex-direction: column; gap: 9px; overflow-y: auto; font-size: 13.5px; }
+  .pane { display: flex; flex-direction: column; gap: 9px; }
+  .row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .label { font-size: 12.5px; color: var(--muted); }
+  button, select { font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid var(--line);
+    border-radius: 9px; padding: 6px 10px; background: var(--bg); color: var(--ink); }
+  select { width: 100%; font-weight: 400; }
+  button[aria-pressed="true"], button[aria-selected="true"], .main { background: var(--btn); color: var(--btn-ink); border-color: var(--btn); }
+  .grow > button { flex: 1; }
+  input[type=range] { width: 100%; height: 20px; margin: 0; accent-color: var(--g); }
+  :is(button, input, select, [tabindex]):focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; }
+  .eqn { font-family: Cambria, "Times New Roman", serif; font-size: 17px; }
+  .note { font-size: 12.8px; line-height: 1.45; color: var(--muted); }
+  .good { color: var(--f); font-weight: 600; } .bad { color: var(--g); font-weight: 600; }
+  label.ck { display: flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; }
+  .ends { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .ends div { background: var(--chip); border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; font-size: 13px; }
+  .ends b { font-size: 16px; }
+  .big { font-size: 18px; text-align: center; background: var(--chip); border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+  @media (max-width: 560px) {
+    .wrap { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+    .panel { border-left: 0; border-top: 1px solid var(--line); padding: 7px 9px; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stage">
+    <svg viewBox="-5.5 -5.6 11 11.2" role="img" id="svg" aria-label="Graph of the polynomial">
+      <defs><clipPath id="clip"><rect x="-5" y="-5" width="10" height="10"/></clipPath></defs>
+      <rect x="-5" y="-5" width="10" height="10" fill="none" stroke="var(--line)" stroke-width=".04"/>
+      <path d="M-5.2 0H5.2M0 -5.2V5.2" stroke="var(--axis)" stroke-width=".045"/>
+      <text x="5.1" y="-.2" font-size=".4" font-style="italic" fill="var(--muted)">x</text>
+      <text x=".18" y="-5.15" font-size=".4" font-style="italic" fill="var(--muted)">y</text>
+      <g clip-path="url(#clip)" fill="none">
+        <path id="poly" stroke="var(--f)" stroke-width=".11" stroke-linejoin="round"/>
+        <path id="lead" stroke="var(--h)" stroke-width=".07" stroke-dasharray=".22 .16"/>
+      </g>
+      <g id="dots"></g>
+      <g id="scale" font-size=".33" fill="var(--muted)"></g>
+      <text id="ask" x="0" y=".2" font-size="2.6" text-anchor="middle" fill="var(--muted)" opacity=".5">?</text>
+    </svg>
+  </div>
+  <div class="panel">
+    <div class="row grow" role="tablist">
+      <button id="t1" role="tab" aria-selected="true" aria-controls="p1">Explore</button>
+      <button id="t2" role="tab" aria-selected="false" aria-controls="p2">Practice</button>
+    </div>
+    <div class="pane" id="p1" role="tabpanel" aria-labelledby="t1">
+      <div class="label">Degree</div>
+      <div class="row grow" id="deg" role="group" aria-label="Degree"></div>
+      <div class="label">Leading coefficient</div>
+      <div class="row grow" id="sgn" role="group" aria-label="Sign of the leading coefficient"><button data-s="1">positive</button><button data-s="-1">negative</button></div>
+      <div class="eqn" id="eq"></div>
+      <label class="label" for="z">Zoom out</label>
+      <input type="range" id="z" min="0" max="100" value="0">
+      <div class="ends"><div>Left end<br><b id="le"></b></div><div>Right end<br><b id="re"></b></div></div>
+      <div class="note" id="n1" aria-live="polite"></div>
+    </div>
+    <div class="pane" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+      <div class="note">What happens at the two ends of the graph?</div>
+      <div class="eqn big" id="q"></div>
+      <div class="label">Left end</div>
+      <div class="row grow" id="ql" role="group" aria-label="Left end"><button data-v="1">↖ rises</button><button data-v="-1">↙ falls</button></div>
+      <div class="label">Right end</div>
+      <div class="row grow" id="qr" role="group" aria-label="Right end"><button data-v="1">↗ rises</button><button data-v="-1">↘ falls</button></div>
+      <div class="row grow"><button class="main" id="check">Check</button><button id="next">New polynomial</button></div>
+      <div class="note" id="n2" aria-live="polite"></div>
+      <div class="label" id="score"></div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  // Dark mode: follow the PreTeXt page that embeds us (same origin), else the OS.
+  function syncTheme() {
+    let dark = false;
+    try { dark = window.parent.document.documentElement.classList.contains('dark-mode'); }
+    catch (e) { dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches; }
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  }
+  syncTheme();
+  try {
+    new MutationObserver(syncTheme).observe(window.parent.document.documentElement,
+      { attributes: true, attributeFilter: ['class'] });
+  } catch (e) {}
+  const $ = id => document.getElementById(id);
+
+  // Explore: integer zeros, coefficients from the highest power to the constant
+  const P = { 1: [1, -1], 2: [1, -2, -3], 3: [1, 0, -4, 0], 4: [1, 0, -5, 0, 4], 5: [1, 0, -5, 0, 4, 0] };
+  const Z = { 1: [1], 2: [-1, 3], 3: [-2, 0, 2], 4: [-2, -1, 1, 2], 5: [-2, -1, 0, 1, 2] };
+  const val = (c, x) => c.reduce((s, a) => s * x + a, 0);
+  const mono = (a, k, first) => {
+    if (!a) return '';
+    const m = Math.abs(a), sign = a < 0 ? (first ? '−' : ' − ') : (first ? '' : ' + ');
+    return sign + (m === 1 && k ? '' : m) + (k ? '<i>x</i>' + (k > 1 ? `<sup>${k}</sup>` : '') : '');
+  };
+  const show = terms => terms.filter(t => t[0]).map((t, i) => mono(t[0], t[1], !i)).join('');
+  const fmt = v => v >= 1e6 ? (v / 1e6).toFixed(v < 1e7 ? 1 : 0) + ' million' : v >= 1000 ? Math.round(v).toLocaleString('en-US') : String(+v.toFixed(1));
+
+  // x from -W to W, y from -H to H
+  function curve(c, W, H) {
+    let d = '';
+    for (let i = 0; i <= 600; i++) {
+      const x = -W + 2 * W * i / 600, y = Math.max(-40, Math.min(40, 5 * val(c, x) / H));
+      d += (i ? 'L' : 'M') + (5 * x / W).toFixed(3) + ' ' + (-y).toFixed(3);
+    }
+    return d;
+  }
+  function scale(W, H) {
+    $('scale').innerHTML = `<text x="4.95" y=".45" text-anchor="end">${fmt(W)}</text><text x="-4.95" y=".45">−${fmt(W)}</text>
+      <text x="-.15" y="-4.65" text-anchor="end">${fmt(H)}</text><text x="-.15" y="4.9" text-anchor="end">−${fmt(H)}</text>`;
+  }
+
+  let n = 3, s = 1;
+  function draw() {
+    const z = +$('z').value / 100, W = 2.6 * Math.pow(40 / 2.6, z), H = Math.pow(W, n) * .62, c = P[n].map(a => a * s);
+    $('poly').setAttribute('d', curve(c, W, H));
+    $('lead').setAttribute('d', curve(c.map((a, i) => i ? 0 : a), W, H));
+    $('dots').innerHTML = Z[n].filter(t => Math.abs(t) <= W).map(t => `<circle cx="${5 * t / W}" cy="0" r="${W < 9 ? .14 : .09}" fill="var(--g)"/>`).join('');
+    $('ask').style.display = 'none'; scale(W, H);
+    $('eq').innerHTML = `<span class="good"><i>f</i>(<i>x</i>) = ${show(c.map((a, i) => [a, n - i]))}</span><br><span style="color:var(--h)">leading term: ${mono(s, n, true)}</span>`;
+    const L = n % 2 ? -s : s;
+    $('le').textContent = L > 0 ? '↖ rises' : '↙ falls'; $('re').textContent = s > 0 ? '↗ rises' : '↘ falls';
+    for (const b of $('deg').children) b.setAttribute('aria-pressed', +b.dataset.n === n);
+    for (const b of $('sgn').children) b.setAttribute('aria-pressed', +b.dataset.s === s);
+    $('z').setAttribute('aria-valuetext', `x from −${fmt(W)} to ${fmt(W)}`);
+    $('n1').innerHTML = (n % 2 ? `Degree ${n} is odd: the ends go in opposite ways.` : `Degree ${n} is even: both ends go the same way.`) +
+      (z > .6 ? ' From this far away, the graph and its leading term look almost the same.' : ' Zoom out and compare the graph with the dashed leading term.');
+    $('svg').setAttribute('aria-label', `Graph of a polynomial of degree ${n}. Left end ${L > 0 ? 'rises' : 'falls'}, right end ${s > 0 ? 'rises' : 'falls'}.`);
+  }
+  for (let k = 1; k <= 5; k++) { const b = document.createElement('button'); b.textContent = k; b.dataset.n = k; b.onclick = () => { n = k; draw(); }; $('deg').append(b); }
+  for (const b of $('sgn').children) b.onclick = () => { s = +b.dataset.s; draw(); };
+  $('z').addEventListener('input', draw);
+
+  // Practice: a random polynomial with its terms in mixed order
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), nz = m => rnd(1, m) * (Math.random() < .5 ? -1 : 1);
+  let Q = null, L = 0, R = 0, right = 0, total = 0, last = '';
+  function fresh() {
+    let k, a, t, key;
+    do { k = rnd(1, 7); a = nz(5); key = k + '/' + Math.sign(a); } while (key === last);
+    last = key;
+    t = [[a, k]]; const pw = [...Array(k).keys()].sort(() => Math.random() - .5).slice(0, Math.min(k, 2));
+    for (const p of pw) t.push([nz(9), p]);
+    t.sort(() => Math.random() - .5);
+    Q = { k, a, t, done: false }; L = R = 0; ask();
+  }
+  function ask() {
+    $('q').innerHTML = `<i>f</i>(<i>x</i>) = ${show(Q.t)}`;
+    for (const b of $('ql').children) b.setAttribute('aria-pressed', +b.dataset.v === L);
+    for (const b of $('qr').children) b.setAttribute('aria-pressed', +b.dataset.v === R);
+    $('score').textContent = total ? `Correct on the first try: ${right} of ${total}` : '';
+    if (Q.done) return;
+    for (const id of ['poly', 'lead']) $(id).setAttribute('d', ''); $('dots').innerHTML = $('scale').innerHTML = '';
+    $('ask').style.display = ''; $('svg').setAttribute('aria-label', 'The graph is hidden until you answer.');
+  }
+  function check() {
+    const m = $('n2');
+    if (!L || !R) { m.innerHTML = 'Choose an answer for <b>both</b> ends first.'; return; }
+    const sg = Math.sign(Q.a), tl = Q.k % 2 ? -sg : sg, ok = L === tl && R === sg;
+    if (Q.tried === undefined) { Q.tried = true; total++; if (ok) right++; }
+    const why = `The leading term is ${mono(Q.a, Q.k, true)}: ${Q.k % 2 ? 'odd' : 'even'} degree, ${sg > 0 ? 'positive' : 'negative'} coefficient`;
+    if (ok) {
+      const c = Array(Q.k + 1).fill(0); for (const [a, p] of Q.t) c[Q.k - p] = a;
+      const W = 1 + Math.max(...c.slice(1).map(Math.abs)) / Math.abs(Q.a) * 1.2 + 1, H = Math.abs(Q.a) * Math.pow(W, Q.k) * .7;
+      $('poly').setAttribute('d', curve(c, W, H)); $('lead').setAttribute('d', ''); $('ask').style.display = 'none'; scale(W, H); Q.done = true;
+      $('svg').setAttribute('aria-label', `Graph: the left end ${tl > 0 ? 'rises' : 'falls'} and the right end ${sg > 0 ? 'rises' : 'falls'}.`);
+    }
+    m.innerHTML = ok ? `<span class="good">Correct!</span> ${why}.` :
+      `<span class="bad">Not yet.</span> Find the term with the <b>largest exponent</b>. Is that exponent even or odd? Is its coefficient positive or negative? Try again.`;
+    ask();
+  }
+  for (const [id, f] of [['ql', v => L = v], ['qr', v => R = v]]) for (const b of $(id).children)
+    b.onclick = () => { if (Q.done) return; f(+b.dataset.v); $('n2').textContent = ''; ask(); };
+  $('check').onclick = check; $('next').onclick = () => { $('n2').textContent = ''; fresh(); };
+  function tab(k) {
+    $('p1').hidden = k !== 1; $('p2').hidden = k !== 2;
+    $('t1').setAttribute('aria-selected', k === 1); $('t2').setAttribute('aria-selected', k === 2);
+    if (k === 1) draw(); else { $('n2').textContent = ''; fresh(); }
+  }
+  $('t1').onclick = () => tab(1); $('t2').onclick = () => tab(2);
+  draw();
+})();
+</script>
+</body>
+</html>

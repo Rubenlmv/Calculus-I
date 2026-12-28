@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check your understanding: Section 1.2</title>
+<!--
+  Practice problems for Calculus I, Section 1.2 (Basic Classes of Functions).
+  The page, buttons, and answer reading are in practice-engine.js; this file has only the six problems.
+  Embedded with <interactive iframe="interactives/practice-1-2.html"> in section1-2.ptx.
+-->
+<script src="practice-engine.js"></script>
+</head>
+<body>
+<script>
+const { X, n, par, M, frac, root, pow, term, poly, cases, int, pick, nz, shuffle, gcd } = Practice;
+const same = (a, b) => Math.abs(a - b) < 1e-9, F = `<i>f</i>(${X})`, INF = '∞';
+
+// 1. Degree and leading coefficient, with the leading term NOT written first
+function degree() {
+  const k = int(3, 7), a = pick([-7, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7]);
+  const low = shuffle([...Array(k - 1).keys()].map(i => i + 1)).slice(0, 2), T = [[nz(9), 0], ...low.map(p => [nz(9), p])];
+  const first = pick(T), rest = shuffle([...T.filter(t => t !== first), [a, k]]), all = [first, ...rest];
+  return {
+    data: { all }, key: [k, a], q: `Find the degree and the leading coefficient. ${M(`<span class="big">${F} = ${poly(all)}</span>`)}`,
+    inputs: [{ label: 'Degree', kind: 'num' }, { label: 'Leading coefficient', kind: 'num' }],
+    test([d, c]) {
+      if (same(d, k) && same(c, a)) return null;
+      if (same(d, a) && same(c, k)) return 'You have the two numbers in the wrong places. The degree is the <b>exponent</b>, and the leading coefficient is the number that <b>multiplies</b> that power.';
+      if (same(d, first[1]) && same(c, first[0])) return `You used the term that is written first. The leading term is the one with the <b>largest exponent</b>, wherever it is written.`;
+      if (same(d, k)) {
+        if (same(c, -a)) return `The degree is right. Look at the <b>sign</b> in front of ${M(pow(X, k))}: it belongs to the coefficient.`;
+        return `The degree is right. Now find the number that multiplies ${M(pow(X, k))}.`;
+      }
+      if (same(d, all.length)) return 'The degree is not the number of terms. It is the largest <b>exponent</b>.';
+      return `Look at all the exponents and choose the <b>largest</b> one.${same(c, a) ? ' Your leading coefficient is right.' : ''}`;
+    },
+    hints: ['The terms can be written in any order. Do not assume that the first one is the leading term.', `The exponents here are ${all.map(t => t[1]).join(', ')}. (A number without ${M(X)} has exponent 0.)`],
+    sol: `<p>The largest exponent is ${k}, so the leading term is ${M(term(a, k, true))}.</p><p>The degree is <b>${k}</b> and the leading coefficient is <b>${n(a)}</b>.</p>`
+  };
+}
+
+// 2. Zeros: a quadratic with a common factor, or a cubic with a common factor x
+function zeros() {
+  const kind = pick(['quad', 'diff', 'cubic']);
+  let c = 1, r, s, co, work;
+  const fac = t => `(${X} ${t < 0 ? '+' : '−'} ${Math.abs(t)})`;
+  if (kind === 'diff') { r = int(2, 9); s = -r; co = [1, 0, -r * r, 0]; }
+  else { do { r = nz(7); s = nz(7); } while (r === s || r === -s); }
+  if (kind === 'quad') { c = pick([-3, -2, 2, 3]); co = [c, -c * (r + s), c * r * s]; }
+  if (kind === 'cubic') co = [1, -(r + s), r * s, 0];
+  const d = co.length - 1, terms = co.map((a, i) => [a, d - i]), Z = kind === 'quad' ? [r, s] : [0, r, s], inner = poly([[1, 2], [kind === 'diff' ? 0 : -(r + s), 1], [r * s, 0]]);
+  const out = kind === 'quad' ? n(c) : X, has = (v, z) => v.some(t => same(t, z)), eq = (u, v) => u.length === v.length && v.every(z => has(u, z));
+  return {
+    data: { co }, key: [Z], q: `Find <b>all</b> the zeros. ${M(`<span class="big">${F} = ${poly(terms)}</span>`)}`,
+    inputs: [{ label: `${M(X + ' =')}`, kind: 'list' }],
+    test([v]) {
+      if (eq(v, Z)) return null;
+      const zero = kind !== 'quad', flip = Z.map(z => z ? -z : 0);
+      if (zero && !has(v, 0) && v.every(z => has(Z, z))) return `You lost a zero. Did you divide both sides by ${M(X)}? Take ${M(X)} out as a <b>factor</b> instead, and remember that it can be 0 too.`;
+      if (v.every(z => has(Z, z))) return `What you have is right, but it is not complete. This polynomial has <b>${Z.length}</b> zeros.`;
+      if (kind === 'diff' && has(v, r * r)) return `From ${M(`${pow(X, 2)} = ${r * r}`)} you still need to take the square root, and there are <b>two</b> answers, one positive and one negative.`;
+      if (!same(r, -s) && (eq(v, flip) || eq(v, flip.filter(z => z)))) return `Check the signs. If a factor is ${M(fac(r))}, set it equal to 0 and solve: ${M(`${X} ${r < 0 ? '+' : '−'} ${Math.abs(r)} = 0`)}.`;
+      if (kind === 'quad' && has(v, c) && !has(Z, c)) return `The common factor ${n(c)} is never 0, so it does not give a zero. Only the factors with ${M(X)} do.`;
+      const bad = v.find(z => !has(Z, z)), val = co.reduce((t, a) => t * bad + a, 0);
+      return `Check your numbers by putting them into the function: ${M(`<i>f</i>(${n(bad)}) = ${n(val)}`)}, not 0.`;
+    },
+    hints: [`Begin with the common factor: take out ${M(out)}.`, kind === 'diff' ? `What is left, ${M(inner)}, is a difference of squares.` : `What is left is ${M(inner)}. Find two numbers whose product is ${n(r * s)} and whose sum is ${n(-(r + s))}.`],
+    sol: `<p>${M(`${poly(terms)} = ${out === X ? X : n(c)}(${inner}) = ${out === X ? X : n(c)}${fac(r)}${fac(s)}`)}</p><p>Set each factor with ${M(X)} equal to 0. The zeros are <b>${Z.map(n).join(', ')}</b>.</p>${kind === 'quad' ? `<p>The factor ${n(c)} is never 0, so it does not give a zero.</p>` : `<p>The factor ${M(X)} gives the zero 0.</p>`}`
+  };
+}
+
+// 3. End behavior from the factored form
+function ends() {
+  const c = pick([1, 1, -1, 2, -2, 3, -3]), x = pick([0, 0, 1, 2]), A = { s: pick([1, -1]), k: nz(6), p: int(1, 3) }, B = { s: 1, k: nz(6), p: int(1, 2) };
+  if (A.s < 0) A.k = Math.abs(A.k);
+  const fac = f => pow(f.s > 0 ? `(${X} ${f.k < 0 ? '−' : '+'} ${Math.abs(f.k)})` : `(${f.k} − ${X})`, f.p);
+  const top = f => pow(f.s > 0 ? `(${X})` : `(−${X})`, f.p);
+  const front = (Math.abs(c) === 1 ? (c < 0 ? '−' : '') : n(c)) + (x ? pow(X, x) : '');
+  const d = x + A.p + B.p, lead = c * Math.pow(A.s, A.p), R = lead > 0 ? 0 : 1, L = d % 2 ? 1 - R : R, w = ['rises', 'falls'];
+  return {
+    data: { c, x, A, B }, key: [L, R], q: `What happens at the two ends of the graph? ${M(`<span class="big">${F} = ${front}${fac(A)}${fac(B)}</span>`)}`,
+    inputs: [{ label: 'Far to the <b>left</b>, the graph', kind: 'choice', options: ['↖ rises', '↙ falls'] }, { label: 'Far to the <b>right</b>, the graph', kind: 'choice', options: ['↗ rises', '↘ falls'] }],
+    test([l, r]) {
+      if (l === L && r === R) return null;
+      if ((l === r) !== (L === R)) return `First find the <b>degree</b>: add the exponents of all the factors. Is it even (both ends go the same way) or odd (opposite ways)?`;
+      return `You are right that the ends go ${L === R ? 'the same way' : 'in opposite ways'}. Now check the <b>sign</b> of the leading coefficient.${A.s < 0 ? ` Be careful with the minus sign in ${M(`(${A.k} − ${X})`)}.` : ''}`;
+    },
+    hints: [`Do not multiply everything. Multiply only the highest power from each factor: ${M(`${front}${front ? ' · ' : ''}${top(A)} · ${top(B)}`)}.`, `The degree is ${x ? x + ' + ' : ''}${A.p} + ${B.p} = ${d}, which is ${d % 2 ? 'odd' : 'even'}. Now find the sign.`],
+    sol: `<p>The highest powers multiply to ${M(`${front}${front ? ' · ' : ''}${top(A)} · ${top(B)} = ${term(lead, d, true)}`)}.</p><p>The degree ${d} is ${d % 2 ? 'odd, so the ends go in opposite ways' : 'even, so both ends go the same way'}. The leading coefficient is ${lead > 0 ? 'positive' : 'negative'}, so the graph <b>${w[L]} to the left</b> and <b>${w[R]} to the right</b>.</p>`
+  };
+}
+
+// 4. Write as a power a x^b
+function powers() {
+  const kind = pick(['frac', 'root', 'fracroot']), a = int(2, 9);
+  let m, k;
+  if (kind === 'frac') { m = int(2, 6); k = 1; } else do { k = int(2, 5); m = int(1, 5); } while (gcd(m, k) > 1);
+  const neg = kind !== 'root', b = (neg ? -1 : 1) * m / k, txt = (neg ? '−' : '') + (k > 1 ? `${m}/${k}` : m), inside = root(k, pow(X, m));
+  const f = kind === 'frac' ? frac(a, pow(X, m)) : kind === 'root' ? a + inside : frac(a, inside);
+  return {
+    data: { kind, a, m, k }, key: [a, b], q: `Write the function in the form ${M(`<i>a</i>${X}<sup><i>b</i></sup>`)}. ${M(`<span class="big">${F} = ${f}</span>`)}`,
+    inputs: [{ label: M('<i>a</i> ='), kind: 'num' }, { label: M('<i>b</i> ='), kind: 'num' }],
+    test([u, v]) {
+      const A = same(u, a), B = same(v, b);
+      if (A && B) return null;
+      if (B) return same(u, 1 / a) || same(u, -a) ? `The exponent is right. But only the ${M(X)} gets the negative exponent. The number ${a} is already on top, so it stays as it is.` : 'The exponent is right. Now look at the number that multiplies the power.';
+      const p = A ? `The number ${M('<i>a</i>')} is right. ` : '';
+      if (Math.abs(v - b) < .01) return p + 'Your exponent is rounded. Write it as an exact <b>fraction</b>, like 2/3.';
+      if (neg && same(v, -b)) return p + `Remember that ${M(X)} is in the <b>denominator</b>: ${M(`${frac(1, pow(X, '<i>n</i>'))} = ${pow(X, '−<i>n</i>')}`)}.`;
+      if (!neg && same(v, -b)) return p + `The power of ${M(X)} is not in a denominator, so its exponent is positive.`;
+      if (k > 1 && same(Math.abs(v), k / m)) return p + `The fraction is upside down. The power goes on top and the index of the root goes on the <b>bottom</b>.${neg && v > 0 ? ' Then look at where the root is: top or bottom of the fraction?' : ''}`;
+      if (k > 1 && same(Math.abs(v), m)) return p + 'You have the power inside the root, but the <b>root</b> itself changes the exponent too.';
+      return p + (k > 1 ? `Use ${M(`${root(3, pow(X, 2))} = ${pow(X, '2/3')}`)} as a model for the exponent.` : `Use ${M(`${frac(1, pow(X, '<i>n</i>'))} = ${pow(X, '−<i>n</i>')}`)}.`);
+    },
+    hints: [...(k > 1 ? [`First write the root as a power: power on top, index of the root on the bottom.${k === 2 ? ' A square root has index 2.' : ''}`] : [`The ${M(X)} is in the denominator. What happens to the exponent when you move it up?`]), neg ? `Moving ${M(X)} from the bottom to the top changes the <b>sign</b> of its exponent. The number ${a} does not move.` : `The number ${a} just multiplies, so it is ${M('<i>a</i>')}.`],
+    sol: `<p>${M(`${f} = ${kind === 'fracroot' ? frac(a, pow(X, `${m}/${k}`)) + ' = ' : ''}${a}${pow(X, txt)}`)}</p><p>So ${M('<i>a</i>')} = <b>${a}</b> and ${M('<i>b</i>')} = <b>${txt}</b>.</p>`
+  };
+}
+
+// 5. Domain of an even or odd root
+function domain() {
+  const even = Math.random() < .7, k = even ? pick([2, 2, 4]) : pick([3, 5]), a = pick([-4, -3, -2, -1, 1, 2, 3]), c = nz(6), b = -a * c;
+  const inside = a < 0 && b > 0 ? poly([[b, 0], [a, 1]]) : poly([[a, 1], [b, 0]]);
+  const up = v => `[${n(v)}, ${INF})`, dn = v => `(−${INF}, ${n(v)}]`, g = a > 0;
+  const O = shuffle([
+    { t: 'good', h: g ? up(c) : dn(c) }, { t: 'side', h: g ? dn(c) : up(c) }, { t: 'open', h: g ? `(${n(c)}, ${INF})` : `(−${INF}, ${n(c)})` },
+    { t: 'neg', h: g ? up(-c) : dn(-c) }, { t: 'all', h: `(−${INF}, ${INF})` }]);
+  const right = O.findIndex(o => o.t === (even ? 'good' : 'all')), rel = g ? '≥' : '≤';
+  return {
+    data: { a, b, k }, key: [right], opts: O.map(o => o.t), q: `What is the domain? ${M(`<span class="big">${F} = ${root(k, inside)}</span>`)}`,
+    inputs: [{ label: 'Domain', kind: 'choice', options: O.map(o => M(o.h)) }],
+    test([i]) {
+      if (i === right) return null;
+      if (!even) return `Look at the index of the root: ${k} is <b>odd</b>. Can you take an odd root of a negative number? Think of ${M(`${root(3, '−8')} = −2`)}.`;
+      const t = O[i].t, x0 = g ? c - 1 : c + 1;
+      if (t === 'all') return `The index of the root is <b>even</b>, so the expression inside cannot be negative. Try ${M(`${X} = ${n(x0)}`)}: what is inside the root?`;
+      if (t === 'open') return `Very close. At ${M(`${X} = ${n(c)}`)} the inside is 0, and the root of 0 is 0. Is that number allowed?`;
+      if (t === 'neg') return `Check the sign of the endpoint. Solve ${M(`${inside} ≥ 0`)} one step at a time.`;
+      return a < 0 ? `The endpoint is right, but the direction is not. When you divide an inequality by a <b>negative</b> number, the sign turns around.` : `The endpoint is right, but the direction is not. Try ${M(`${X} = ${n(x0)}`)}: is the inside negative?`;
+    },
+    hints: [`Is the index of the root even or odd?${k === 2 ? ' (A square root has index 2.)' : ''}`, even ? `Solve ${M(`${inside} ≥ 0`)}.` : 'An odd root is defined for every real number, positive, negative, or zero.'],
+    sol: even ? `<p>The root is even, so we need ${M(`${inside} ≥ 0`)}.</p><p>${M(`${term(a, 1, true)} ≥ ${n(-b)}`)}${Math.abs(a) === 1 && a > 0 ? '' : `, so ${M(`${X} ${rel} ${n(c)}`)}`}.${a < 0 ? ' (Dividing by a negative number turns the inequality around.)' : ''}</p><p>The domain is <b>${M(g ? up(c) : dn(c))}</b>.</p>`
+      : `<p>The root is odd (index ${k}), so there is no restriction. The domain is <b>${M(`(−${INF}, ${INF})`)}</b>.</p>`
+  };
+}
+
+// 6. Piecewise function, usually evaluated where the rule changes
+function piecewise() {
+  let b, x0, L, R, inc, l, r;
+  const line = () => { const m = pick([-3, -2, -1, 1, 2, 3]), k = nz(6); return { sq: false, k, m, f: x => m * x + k, h: poly([[m, 1], [k, 0]]), w: x => `${Math.abs(m) === 1 ? (m < 0 ? '−' : '') : n(m)}${Math.abs(m) === 1 && m > 0 ? n(x) : `(${n(x)})`} ${k < 0 ? '−' : '+'} ${Math.abs(k)}` }; };
+  const sq = () => { const k = nz(6); return { sq: true, k, f: x => x * x + k, h: poly([[1, 2], [k, 0]]), w: x => `${pow(x < 0 ? `(${n(x)})` : n(x), 2)} ${k < 0 ? '−' : '+'} ${Math.abs(k)}` }; };
+  do {
+    b = pick([-4, -3, -2, -1, 1, 2, 3, 4]); x0 = Math.random() < .65 ? b : b + nz(3); inc = pick([0, 1]);            // inc = 1: the left piece includes b
+    [L, R] = shuffle([line(), sq()]); l = L.f(x0); r = R.f(x0);
+  } while (l === r);
+  const left = x0 < b || (x0 === b && inc), P = left ? L : R, W = left ? R : L, ans = left ? l : r, other = left ? r : l;
+  const cL = `${X} ${inc ? '≤' : '&lt;'} ${n(b)}`, cR = `${X} ${inc ? '&gt;' : '≥'} ${n(b)}`, cP = left ? cL : cR, cW = left ? cR : cL, at = s => s.replace(X, n(x0));
+  return {
+    data: { b, x0, inc, L: { sq: L.sq, m: L.m, k: L.k }, R: { sq: R.sq, m: R.m, k: R.k } }, key: [ans],
+    q: `Find ${M(`<i>f</i>(${n(x0)})`)}. ${M(`<span class="big">${F} = ${cases([[L.h, cL], [R.h, cR]])}</span>`)}`,
+    inputs: [{ label: M(`<i>f</i>(${n(x0)}) =`), kind: 'num' }],
+    test([v]) {
+      if (same(v, ans)) return null;
+      if (same(v, other)) return `You used ${M(W.h)}, which is only for ${M(cW)}. Is ${M(at(cW))} true?${x0 === b ? ' Look carefully at the inequality signs.' : ''}`;
+      if (P.sq && x0 < 0 && same(v, -x0 * x0 + P.k)) return `You chose the right formula. Check the square: ${M(`(${n(x0)})<sup>2</sup>`)} means ${M(`(${n(x0)})(${n(x0)})`)}. Is it positive or negative?`;
+      if (!P.sq && x0 < 0 && same(v, -P.m * x0 + P.k)) return `You chose the right formula. Check the sign when you multiply ${n(P.m)} by ${n(x0)}.`;
+      if (same(v, ans + other)) return 'Do not add the two results. For each input, <b>only one</b> of the formulas applies.';
+      return `First decide which condition ${M(`${X} = ${n(x0)}`)} satisfies, and then put ${n(x0)} in parentheses in place of ${M(X)}.`;
+    },
+    hints: [`Which statement is true: ${M(at(cL))} or ${M(at(cR))}?`, `Use only ${M(P.h)}, and replace ${M(X)} with ${n(x0)}.`],
+    sol: `<p>${M(at(cP))} is true, so we use ${M(P.h)}:</p><p>${M(`<i>f</i>(${n(x0)}) = ${P.w(x0)} = <b>${n(ans)}</b>`)}</p>`
+  };
+}
+
+const PROBLEMS = [
+  { title: 'Degree and leading coefficient', review: 'polynomial-functions', make: degree },
+  { title: 'Zeros of a polynomial', review: 'polynomial-zeros', make: zeros },
+  { title: 'End behavior', review: 'end-behavior', make: ends },
+  { title: 'Writing powers', review: 'power-functions', make: powers },
+  { title: 'Domain of a root function', review: 'root-functions', make: domain },
+  { title: 'Piecewise functions', review: 'piecewise-functions', make: piecewise }
+];
+Practice.start({ page: '../../section-1-2.html', problems: PROBLEMS });
+</script>
+</body>
+</html>
