@@ -60,6 +60,13 @@
     .work { display: none; }
     .msg { font-size: 12px; }
   }
+  /* phones: a tighter belt, so that the whole machine fits */
+  @media (max-width: 430px) {
+    .wrap { grid-template-columns: minmax(0, 1fr); }
+    .belt { gap: 3px; padding: 8px 4px; }
+    .val { min-width: 0; } .val .num { padding: .15em .3em; } .arrow { font-size: 14px; }
+    .mach { min-width: 0; border-width: 2px; border-radius: 12px; padding: 8px 5px; } .mach .rule { white-space: normal; font-size: 12px; } .mach .tag { letter-spacing: 0; }
+  }
 </style>
 </head>
 <body>

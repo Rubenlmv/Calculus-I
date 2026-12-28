@@ -85,6 +85,13 @@ body, .ptx-page { background: var(--ut-cream); }
 .ptx-content details.solution > summary:hover { background: var(--ut-gold); color: var(--ut-navy) !important; }
 .ptx-content details.solution[open] > summary { background: var(--ut-gold); color: var(--ut-navy) !important; }
 
+/* ---------- interactives: PreTeXt makes them 600px wide; on a phone, use the width of the screen ---------- */
+.ptx-content .interactive-iframe-container iframe { max-width: 100%; }
+/* these three have many controls: on a phone they need more height, so that the graph stays large */
+@media (max-width: 480px) {
+  .ptx-content .interactive-iframe-container iframe:is([src*="polynomial-ends"], [src*="piecewise-explorer"], [src*="inverse-builder"]) { height: 680px !important; }
+}
+
 /* ---------- links + terms ---------- */
 .ptx-content a.external { color: var(--ut-navy-2); text-decoration-color: var(--ut-gold); text-underline-offset: 3px; }
 .ptx-content .terminology { color: var(--ut-navy); }

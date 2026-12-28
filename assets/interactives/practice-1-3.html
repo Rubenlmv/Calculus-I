@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check your understanding: Section 1.3</title>
+<!--
+  Practice problems for Calculus I, Section 1.3 (Trigonometric Functions).
+  The page, buttons, and answer reading are in practice-engine.js; this file has only the eight problems.
+  Embedded with <interactive iframe="interactives/practice-1-3.html"> in section1-3.ptx.
+-->
+<style>.cx { background:linear-gradient(to bottom right, transparent 46%, var(--g) 46%, var(--g) 54%, transparent 54%); }</style>
+<script src="practice-engine.js"></script>
+</head>
+<body>
+<script>
+const { n, M, frac, paren, root, int, pick, shuffle, gcd } = Practice;
+const PI = Math.PI, same = (a, b) => a === b || Math.abs(a - b) < 1e-9, near = (a, b) => Math.abs(a - b) < 1e-7, TH = '<i>θ</i>', X = '<i>x</i>';
+const T = { sin: Math.sin, cos: Math.cos, tan: Math.tan, cot: a => Math.cos(a) / Math.sin(a), sec: a => 1 / Math.cos(a), csc: a => 1 / Math.sin(a) };
+const NAME = { sin: 'sine', cos: 'cosine', tan: 'tangent', cot: 'cotangent', sec: 'secant', csc: 'cosecant' }, FLIP = { sec: 'cos', csc: 'sin', cot: 'tan', cos: 'sec', sin: 'csc', tan: 'cot' };
+const cx = h => `<span class="cx">${h}</span>`;                                            // a canceled factor
+const Cap = s => s[0].toUpperCase() + s.slice(1), sq = f => `${f}<sup>2</sup> ${TH}`;
+// p·π/q in lowest terms, as a fraction
+const pi = (p, q) => { if (!p) return '0'; const g = gcd(p, q), a = Math.abs(p / g), b = q / g, t = (a === 1 ? '' : a) + 'π'; return (p < 0 ? '−' : '') + (b === 1 ? t : frac(t, b)); };
+const ang = k => k * PI / 12, deg = k => pi(k, 12);                                   // the special angles are k·π/12
+const r2 = root(2, 2), r3 = root(2, 3), EX = [[0, '0'], [.5, frac(1, 2)], [Math.SQRT2 / 2, frac(r2, 2)], [Math.sqrt(3) / 2, frac(r3, 2)], [1, '1'], [Math.sqrt(3) / 3, frac(r3, 3)], [Math.sqrt(3), r3], [2 * Math.sqrt(3) / 3, frac(`2${r3}`, 3)], [Math.SQRT2, r2], [2, '2']];
+const value = v => { const e = EX.find(e => near(e[0], Math.abs(v))); return e ? (v < -1e-9 ? '−' : '') + e[1] : null; };
+const ratio = (a, b) => { const g = gcd(a, b), p = a / g, q = b / g, s = p * q < 0 ? '−' : ''; return s + (Math.abs(q) === 1 ? Math.abs(p) : frac(Math.abs(p), Math.abs(q))); };
+const quad = a => Math.floor((((a % (2 * PI)) + 2 * PI) % (2 * PI)) / (PI / 2)) + 1, ROM = ['', 'I', 'II', 'III', 'IV'];
+const ASTC = ['', 'all six functions are positive', 'only sine and cosecant are positive', 'only tangent and cotangent are positive', 'only cosine and secant are positive'];
+const TRIPLES = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25]];
+
+// 1. Degrees and radians
+function convert() {
+  const s = Math.random() < .35 ? -1 : 1, d = s * pick([20, 36, 40, 72, 75, 80, 100, 105, 108, 120, 135, 144, 150, 165, 210, 225, 240, 252, 300, 315, 330, 405, 480]), g = gcd(d, 180), rad = pi(d, 180), a = d * PI / 180;
+  if (Math.random() < .5) return {
+    data: { d }, key: [a], q: `Convert to radians. Give an exact answer in lowest terms. ${M(`<span class="big">${n(d)}°</span>`)}`,
+    inputs: [{ label: 'In radians:', kind: 'angle' }],
+    test([v]) {
+      if (same(v, a)) return null;
+      if (same(v, -a)) return 'The number is right, but check the sign. A negative angle stays negative.';
+      if (same(v, a / 2)) return 'You divided by 360. But a <b>half</b> turn, 180°, is the same as π radians.';
+      if (same(v, 2 * a)) return 'You used 2π for 180°. But 180° is the same as <b>π</b> radians.';
+      return `Multiply by ${M(frac('π', '180°'))}, so that the degrees cancel. Then simplify the fraction.`;
+    },
+    hints: ['Which fraction cancels the degrees: π over 180°, or 180° over π?', `${M(`${n(d)}° · ${frac('π', '180°')} = ${s < 0 ? '−' : ''}${frac(`${Math.abs(d)}π`, 180)}`)}. Divide the top and the bottom by ${g}.`],
+    sol: `<p>We want the degrees to cancel, so 180° goes in the denominator:</p><p>${M(`${n(d)}${cx('°')} · ${frac('π', `180${cx('°')}`)} = ${s < 0 ? '−' : ''}${frac(`${Math.abs(d)}π`, 180)} = ${s < 0 ? '−' : ''}${frac(`${cx(g)} · ${Math.abs(d) / g}π`, `${cx(g)} · ${180 / g}`)} = <b>${rad}</b>`)}</p>`
+  };
+  const p = d / g, q = 180 / g;
+  return {
+    data: { d, back: true }, key: [d], q: `Convert to degrees. ${M(`<span class="big">${rad}</span>`)}`,
+    inputs: [{ label: 'In degrees:', kind: 'num' }],
+    test([v]) {
+      if (same(v, d)) return null;
+      if (same(v, -d)) return 'The number is right, but check the sign. A negative angle stays negative.';
+      if (same(v, 2 * d)) return 'You used 360° for π. But π radians is a <b>half</b> turn, 180°.';
+      if (Math.abs(v - a) < .02) return 'That is the decimal value in radians. The question asks for degrees.';
+      return `Multiply by ${M(frac('180°', 'π'))}, so that π cancels.`;
+    },
+    hints: ['Which fraction cancels π: π over 180°, or 180° over π?', `The π cancels, and you get ${M(`${s < 0 ? '−' : ''}${frac(`${Math.abs(p) === 1 ? '' : Math.abs(p) + ' · '}180°`, q)}`)}.`],
+    sol: `<p>We want π to cancel, so π goes in the denominator:</p><p>${M(`${rad.replace('π', cx('π'))} · ${frac('180°', cx('π'))} = ${s < 0 ? '−' : ''}${frac(`${Math.abs(p) === 1 ? '' : Math.abs(p) + ' · '}180°`, q)} = <b>${n(d)}°</b>`)}</p>`
+  };
+}
+
+// 2. A right triangle with two known sides
+const WHAT = { sin: ['opposite', 'hypotenuse'], cos: ['adjacent', 'hypotenuse'], tan: ['opposite', 'adjacent'], csc: ['hypotenuse', 'opposite'], sec: ['hypotenuse', 'adjacent'], cot: ['adjacent', 'opposite'] };
+function triangle() {
+  let [p, q, r] = pick([...TRIPLES, [6, 8, 10], [9, 12, 15]]); if (Math.random() < .5) [p, q] = [q, p];
+  const S = { opposite: p, adjacent: q, hypotenuse: r }, miss = pick(['opposite', 'adjacent', 'hypotenuse', 'hypotenuse']), one = pick(['sin', 'cos', 'tan']), two = pick(['csc', 'sec', 'cot'].filter(f => f !== FLIP[one]));
+  const V = f => S[WHAT[f][0]] / S[WHAT[f][1]], say = f => `${WHAT[f][0]} over ${WHAT[f][1]}`, known = Object.keys(S).filter(k => k !== miss);
+  const w = 150, ht = 95, lab = k => k === miss ? '?' : S[k];
+  const pic = `<svg viewBox="-18 -14 206 134" width="206" height="134" role="img" aria-label="Right triangle with angle theta. The ${known[0]} side is ${S[known[0]]} and the ${known[1]} side is ${S[known[1]]}. The ${miss} side is not known."><path d="M0 ${ht}H${w}V0Z" fill="var(--chip)" stroke="var(--f)" stroke-width="2"/><path d="M${w - 10} ${ht}v-10h10" fill="none" stroke="var(--muted)"/><path d="M28 ${ht}A28 28 0 0 0 23.7 ${ht - 15}" fill="none" stroke="var(--g)" stroke-width="1.5"/><g fill="var(--ink)" font-size="15"><text x="34" y="${ht - 6}" font-style="italic" fill="var(--g)">θ</text><text x="${w / 2}" y="${ht + 17}" text-anchor="middle">${lab('adjacent')}</text><text x="${w + 7}" y="${ht / 2 + 5}">${lab('opposite')}</text><text x="${w / 2 - 8}" y="${ht / 2 - 8}" text-anchor="end">${lab('hypotenuse')}</text></g></svg>`;
+  const calc = miss === 'hypotenuse' ? `${root(2, `${p}<sup>2</sup> + ${q}<sup>2</sup>`)} = ${root(2, r * r)} = ${r}` : `${root(2, `${r}<sup>2</sup> − ${S[known[0]]}<sup>2</sup>`)} = ${root(2, S[miss] ** 2)} = ${S[miss]}`;
+  const wrong = (f, v) => {
+    if (Math.abs(v - V(f)) < .006) return `Your ${NAME[f]} is rounded. Write it as an exact <b>fraction</b>.`;
+    if (same(v, 1 / V(f))) return `Your ${NAME[f]} is upside down. ${Cap(NAME[f])} is ${say(f)}.`;
+    const o = Object.keys(WHAT).find(h => same(v, V(h)));
+    if (o) return `For ${NAME[f]}, you wrote the ${NAME[o]}. ${Cap(NAME[f])} is ${say(f)}.`;
+    return `First find the missing side with the Pythagorean Theorem. Then ${NAME[f]} is ${say(f)}.`;
+  };
+  return {
+    data: { p: miss === 'opposite' ? null : p, q: miss === 'adjacent' ? null : q, r: miss === 'hypotenuse' ? null : r, one, two }, key: [V(one), V(two)],
+    q: `Find ${M(`${one} ${TH}`)} and ${M(`${two} ${TH}`)}. Write exact fractions. (The picture is not to scale.)${pic}`,
+    inputs: [one, two].map(f => ({ label: M(`${f} ${TH} =`), kind: 'num' })),
+    test([u, v]) {
+      const A = same(u, V(one)), B = same(v, V(two));
+      return A && B ? null : A ? `Your ${NAME[one]} is right. ${wrong(two, v)}` : wrong(one, u);
+    },
+    hints: [`The missing side is the ${miss}${miss === 'hypotenuse' ? '' : ' side'}. Use ${M('<i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> = <i>c</i><sup>2</sup>')}, where ${M('<i>c</i>')} is the hypotenuse.`, `The missing side is ${S[miss]}. ${Cap(NAME[one])} is ${say(one)}. ${Cap(NAME[two])} is the reciprocal of ${NAME[FLIP[two]]}: ${say(two)}.`],
+    sol: `<p>The missing side (${miss}) is ${M(calc)}.</p><p>${Cap(say(one))}: ${M(`${one} ${TH} = <b>${ratio(S[WHAT[one][0]], S[WHAT[one][1]])}</b>`)}.</p><p>${Cap(say(two))}: ${M(`${two} ${TH} = <b>${ratio(S[WHAT[two][0]], S[WHAT[two][1]])}</b>`)}.</p>`
+  };
+}
+
+// 3. A point on the terminal side
+function point() {
+  let [a, b, r] = pick([...TRIPLES, [6, 8, 10]]); if (Math.random() < .5) [a, b] = [b, a];
+  const Q = pick([2, 3, 4]), x = Q === 4 ? a : -a, y = Q === 2 ? b : -b, V = [y / r, x / r, y / x], fs = ['sin', 'cos', 'tan'], how = [`${M(frac('<i>y</i>', '<i>r</i>'))}`, `${M(frac(X, '<i>r</i>'))}`, `${M(frac('<i>y</i>', X))}`];
+  return {
+    data: { x, y }, key: V, q: `The point ${M(`<i>P</i>(${n(x)}, ${n(y)})`)} is on the terminal side of ${M(TH)}. Find the three values as exact fractions.`,
+    inputs: fs.map(f => ({ label: M(`${f} ${TH} =`), kind: 'num' })),
+    test(v) {
+      const i = v.findIndex((u, j) => !same(u, V[j])); if (i < 0) return null;
+      const f = NAME[fs[i]], u = v[i];
+      if (same(v[0], V[1]) && same(v[1], V[0])) return `You have sine and cosine switched. Cosine goes with ${M(X)}, and sine goes with ${M('<i>y</i>')}.`;
+      if (same(u, -V[i])) return `Check the <b>sign</b> of the ${f}. Use the signs of ${M(X)} and ${M('<i>y</i>')} in the point. The distance ${M('<i>r</i>')} is always positive.`;
+      if (Math.abs(u - V[i]) < .006) return `Your ${f} is rounded. Write it as an exact <b>fraction</b>.`;
+      if (same(Math.abs(u), 1 / Math.abs(V[i]))) return `Your ${f} is upside down. It is ${how[i]}.`;
+      return `Check the ${f}: it is ${how[i]}, where ${M(`<i>r</i> = ${root(2, `${X}<sup>2</sup> + <i>y</i><sup>2</sup>`)}`)}.`;
+    },
+    hints: [`Here ${M(`${X} = ${n(x)}`)} and ${M(`<i>y</i> = ${n(y)}`)}. First find the distance ${M(`<i>r</i> = ${root(2, `${X}<sup>2</sup> + <i>y</i><sup>2</sup>`)}`)}.`, `${M(`<i>r</i> = ${r}`)}. Sine is ${how[0]}, cosine is ${how[1]}, and tangent is ${how[2]}.`],
+    sol: `<p>${M(`<i>r</i> = ${root(2, `(${n(x)})<sup>2</sup> + (${n(y)})<sup>2</sup>`)} = ${root(2, r * r)} = ${r}`)}</p><p>${M(`sin ${TH} = <b>${ratio(y, r)}</b>`)}, &nbsp;${M(`cos ${TH} = <b>${ratio(x, r)}</b>`)}, &nbsp;${M(`tan ${TH} = <b>${ratio(y, x)}</b>`)}</p><p>The point is in Quadrant ${ROM[Q]}, where ${ASTC[Q]}.</p>`
+  };
+}
+
+// 4. Exact values with reference angles
+function exact() {
+  const f = pick(['sin', 'sin', 'cos', 'cos', 'tan', 'tan', 'sec', 'csc', 'cot']); let k;
+  do k = int(-20, 34); while (!(k % 2 === 0 || k % 3 === 0) || k % 6 === 0 || k > 0 && k < 6);
+  const a = ang(k), v = T[f](a), m = ((k % 24) + 24) % 24, Q = quad(a), ref = [0, m, 12 - m, m - 12, 24 - m][Q], pos = T[f](ang(ref));
+  const other = near(T[f](ang(6 - ref)), pos) ? T[f](ang(pick([2, 4]))) : T[f](ang(6 - ref));                // the value of the same function at another special angle
+  const O = shuffle([v, -v, Math.sign(v) * other, -Math.sign(v) * other]), right = O.indexOf(v), sg = v < 0 ? 'negative' : 'positive', turn = k !== m, fl = ['sec', 'csc', 'cot'].includes(f) ? FLIP[f] : null;
+  const e = M(`${f}${paren(deg(k))}`), toRef = [null, '', M(`π − ${deg(m)}`), M(`${deg(m)} − π`), M(`2π − ${deg(m)}`)][Q];
+  return {
+    data: { f, k, O }, key: [ang(ref), right], q: `Find the reference angle, and then the exact value. ${M(`<span class="big">${f}${paren(deg(k))}</span>`)}`,
+    inputs: [{ label: 'The reference angle (in radians):', kind: 'angle' }, { label: `${e} ${M('=')}`, kind: 'choice', options: O.map(u => M(value(u))) }],
+    test([u, i]) {
+      const A = same(u, ang(ref));
+      if (A && i === right) return null;
+      if (!A) {
+        if (same(u, ang(6 - ref)) && ref !== 3) return `Measure from the terminal side to the ${M('<i>x</i>')}-axis, never to the ${M('<i>y</i>')}-axis.`;
+        if (same(u, a) || same(u, ang(m))) return 'The reference angle is always <b>acute</b>, between 0 and π/2. How far is the terminal side from the <i>x</i>-axis?';
+        if (u < 0) return 'A reference angle is always positive.';
+        return `The terminal side is in Quadrant ${ROM[Q]}. How far is it from the ${M('<i>x</i>')}-axis?`;
+      }
+      if (same(O[i], -v)) return `The reference angle and the number are right. Now check the sign: in Quadrant ${ROM[Q]}, ${ASTC[Q]}.`;
+      return `The reference angle is right. ${fl ? `${Cap(NAME[f])} is the reciprocal of ${NAME[fl]}. ` : ''}What is the ${NAME[fl || f]} of ${M(deg(ref))}? Draw the special triangle if you need it.`;
+    },
+    hints: [turn ? `Add or subtract ${M('2π')} until the angle is between 0 and 2π. You get ${M(deg(m))}, which has the same terminal side.` : `Draw the angle. Which quadrant is it in?`, `It is in Quadrant ${ROM[Q]}, and the reference angle is ${M(deg(ref))}. In that quadrant, ${ASTC[Q]}.`],
+    sol: `${turn ? `<p>The angle ${M(deg(k))} has the same terminal side as ${M(deg(m))}.</p>` : ''}<p>It is in Quadrant ${ROM[Q]}. The reference angle is ${Q === 1 ? '' : `${toRef} ${M('=')} `}${M(`<b>${deg(ref)}</b>`)}.</p><p>${fl ? `${Cap(NAME[f])} is the reciprocal of ${NAME[fl]}: ${M(`${fl}${paren(deg(ref))} = ${value(T[fl](ang(ref)))}`)}, so ` : ''}${M(`${f}${paren(deg(ref))} = ${value(pos)}`)}. In Quadrant ${ROM[Q]}, ${NAME[f]} is ${sg}, so ${M(`${f}${paren(deg(k))} = <b>${value(v)}</b>`)}.</p>`
+  };
+}
+
+// 5. The graphs of sine, cosine, and tangent
+function graphs() {
+  const f = pick(['sin', 'cos', 'tan']), fs = ['sin', 'cos', 'tan'], from = pick([-4, -2, 0, 2]), ask = pick(['period', 'symmetry', 'part', 'part']), qx = from + int(0, 3);      // from and qx count units of π/2
+  const wd = 320, ht = 176, top = f === 'tan' ? 3 : 1.35, px = u => 14 + 73 * (u - from), py = v => 82 - 70 * v / top, tx = k => { const g = gcd(k, 2), a = Math.abs(k / g); return k === 0 ? '0' : `${k < 0 ? '−' : ''}${a === 1 ? '' : a}π${2 / g === 1 ? '' : '/2'}`; };
+  let d = '', pen = false, grid = '';
+  for (let i = 0; i <= 480; i++) { const u = from + i / 120, y = T[f](u * PI / 2); if (Math.abs(y) > top * 1.12) { pen = false; continue; } d += `${pen ? 'L' : 'M'}${px(u).toFixed(1)} ${py(y).toFixed(1)}`; pen = true; }
+  for (let u = from; u <= from + 4; u++) grid += `<path d="M${px(u)} 8V156" stroke="${u === 0 ? 'var(--muted)' : f === 'tan' && u % 2 ? 'var(--g)' : 'var(--line)'}"${f === 'tan' && u % 2 ? ' stroke-dasharray="5 4"' : ''}/><text x="${px(u)}" y="171" text-anchor="middle">${tx(u)}</text>`;
+  for (const v of f === 'tan' ? [-2, -1, 1, 2] : [-1, 1]) grid += `<path d="M14 ${py(v)}H306" stroke="var(--line)"/><text x="${from <= 0 ? px(0) + 4 : 17}" y="${py(v) - 3}">${n(v)}</text>`;
+  const start = value(T[f](from * PI / 2)), pic = `<svg viewBox="0 0 ${wd} ${ht}" width="${wd}" height="${ht}" role="img" aria-label="A graph from ${tx(from)} to ${tx(from + 4)}. ${f === 'tan' ? 'It has vertical asymptotes, and it rises between them.' : `It is a wave between −1 and 1. Its heights at ${[0, 1, 2, 3, 4].map(i => tx(from + i)).join(', ')} are ${[0, 1, 2, 3, 4].map(i => n(Math.round(T[f]((from + i) * PI / 2)))).join(', ')}.`}"><g font-size="13" fill="var(--muted)">${grid}<path d="M14 82H306" stroke="var(--muted)" stroke-width="1.3"/></g><path d="${d}" fill="none" stroke="var(--f)" stroke-width="2.6"/></svg>`;
+  const right = fs.indexOf(f), piece = M(paren(`${pi(qx, 2)}, ${pi(qx + 1, 2)}`)), mid = (qx + .5) * PI / 2, inc = f === 'sin' ? Math.cos(mid) > 0 : f === 'cos' ? Math.sin(mid) < 0 : true, pos = T[f](mid) > 0;
+  const PARTS = ['increasing and positive', 'increasing and negative', 'decreasing and positive', 'decreasing and negative'], per = f === 'tan' ? PI : 2 * PI, sym = f === 'cos' ? 0 : 1;
+  const second = ask === 'period' ? { label: 'Its period is', kind: 'angle' } : ask === 'symmetry' ? { label: 'This function is', kind: 'choice', options: ['even', 'odd', 'neither'] } : { label: `On the interval ${piece}, the function is`, kind: 'choice', options: PARTS };
+  const good = ask === 'period' ? per : ask === 'symmetry' ? sym : (inc ? 0 : 2) + (pos ? 0 : 1);
+  const id = f === 'tan' ? 'It has vertical asymptotes, so it is not sine or cosine.' : `When ${M(`${X} = ${pi(from, 2)}`)}, the height is ${start}.`;
+  return {
+    data: { f, ask, qx, from }, key: [right, good], q: `Look at this graph and answer the two questions.${pic}`,
+    inputs: [{ label: 'This is the graph of', kind: 'choice', options: fs.map(g => M(`<i>y</i> = ${g} ${X}`)) }, second],
+    test([i, v]) {
+      if (i !== right) return fs[i] === 'tan' ? 'The graph of tangent has vertical asymptotes, and it goes up and down forever. Does this one?' : f === 'tan' ? 'Sine and cosine are waves between −1 and 1, with no breaks. Look at the dashed lines.' : `Use one point. ${id} Is that the ${NAME[fs[i]]} of ${M(pi(from, 2))}?`;
+      if (ask === 'period' ? same(v, per) : v === good) return null;
+      const s = 'The function is right. ';
+      if (ask === 'period') return f === 'tan' && same(v, 2 * PI) ? `${s}The graph does repeat after 2π, but it repeats <b>sooner</b> than that. How far is it from one asymptote to the next?` : `${s}The period is the length of the shortest piece that repeats. After how long does the graph begin again?`;
+      if (ask === 'symmetry') return `${s}Think about ${M(`${f}(−${X})`)}. ${sym === 0 ? 'The points of the unit circle for <i>x</i> and −<i>x</i> are mirror images. Do they have the same <i>x</i>-coordinate?' : `Compare ${M(`${f}${paren(pi(1, 4))}`)} and ${M(`${f}${paren('−' + pi(1, 4))}`)}. Are they equal, or opposite?`}`;
+      return `${s}On that interval, look at two different things: does the graph go up or down from left to right, and is it above or below the ${M(X)}-axis?`;
+    },
+    hints: [`Use a point that you know from the unit circle. ${id}`, ask === 'period' ? 'The period is the length of the shortest piece that repeats.' : ask === 'symmetry' ? `Even means symmetric about the ${M('<i>y</i>')}-axis: ${M(`<i>f</i>(−${X}) = <i>f</i>(${X})`)}. Odd means symmetric about the origin: ${M(`<i>f</i>(−${X}) = −<i>f</i>(${X})`)}.` : 'Increasing or decreasing is about the direction, from left to right. Positive or negative is about above or below the axis.'],
+    sol: `<p>${f === 'tan' ? 'The graph has vertical asymptotes where cosine is 0' : `${id.slice(0, -1)}, and that is the ${NAME[f]} of ${M(pi(from, 2))}`}. So this is ${M(`<b><i>y</i> = ${f} ${X}</b>`)}.</p><p>${ask === 'period' ? `The graph repeats after ${M(`<b>${f === 'tan' ? 'π' : '2π'}</b>`)}${f === 'tan' ? ', the distance from one asymptote to the next' : ', one full turn of the circle'}.` : ask === 'symmetry' ? (sym === 0 ? `${M(`cos(−${X}) = cos ${X}`)}, so it is <b>even</b>.` : `${M(`${f}(−${X}) = −${f} ${X}`)}, so it is <b>odd</b>.`) : `On ${piece}, the graph goes ${inc ? 'up' : 'down'} from left to right, and it is ${pos ? 'above' : 'below'} the ${M(X)}-axis. It is <b>${PARTS[good]}</b>.`}</p>`
+  };
+}
+
+// 6. One value and the quadrant: find another value and the sine of the double angle
+function identities() {
+  let [p, q, r] = pick(TRIPLES.slice(0, 3)); if (Math.random() < .5) [p, q] = [q, p];
+  const Q = pick([2, 3, 4]), sy = Q === 2 ? 1 : -1, sx = Q === 4 ? 1 : -1, g = pick(['sin', 'cos']), o = g === 'sin' ? 'cos' : 'sin';
+  const V = { sin: sy * p, cos: sx * q }, ans = V[o] / r, dbl = 2 * V.sin * V.cos / (r * r), given = ratio(V[g], r), A = Math.abs(V[g]);
+  return {
+    data: { g, u: V[g] / r, Q }, key: [ans, dbl], q: `Suppose ${M(`${g} ${TH} = ${given}`)} and ${M(TH)} is in Quadrant ${ROM[Q]}. Find the exact values as fractions.`,
+    inputs: [{ label: M(`${o} ${TH} =`), kind: 'num' }, { label: M(`sin(2${TH}) =`), kind: 'num' }],
+    test([u, v]) {
+      if (same(u, ans) && same(v, dbl)) return null;
+      if (!same(u, ans)) {
+        if (same(u, -ans)) return `The number is right, but check the sign. In Quadrant ${ROM[Q]}, ${ASTC[Q]}.`;
+        if (same(Math.abs(u), 1 - A / r)) return 'The identity has <b>squares</b>: ' + M(`${sq('sin')} + ${sq('cos')} = 1`) + '.';
+        if (same(u, ans * ans)) return `That is ${M(sq(o))}. Now take the square root and choose the sign.`;
+        if (Math.abs(u - ans) < .006) return `Your ${NAME[o]} is rounded. Write it as an exact <b>fraction</b>.`;
+        return `Use ${M(`${sq('sin')} + ${sq('cos')} = 1`)} to find the ${NAME[o]}. Then use the quadrant to choose the sign.`;
+      }
+      const s = `Your ${NAME[o]} is right. `;
+      if (same(v, 2 * V.sin / r)) return `${s}But ${M(`sin(2${TH})`)} is <b>not</b> ${M(`2 sin ${TH}`)}. Use the double angle identity.`;
+      if (same(v, dbl / 2)) return `${s}You multiplied sine and cosine. The identity also has a 2: ${M(`sin(2${TH}) = 2 sin ${TH} cos ${TH}`)}.`;
+      if (same(v, -dbl)) return `${s}Now check the sign of ${M(`sin(2${TH})`)}: multiply the signs of the sine and the cosine.`;
+      if (Math.abs(v - dbl) < .006) return `${s}Your ${M(`sin(2${TH})`)} is rounded. Write it as an exact <b>fraction</b>.`;
+      return `${s}For the second one, use ${M(`sin(2${TH}) = 2 sin ${TH} cos ${TH}`)}.`;
+    },
+    hints: [`Begin with ${M(`${sq('sin')} + ${sq('cos')} = 1`)}. The square root gives ±, and the quadrant tells you the sign.`, `${M(`${sq(o)} = 1 − ${frac(A * A, r * r)} = ${frac(V[o] ** 2, r * r)}`)}. For the double angle, use ${M(`sin(2${TH}) = 2 sin ${TH} cos ${TH}`)}.`],
+    sol: `<p>${M(`${sq(o)} = 1 − ${frac(A * A, r * r)} = ${frac(V[o] ** 2, r * r)}`)}, so ${M(`${o} ${TH} = ±${frac(Math.abs(V[o]), r)}`)}.</p><p>In Quadrant ${ROM[Q]}, ${NAME[o]} is ${V[o] < 0 ? 'negative' : 'positive'}: ${M(`${o} ${TH} = <b>${ratio(V[o], r)}</b>`)}.</p><p>${M(`sin(2${TH}) = 2 sin ${TH} cos ${TH}`)} ${M(`= 2${paren(ratio(V.sin, r))}${paren(ratio(V.cos, r))} = <b>${ratio(2 * V.sin * V.cos, r * r)}</b>`)}</p>`
+  };
+}
+
+// 7. Simplify with identities. Each row: the expression, the answer, the identity to use, the steps
+const s_ = `sin ${X}`, c_ = `cos ${X}`, t_ = `tan ${X}`, p2 = f => `${f}<sup>2</sup> ${X}`, SHOW = { sin: s_, cos: c_, tan: t_, cot: `cot ${X}`, sec: `sec ${X}`, csc: `csc ${X}`, one: '1', sin2: p2('sin'), cos2: p2('cos') };
+const S = x => T.sin(x), C = x => T.cos(x);
+const BANK = [
+  [frac(`1 − ${p2('sin')}`, c_), 'cos', x => (1 - S(x) ** 2) / C(x), `${M(`1 − ${p2('sin')} = ${p2('cos')}`)}`, `${frac(`${cx(c_)} · ${c_}`, cx(c_))}`, ['sin', 'sec', 'cos2']],
+  [frac(`1 − ${p2('cos')}`, s_), 'sin', x => (1 - C(x) ** 2) / S(x), `${M(`1 − ${p2('cos')} = ${p2('sin')}`)}`, `${frac(`${cx(s_)} · ${s_}`, cx(s_))}`, ['cos', 'csc', 'sin2']],
+  [frac(`1 − ${p2('sin')}`, `${s_} ${c_}`), 'cot', x => (1 - S(x) ** 2) / (S(x) * C(x)), `${M(`1 − ${p2('sin')} = ${p2('cos')}`)}`, `${frac(`${cx(c_)} · ${c_}`, `${s_} · ${cx(c_)}`)} = ${frac(c_, s_)}`, ['tan', 'cos', 'csc']],
+  [`${t_} ${c_}`, 'sin', x => T.tan(x) * C(x), `${M(`${t_} = ${frac(s_, c_)}`)}`, `${frac(s_, cx(c_))} · ${cx(c_)}`, ['cos', 'sec', 'one']],
+  [`${p2('sec')} − ${p2('tan')}`, 'one', x => T.sec(x) ** 2 - T.tan(x) ** 2, `${M(`1 + ${p2('tan')} = ${p2('sec')}`)}`, `(1 + ${p2('tan')}) − ${p2('tan')}`, ['cos2', 'sec', 'cot']],
+  [`${s_} csc ${X} − ${p2('sin')}`, 'cos2', x => S(x) * T.csc(x) - S(x) ** 2, `${M(`${s_} csc ${X} = 1`)}`, `1 − ${p2('sin')}`, ['sin2', 'one', 'cos']],
+  [frac(`${p2('sec')} − 1`, t_), 'tan', x => (T.sec(x) ** 2 - 1) / T.tan(x), `${M(`${p2('sec')} − 1 = ${p2('tan')}`)}`, `${frac(`${cx(t_)} · ${t_}`, cx(t_))}`, ['cot', 'sec', 'one']],
+  [`${s_} (1 + ${p2('cot')})`, 'csc', x => S(x) * (1 + T.cot(x) ** 2), `${M(`1 + ${p2('cot')} = ${p2('csc')}`)}`, `${s_} ${p2('csc')} = ${frac(cx(s_), `${cx(s_)} · ${s_}`)} = ${frac(1, s_)}`, ['sec', 'sin', 'one']],
+  [`${c_} (1 + ${p2('tan')})`, 'sec', x => C(x) * (1 + T.tan(x) ** 2), `${M(`1 + ${p2('tan')} = ${p2('sec')}`)}`, `${c_} ${p2('sec')} = ${frac(cx(c_), `${cx(c_)} · ${c_}`)} = ${frac(1, c_)}`, ['csc', 'cos', 'one']],
+  [`${c_} + ${s_} ${t_}`, 'sec', x => C(x) + S(x) * T.tan(x), `${M(`${t_} = ${frac(s_, c_)}`)} and a common denominator`, `${frac(p2('cos'), c_)} + ${frac(p2('sin'), c_)} = ${frac(1, c_)}`, ['cos', 'csc', 'tan']],
+  [frac(`sin(2${X})`, `2 ${c_}`), 'sin', x => S(2 * x) / (2 * C(x)), `${M(`sin(2${X}) = 2 ${s_} ${c_}`)}`, `${frac(`${cx('2')} ${s_} ${cx(c_)}`, `${cx('2')} ${cx(c_)}`)}`, ['tan', 'cos', 'one']],
+  [frac(`sin(2${X})`, `2 ${p2('sin')}`), 'cot', x => S(2 * x) / (2 * S(x) ** 2), `${M(`sin(2${X}) = 2 ${s_} ${c_}`)}`, `${frac(`${cx('2')} ${cx(s_)} ${c_}`, `${cx('2')} ${cx(s_)} · ${s_}`)} = ${frac(c_, s_)}`, ['csc', 'tan', 'one']]
+];
+function simplify() {
+  const [ex, ans, fn, id, step, bad] = pick(BANK), O = shuffle([ans, ...bad]), right = O.indexOf(ans), val = { ...T, one: () => 1, sin2: x => S(x) ** 2, cos2: x => C(x) ** 2 };
+  return {
+    data: { fn, O, val }, key: [right], q: `Simplify. ${M(`<span class="big">${ex}</span>`)}`,
+    inputs: [{ label: 'This is equal to', kind: 'choice', options: O.map(o => M(SHOW[o])) }],
+    test([i]) {
+      if (i === right) return null;
+      const w = O[i], f = val[w], g = val[ans], u = PI / 6;
+      if (w + '2' === ans || ans + '2' === w) return 'Very close. Check the powers: how many factors are left after you cancel?';
+      if (near(f(1) * g(1), 1)) return 'That is the reciprocal of the answer. Check what stays on the top and what stays on the bottom.';
+      return `Test your answer with a number. When ${M(`${X} = ${frac('π', 6)}`)}, the expression is ${M(value(fn(u)) || ratio(Math.round(fn(u) * 12), 12))}, but ${M(SHOW[w])} is ${M(value(f(u)) || ratio(Math.round(f(u) * 12), 12))}.`;
+    },
+    hints: ['Look for a piece of an identity that you know, or write everything with sine and cosine.', `Use ${id}.`],
+    sol: `<p>Use ${id}:</p><p>${M(`${ex} = ${step}${step.endsWith(SHOW[ans]) ? '' : ` = <b>${SHOW[ans]}</b>`}`)}</p>`
+  };
+}
+
+// 8. A trigonometric equation on [0, 2π)
+function equation() {
+  const f = pick(['sin', 'sin', 'cos', 'cos', 'tan']), s = pick([1, -1]), fx = `${f} ${X}`, op = s > 0 ? '−' : '+';      // f(x) = s · (value at the reference angle)
+  const ref = pick([2, 3, 4]), v = s * T[f](ang(ref));
+  const E = f === 'tan' ? { 2: `${r3} ${fx} ${op} 1`, 3: `${fx} ${op} 1`, 4: `${fx} ${op} ${r3}` }[ref] : (z => near(z, .5) ? `2 ${fx} ${op} 1` : near(z, Math.SQRT2 / 2) ? pick([`2 ${fx} ${op} ${r2}`, `${r2} ${fx} ${op} 1`]) : `2 ${fx} ${op} ${r3}`)(Math.abs(v));
+  const at = [null, ref, 12 - ref, 12 + ref, 24 - ref], Q = [1, 2, 3, 4].filter(i => near(T[f](ang(at[i])), v)), key = Q.map(i => ang(at[i])), how = [null, '', M(`π − ${deg(ref)}`), M(`π + ${deg(ref)}`), M(`2π − ${deg(ref)}`)];
+  return {
+    data: { f, E, key }, key, q: `Find the two solutions on the interval ${M('[0, 2π)')}. ${M(`<span class="big">${E} = 0</span>`)}`,
+    inputs: [{ label: M(`${X} =`), kind: 'angle' }, { label: `and ${M(`${X} =`)}`, kind: 'angle' }],
+    test(a) {
+      const ok = a.map(u => key.some(k => same(u, k)));
+      if (ok[0] && ok[1]) return same(a[0], a[1]) ? 'That is one solution, written twice. There is another one in a different quadrant.' : null;
+      const i = ok[0] ? 1 : 0, u = a[i], s1 = ok[0] || ok[1] ? 'One of your solutions is right. ' : '', w = Number.isFinite(u) ? T[f](u) : NaN;
+      if (u === Infinity) return `${s1}This equation has two solutions. Isolate the ${NAME[f]} first.`;
+      if (near(w, v)) return `${s1}The other angle has the right ${NAME[f]}, but it is not in the interval ${M('[0, 2π)')}. Add or subtract 2π.`.replace('The other angle', s1 ? 'The other angle' : 'Your first angle');
+      if (near(w, -v)) return `${s1}The reference angle is right, but check the quadrants. You need ${NAME[f]} to be <b>${v < 0 ? 'negative' : 'positive'}</b>.`;
+      return `${s1}First isolate: ${M(`${fx} = ${value(v)}`)}. Which special angle has ${NAME[f]} ${M(value(Math.abs(v)))}? That is the reference angle.`;
+    },
+    hints: [`Isolate the ${NAME[f]}: ${M(`${fx} = ${value(v)}`)}.`, `The reference angle is ${M(deg(ref))}. ${Cap(NAME[f])} is ${v < 0 ? 'negative' : 'positive'} in Quadrants ${ROM[Q[0]]} and ${ROM[Q[1]]}.`],
+    sol: `<p>Isolate the ${NAME[f]}: ${M(`${fx} = ${value(v)}`)}. The reference angle is ${M(deg(ref))}.</p><p>${Cap(NAME[f])} is ${v < 0 ? 'negative' : 'positive'} in Quadrants ${ROM[Q[0]]} and ${ROM[Q[1]]}:</p>${Q.map(i => `<p>Quadrant ${ROM[i]}: ${M(`${X} =`)} ${how[i] ? `${how[i]} ${M('=')} ` : ''}${M(`<b>${deg(at[i])}</b>`)}</p>`).join('')}`
+  };
+}
+
+const PROBLEMS = [
+  { title: 'Degrees and radians', review: 'angles-radians', make: convert },
+  { title: 'Right triangles', review: 'right-triangle-trig', make: triangle },
+  { title: 'A point on the terminal side', review: 'trig-any-angle', make: point },
+  { title: 'Exact values with reference angles', review: 'reference-angles', make: exact },
+  { title: 'Graphs of sine, cosine, and tangent', review: 'trig-graphs', make: graphs },
+  { title: 'Using identities', review: 'trig-identities', make: identities },
+  { title: 'Simplifying with identities', review: 'trig-identities', make: simplify },
+  { title: 'Solving a trigonometric equation', review: 'trig-equations', make: equation }
+];
+Practice.start({ page: '../../section-1-3.html', problems: PROBLEMS });
+</script>
+</body>
+</html>

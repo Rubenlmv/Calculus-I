@@ -35,7 +35,7 @@ const Practice = (function () {
   .q { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-bottom:12px; }
   .m { font-family:Cambria, "Times New Roman",serif; font-size:1.13em; white-space:nowrap; }
   .big { display:block; text-align:center; font-size:1.35em; margin:8px 0 2px; }
-  sup { line-height:0; font-size:.72em; }
+  sup, sub { line-height:0; font-size:.72em; }
   .fr { display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; line-height:1.25; margin:0 2px; }
   .fr > span:first-child { border-bottom:1.4px solid currentColor; padding:0 4px 1px; } .fr > span:last-child { padding:2px 4px 0; }
   .q svg, .sol svg { display:block; margin:6px auto 0; max-width:100%; }
@@ -81,9 +81,29 @@ const Practice = (function () {
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = int(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
 
+  // A graph on the window from -6 to 6.
+  // curves [{ P: [[x, y], ...], c: color, dash }], dots [[x, y, color]], rings (open circles) [[x, y, color]], names [[x, y, text, color]]
+  function graph(curves, label, { dots = [], rings = [], names = [], size = 245, ynum = true } = {}) {
+    let grid = '', num = '';
+    for (let i = -6; i <= 6; i++) { grid += `M${i} -6V6M-6 ${i}H6`; if (i && i % 2 === 0 && Math.abs(i) < 6) num += `<text x="${i}" y=".62" text-anchor="middle">${n(i)}</text>${ynum ? `<text x="-.18" y="${.17 - i}" text-anchor="end">${n(i)}</text>` : ''}`; }
+    const id = 'c' + Math.random().toString(36).slice(2, 8), y = v => (-Math.max(-30, Math.min(30, v))).toFixed(3);
+    return `<svg viewBox="-6.2 -6.2 12.4 12.4" width="${size}" height="${size}" role="img" aria-label="${label}"><clipPath id="${id}"><path d="M-6 -6H6V6H-6z"/></clipPath><path d="${grid}" stroke="var(--line)" stroke-width=".03"/><path d="M-6 0H6M0 -6V6" stroke="var(--muted)" stroke-width=".06"/><g font-size=".52" fill="var(--muted)">${num}</g><g clip-path="url(#${id})">${curves.map(C => `<path d="M${C.P.map(p => p[0].toFixed(3) + ' ' + y(p[1])).join('L')}" fill="none" stroke="var(--${C.c || 'f'})" stroke-width="${C.dash ? .12 : .17}"${C.dash ? ' stroke-dasharray=".3 .22"' : ''}/>`).join('')}${rings.map(d => `<circle cx="${d[0]}" cy="${-d[1]}" r=".19" fill="var(--panel)" stroke="var(--${d[2] || 'f'})" stroke-width=".1"/>`).join('')}${dots.map(d => `<circle cx="${d[0]}" cy="${-d[1]}" r=".22" fill="var(--${d[2] || 'f'})"/>`).join('')}</g>${names.map(t => `<text x="${t[0]}" y="${-t[1]}" font-size=".75" font-style="italic" fill="var(--${t[3] || 'f'})" stroke="var(--panel)" stroke-width=".16" paint-order="stroke">${t[2]}</text>`).join('')}</svg>`;
+  }
+  // points of the graph of f from a to b, and a smooth function whose turning points are exactly the points T = [[x, y], ...]
+  const curve = (f, a = -7, b = 7, m = 260) => Array.from({ length: m + 1 }, (_, i) => { const x = a + (b - a) * i / m; return [x, f(x)]; });
+  const smooth = (T, k = 1.6) => x => {
+    const z = T.length - 1, up = (i, j) => Math.sign(T[i][1] - T[j][1]) || 1;
+    if (x <= T[0][0]) return T[0][1] + k * up(1, 0) * (x - T[0][0]) ** 2;
+    if (x >= T[z][0]) return T[z][1] + k * up(z - 1, z) * (x - T[z][0]) ** 2;
+    const i = T.findIndex((p, j) => j < z && x <= T[j + 1][0]), [a, b] = T[i], [c, d] = T[i + 1], t = (x - a) / (c - a);
+    return b + (d - b) * t * t * (3 - 2 * t);
+  };
+
   // ---------- reading answers (no eval) ----------
   function num(s) {
     s = s.replace(/[−–—]/g, '-').replace(/\s+/g, '').replace(/^\((.*)\)$/, '$1');
+    s = s.replace(/°$/, '');                                              // 300° is read as 300
+    s = s.replace(/^([+-]?)\$/, '$1').replace(/^[+-]?\d{1,3}(,\d{3})+$/, t => t.replace(/,/g, ''));   // $ and thousands commas, as in $1,200
     const m = /^([+-]?(?:\d+\.?\d*|\.\d+))(?:\/([+-]?\d+\.?\d*))?$/.exec(s);
     if (!m) return NaN;
     const v = m[2] === undefined ? +m[1] : +m[1] / +m[2];
@@ -126,6 +146,8 @@ const Practice = (function () {
     document.body.innerHTML = `<nav class="row" aria-label="Problems"></nav><h2 tabindex="-1"></h2><div class="q"></div><form><div class="answers"></div>
       <div class="row"><button class="main" type="submit">Check</button><button type="button" id="hint">Hint</button><button type="button" id="sol">Show solution</button><button type="button" id="new">New numbers</button></div></form>
       <div id="fb" aria-live="polite"></div><div id="hints" aria-live="polite"></div><div id="solbox" aria-live="polite"></div>`;
+    // on a narrow screen, a long line of math can continue on the next line, but only before an = sign
+    const breaks = h => h.replace(/ = (?![^<]*>)/g, ' <wbr>= ');
     const $ = s => document.querySelector(s), nav = $('nav');
     const S = problems.map(p => ({ p, cur: null, solved: false, trouble: false }));
     let at = 0;
@@ -159,8 +181,8 @@ const Practice = (function () {
       $('#hint').textContent = s.hints ? 'Another hint' : 'Hint'; $('#sol').disabled = s.shown || !(s.tries || s.hints);
       $('#sol').title = $('#sol').disabled && !s.shown ? 'Try the problem or use a hint first' : '';
       $('#fb').innerHTML = s.fb;
-      $('#hints').innerHTML = c.hints.slice(0, s.hints).map((h, i) => `<div class="box hint"><b>Hint ${i + 1}.</b> ${h}</div>`).join('');
-      $('#solbox').innerHTML = s.shown ? `<div class="box sol"><p><b>Solution.</b></p>${c.sol}</div>` : '';
+      $('#hints').innerHTML = c.hints.slice(0, s.hints).map((h, i) => `<div class="box hint"><b>Hint ${i + 1}.</b> ${breaks(h)}</div>`).join('');
+      $('#solbox').innerHTML = s.shown ? `<div class="box sol"><p><b>Solution.</b></p>${breaks(c.sol)}</div>` : '';
       const nx = $('#next'); if (nx) nx.onclick = () => { let i = at; do i = (i + 1) % S.length; while (S[i].solved && i !== at); go(i, true); };
     }
     const link = p => `<a href="${page}#${p.review}" target="_parent">${p.title}</a>`;
@@ -199,5 +221,5 @@ const Practice = (function () {
     $('#new').onclick = () => { fresh(S[at]); draw(); const f = $('.answers input'); if (f) f.focus(); };
     go(0);
   }
-  return { start, X, n, par, M, frac, paren, root, pow, term, poly, cases, int, pick, nz, shuffle, gcd, num, list, angle };
+  return { start, X, n, par, M, frac, paren, root, pow, term, poly, cases, int, pick, nz, shuffle, gcd, num, list, angle, graph, curve, smooth };
 })();

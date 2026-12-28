@@ -1243,4 +1243,24 @@
         </p>
     </subsection>
 
+    <!-- ========================================================
+         CHECK YOUR UNDERSTANDING
+         ======================================================== -->
+
+    <subsection xml:id="check-1-1">
+        <title>Check Your Understanding</title>
+
+        <p>
+            Try these eight problems. Write fractions with a slash, such as <m>5/2</m>. If an answer is not right, read the message: it tells you what to look at. Use <term>New numbers</term> to practice the same kind of problem as many times as you want. This practice is only for you, and nothing is recorded.
+        </p>
+
+        <!-- Interactive: assets/interactives/practice-1-1.html (uses practice-engine.js) -->
+        <figure xml:id="fig-1-1-practice">
+            <caption>Practice problems for this section</caption>
+            <interactive xml:id="interactive-practice-1-1" iframe="interactives/practice-1-1.html" width="100%" aspect="1:1">
+                <shortdescription>Eight practice problems with new numbers each time: interval notation, deciding if a relation is a function, the domain from a formula, domain and range from a graph, increasing and decreasing intervals and intercepts, even and odd functions, evaluating a function, and operations and composition. Each problem has hints, feedback on common mistakes, and a full solution.</shortdescription>
+            </interactive>
+        </figure>
+    </subsection>
+
 </section>

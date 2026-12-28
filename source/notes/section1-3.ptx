@@ -1133,4 +1133,24 @@
         </p>
     </subsection>
 
+    <!-- ========================================================
+         CHECK YOUR UNDERSTANDING
+         ======================================================== -->
+
+    <subsection xml:id="check-1-3">
+        <title>Check Your Understanding</title>
+
+        <p>
+            Try these eight problems. For an angle in radians, write an exact answer and type <q>pi</q>, such as <c>5pi/6</c>. Write fractions with a slash, such as <c>-3/5</c>. If an answer is not right, read the message: it tells you what to look at. Use <term>New numbers</term> to practice the same kind of problem as many times as you want. This practice is only for you, and nothing is recorded.
+        </p>
+
+        <!-- Interactive: assets/interactives/practice-1-3.html (uses practice-engine.js) -->
+        <figure xml:id="fig-1-3-practice">
+            <caption>Practice problems for this section</caption>
+            <interactive xml:id="interactive-practice-1-3" iframe="interactives/practice-1-3.html" width="100%" aspect="1:1">
+                <shortdescription>Eight practice problems with new numbers each time: converting degrees and radians, right triangles, a point on the terminal side, exact values with reference angles, the graphs of sine, cosine, and tangent, finding values with identities, simplifying with identities, and solving a trigonometric equation. Each problem has hints, feedback on common mistakes, and a full solution.</shortdescription>
+            </interactive>
+        </figure>
+    </subsection>
+
 </section>
